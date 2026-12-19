@@ -1,0 +1,20 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import LegalPage from '@/components/LegalPage.astro';
+import { legalDocs } from '@/data/legal';
+import { routes, type Lang } from '@/data/routes';
+
+const lang: Lang = 'en';
+const doc = legalDocs[lang].terms;
+---
+
+<BaseLayout
+  title={doc.metaTitle}
+  description={doc.description}
+  lang={lang}
+  altPath={routes.terms.cs}
+  currentPath={routes.terms.en}
+  page="legal"
+>
+  <LegalPage lang={lang} doc={doc} />
+</BaseLayout>

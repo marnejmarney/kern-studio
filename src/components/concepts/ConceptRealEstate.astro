@@ -1,0 +1,2510 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { Lang } from '@/data/routes';
+import estateHero from '@/assets/images/estate-hero.jpg';
+import estateHouse1 from '@/assets/images/estate-house-1.jpg';
+import estateHouse2 from '@/assets/images/estate-house-2.jpg';
+import estateFront from '@/assets/images/estate-front.jpg';
+import estateInterior1 from '@/assets/images/estate-interior-1.jpg';
+import estateInterior2 from '@/assets/images/estate-interior-2.jpg';
+import estateInterior3 from '@/assets/images/estate-interior-3.jpg';
+import estateInterior4 from '@/assets/images/estate-interior-4.jpg';
+import estatePool from '@/assets/images/estate-pool.jpg';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const content = {
+  cs: {
+    nav: { collection: 'Kolekce', approach: 'Přístup', contact: 'Kontakt', cta: 'Domluvit prohlídku', menuLabel: 'Hlavní navigace' },
+    hero: {
+      kicker: 'Soukromé nemovitosti — Praha a okolí',
+      line1: 'Prostory,',
+      line2: 'které přežijí trendy.',
+      lead: 'Vyberáme domy a byty podle toho, jak se v nich žije — ne podle toho, jak vypadají na fotce. Malá, pečlivě kurátorovaná kolekce.',
+      cta1: 'Prohlédnout kolekci',
+      cta2: 'Náš přístup',
+      stat: [['Aktuálně', '6 nemovitostí'], ['Lokalita', 'Praha a okolí'], ['Přístup', 'Osobní prohlídka']],
+      imageAlt: 'Světlý moderní dům s velkými okny v teplém denním světle',
+    },
+    marquee: ['Architektura', 'Světlo', 'Materiál', 'Klid', 'Výhled', 'Domov'],
+    collection: {
+      eyebrow: '(01) — Kolekce',
+      title1: 'Vybrané',
+      title2: 'prostory.',
+      lead: 'Šest ukázkových nemovitostí. Data jsou ilustrativní — kolekce slouží k představení vyhledávání, filtrů a detailu nemovitosti.',
+      searchLabel: 'Hledat podle názvu nebo lokality',
+      searchPh: 'Např. Vinohrady, vila, ateliér…',
+      filtersLabel: 'Filtr podle typu',
+      filters: [
+        { id: 'all', label: 'Vše' },
+        { id: 'house', label: 'Domy' },
+        { id: 'apartment', label: 'Byty' },
+        { id: 'studio', label: 'Ateliéry' },
+      ],
+      results: 'nemovitostí',
+      result: 'nemovitost',
+      emptyTitle: 'Nic jsme nenašli.',
+      emptyText: 'Zkuste jiný výraz nebo zrušte filtr.',
+      reset: 'Zrušit filtry',
+      view: 'Zobrazit detail',
+      detail: 'Detail nemovitosti',
+      priceNote: 'Orientační cena',
+      typeLabels: { house: 'Dům', apartment: 'Byt', studio: 'Ateliér' },
+    },
+    properties: [
+      {
+        id: 'vila-brevnov',
+        name: 'Vila Břevnov',
+        type: 'house',
+        location: 'Břevnov, Praha 6',
+        price: '38 500 000',
+        area: '284 m²',
+        rooms: '5 + 2',
+        year: '1936 / 2024',
+        desc: 'Funkcionalistická vila po citlivé rekonstrukci. Zachované původní prvky, nová světlá přístavba a zahrada s mature trees.',
+        long: 'Vila stojí na klidné ulici pod Břevnovským klášterem. Původní dispozice zůstala zachována, nová část přináší otevřený obytný prostor orientovaný do zahrady. Materiály jsou přiznané: bílá omítka, dub, terazzo.',
+        features: ['Zahrada 620 m²', 'Garáž pro 2 vozy', 'Původní detaily', 'Tepelné čerpadlo'],
+      },
+      {
+        id: 'atelier-vinohrady',
+        name: 'Ateliér Vinohrady',
+        type: 'studio',
+        location: 'Vinohrady, Praha 2',
+        price: '12 900 000',
+        area: '96 m²',
+        rooms: '1 + 1',
+        year: '2021',
+        desc: 'Ateliér v podkroví se severním světlem a výhledem na střechy Vinohrad. Ideální pro práci i bydlení.',
+        long: 'Prostor vznikl vestavbou do původního činžovního domu. Severní okno zajišťuje stabilní světlo po celý den, jižní strana nabízí malou terasu. Dispozice je otevřená, s jedním odděleným ložnicovým blokem.',
+        features: ['Severní světlo', 'Terasa 14 m²', 'Výtah', 'Otevřená dispozice'],
+      },
+      {
+        id: 'dum-na-svahu',
+        name: 'Dům na svahu',
+        type: 'house',
+        location: 'Troja, Praha 7',
+        price: '54 000 000',
+        area: '412 m²',
+        rooms: '6 + 3',
+        year: '2019',
+        desc: 'Současná architektura zapuštěná do svahu. Beton, sklo a výhled do údolí Vltavy.',
+        long: 'Dům je navržen ve třech úrovních, které kopírují terén. Hlavní obytná úroveň je prosklená do zahrady, ložnice jsou orientované do klidného dvora. Bazén je součástí terasy, ne samostatným prvkem.',
+        features: ['Bazén 12 m', 'Výhled do údolí', 'Sklep na víno', 'Inteligentní dům'],
+      },
+      {
+        id: 'loft-karlin',
+        name: 'Loft Karlín',
+        type: 'apartment',
+        location: 'Karlín, Praha 8',
+        price: '18 400 000',
+        area: '148 m²',
+        rooms: '3 + 1',
+        year: '2020',
+        desc: 'Loft v bývalé továrně s přiznanou konstrukcí, vysokými stropy a velkorysým oknem.',
+        long: 'Původní průmyslová hala byla rozdělena na několik loftů. Tento si zachovává celou šířku traktu a přiznané litinové sloupy. Kuchyně je řešená jako samostatný blok, ložnice za posuvnými dveřmi.',
+        features: ['Strop 4,2 m', 'Litou konstrukcí', 'Balkon', 'Kolárna'],
+      },
+      {
+        id: 'vila-troja',
+        name: 'Vila Troja',
+        type: 'house',
+        location: 'Troja, Praha 7',
+        price: '46 800 000',
+        area: '328 m²',
+        rooms: '5 + 2',
+        year: '2008 / 2023',
+        desc: 'Diskrétní vila s bazénem a zahradou, pět minut od botanické zahrady.',
+        long: 'Vila je orientovaná do soukromé zahrady, uliční fasáda zůstává klidná a uzavřená. Interiér propojuje obývací prostor s kuchyní a terasou. Horní patro patří ložnicím s vlastními koupelnami.',
+        features: ['Bazén', 'Zahrada 800 m²', 'Terasa', 'Dvojgaráž'],
+      },
+      {
+        id: 'byt-letna',
+        name: 'Byt Letná',
+        type: 'apartment',
+        location: 'Letná, Praha 7',
+        price: '15 600 000',
+        area: '112 m²',
+        rooms: '3 + kk',
+        year: '2022',
+        desc: 'Světlý byt s výhledem na park. Klidná ulice, krátká cesta do centra.',
+        long: 'Byt se nachází ve třetím patře novostavby s výtahem. Okna orientovaná na jih a východ přinášejí světlo po celý den. Dispozice je bez zbytečných chodeb, s velkorysou kuchyní a jídelnou.',
+        features: ['Výhled do parku', 'Balkon', 'Výtah', 'Novostavba'],
+      },
+    ],
+    approach: {
+      eyebrow: '(02) — Přístup',
+      title1: 'Méně domů,',
+      title2: 'více pozornosti.',
+      lead: 'Neprodáváme katalog. Každou nemovitost známe osobně — její světlo, materiály i to, co se v ní ozývá.',
+      points: [
+        { num: '01', title: 'Kurátorský výběr', text: 'Do kolekce se dostane jen několik nemovitostí ročně. Ty, které bychom si vybrali sami.' },
+        { num: '02', title: 'Osobní prohlídka', text: 'Prohlídku vedeme my, ne call centrum. Ukážeme vám i to, co fotografie neumí.' },
+        { num: '03', title: 'Klidný proces', text: 'Od prvního telefonu po podpis. Bez tlaku a bez zbytečných kroků.' },
+      ],
+      imageAlt: 'Světlý interiér s velkými okny a výhledem do zahrady',
+      caption: 'Interiér vily Troja — denní světlo',
+    },
+    contact: {
+      eyebrow: '(03) — Kontakt',
+      title1: 'Domluvte',
+      title2: 'si prohlídku.',
+      lead: 'Napište nám, o kterou nemovitost máte zájem, a navrhneme termín. Tento formulář je ukázkový — nic se neodesílá.',
+      specialistLabel: 'Váš specialista',
+      specialistName: 'Mgr. Klára Nová',
+      specialistRole: 'Private client advisor',
+      specialistNote: 'Ukázková osoba. V reálném provozu by zde byl kontakt na konkrétního makléře.',
+      phone: '+420 220 000 770',
+      email: 'kolekce@forma.example',
+      address: 'Letenská 4, 118 00 Praha 1',
+      form: {
+        legend: 'Ukázková poptávka',
+        name: 'Jméno a příjmení', namePh: 'Jana Nováková',
+        email: 'E-mail', emailPh: 'jana@example.com',
+        phone: 'Telefon', phonePh: '+420 777 000 333',
+        property: 'Nemovitost', propertyAny: 'Mám zájem obecně',
+        message: 'Zpráva', messagePh: 'Na co se chcete zeptat?',
+        submit: 'Odeslat ukázkovou poptávku',
+        errors: {
+          name: 'Zadejte prosím své jméno.',
+          email: 'Zadejte platnou e-mailovou adresu.',
+          message: 'Napište prosím alespoň krátkou zprávu.',
+        },
+        demoTitle: 'Toto je ukázková poptávka.',
+        demoText: 'Nic nebylo odesláno ani uloženo. Takto by vypadalo potvrzení:',
+        demoHint: 'Pro skutečnou poptávku byste v tomto konceptu napsali na uvedený e-mail.',
+      },
+    },
+    footer: {
+      statement: 'Prostory, které mají čas.',
+      navLabel: 'Navigace', contactLabel: 'Kontakt',
+      note: 'FORMA je fiktivní koncept realitní kanceláře vytvořený studiem KERN pro ukázku designu a interakcí. Nemovitosti, ceny, adresy i osoba specialisty jsou ukázkové.',
+      back: 'Zpět na KERN®', case: 'Případová studie',
+    },
+  },
+  en: {
+    nav: { collection: 'Collection', approach: 'Approach', contact: 'Contact', cta: 'Arrange a viewing', menuLabel: 'Main navigation' },
+    hero: {
+      kicker: 'Private real estate — Prague & beyond',
+      line1: 'Spaces that',
+      line2: 'outlast trends.',
+      lead: 'We choose houses and apartments by how they live — not by how they photograph. A small, carefully curated collection.',
+      cta1: 'View the collection',
+      cta2: 'Our approach',
+      stat: [['Currently', '6 properties'], ['Location', 'Prague & beyond'], ['Approach', 'Private viewing']],
+      imageAlt: 'A bright modern house with large windows in warm daylight',
+    },
+    marquee: ['Architecture', 'Light', 'Material', 'Calm', 'Prospect', 'Home'],
+    collection: {
+      eyebrow: '(01) — Collection',
+      title1: 'Selected',
+      title2: 'spaces.',
+      lead: 'Six sample properties. The data is illustrative — the collection exists to demonstrate search, filters and the property detail.',
+      searchLabel: 'Search by name or location',
+      searchPh: 'E.g. Vinohrady, villa, studio…',
+      filtersLabel: 'Filter by type',
+      filters: [
+        { id: 'all', label: 'All' },
+        { id: 'house', label: 'Houses' },
+        { id: 'apartment', label: 'Apartments' },
+        { id: 'studio', label: 'Studios' },
+      ],
+      results: 'properties',
+      result: 'property',
+      emptyTitle: 'Nothing found.',
+      emptyText: 'Try a different term or clear the filter.',
+      reset: 'Clear filters',
+      view: 'View property',
+      detail: 'Property detail',
+      priceNote: 'Guide price',
+      typeLabels: { house: 'House', apartment: 'Apartment', studio: 'Studio' },
+    },
+    properties: [
+      {
+        id: 'vila-brevnov',
+        name: 'Břevnov Villa',
+        type: 'house',
+        location: 'Břevnov, Prague 6',
+        price: '38,500,000',
+        area: '284 m²',
+        rooms: '5 + 2',
+        year: '1936 / 2024',
+        desc: 'A functionalist villa after a sensitive restoration. Original details, a new light-filled extension and a mature garden.',
+        long: 'The villa sits on a quiet street below Břevnov Monastery. The original layout is intact; the new wing adds an open living space facing the garden. Materials are left honest: white plaster, oak, terrazzo.',
+        features: ['620 m² garden', 'Garage for 2 cars', 'Original details', 'Heat pump'],
+      },
+      {
+        id: 'atelier-vinohrady',
+        name: 'Vinohrady Studio',
+        type: 'studio',
+        location: 'Vinohrady, Prague 2',
+        price: '12,900,000',
+        area: '96 m²',
+        rooms: '1 + 1',
+        year: '2021',
+        desc: 'A loft studio with north light and a view over the Vinohrady rooftops. Made for work and living.',
+        long: 'The space was created within the attic of an original apartment building. A north window gives steady light all day, while the south side opens onto a small terrace. The plan is open, with one separate sleeping block.',
+        features: ['North light', '14 m² terrace', 'Lift', 'Open plan'],
+      },
+      {
+        id: 'dum-na-svahu',
+        name: 'Hillside House',
+        type: 'house',
+        location: 'Troja, Prague 7',
+        price: '54,000,000',
+        area: '412 m²',
+        rooms: '6 + 3',
+        year: '2019',
+        desc: 'Contemporary architecture set into the slope. Concrete, glass and a view over the Vltava valley.',
+        long: 'The house is arranged over three levels that follow the terrain. The main living floor is glazed towards the garden; bedrooms face a quiet courtyard. The pool is part of the terrace, not a separate feature.',
+        features: ['12 m pool', 'Valley view', 'Wine cellar', 'Smart home'],
+      },
+      {
+        id: 'loft-karlin',
+        name: 'Karlín Loft',
+        type: 'apartment',
+        location: 'Karlín, Prague 8',
+        price: '18,400,000',
+        area: '148 m²',
+        rooms: '3 + 1',
+        year: '2020',
+        desc: 'A loft in a former factory with exposed structure, high ceilings and a generous window.',
+        long: 'The original industrial hall was divided into several lofts. This one keeps the full width of the bay and its exposed cast-iron columns. The kitchen is a separate block; the bedroom sits behind sliding doors.',
+        features: ['4.2 m ceiling', 'Cast-iron structure', 'Balcony', 'Bike store'],
+      },
+      {
+        id: 'vila-troja',
+        name: 'Troja Villa',
+        type: 'house',
+        location: 'Troja, Prague 7',
+        price: '46,800,000',
+        area: '328 m²',
+        rooms: '5 + 2',
+        year: '2008 / 2023',
+        desc: 'A discreet villa with a pool and garden, five minutes from the botanical garden.',
+        long: 'The villa faces a private garden while the street façade stays calm and closed. Inside, the living space connects to the kitchen and terrace. The upper floor is given to bedrooms with their own bathrooms.',
+        features: ['Pool', '800 m² garden', 'Terrace', 'Double garage'],
+      },
+      {
+        id: 'byt-letna',
+        name: 'Letná Apartment',
+        type: 'apartment',
+        location: 'Letná, Prague 7',
+        price: '15,600,000',
+        area: '112 m²',
+        rooms: '3 + kk',
+        year: '2022',
+        desc: 'A bright apartment overlooking the park. A quiet street, minutes from the centre.',
+        long: 'The apartment is on the third floor of a new building with a lift. South and east windows bring light throughout the day. The plan has no wasted corridors, with a generous kitchen and dining area.',
+        features: ['Park view', 'Balcony', 'Lift', 'New build'],
+      },
+    ],
+    approach: {
+      eyebrow: '(02) — Approach',
+      title1: 'Fewer homes,',
+      title2: 'more attention.',
+      lead: 'We do not sell a catalogue. We know every property personally — its light, its materials and the way it sounds.',
+      points: [
+        { num: '01', title: 'A curated selection', text: 'Only a handful of properties enter the collection each year. The ones we would choose ourselves.' },
+        { num: '02', title: 'A personal viewing', text: 'We lead the viewing, not a call centre. We show you what photographs cannot.' },
+        { num: '03', title: 'A calm process', text: 'From the first call to the signature. No pressure, no unnecessary steps.' },
+      ],
+      imageAlt: 'A bright interior with large windows and a garden view',
+      caption: 'The Troja Villa interior — daylight',
+    },
+    contact: {
+      eyebrow: '(03) — Contact',
+      title1: 'Arrange',
+      title2: 'a viewing.',
+      lead: 'Tell us which property interests you and we will suggest a time. This form is a demo — nothing is sent.',
+      specialistLabel: 'Your specialist',
+      specialistName: 'Claire Bennett',
+      specialistRole: 'Private client advisor',
+      specialistNote: 'An illustrative person. A real practice would list a specific agent here.',
+      phone: '+420 220 000 770',
+      email: 'collection@forma.example',
+      address: 'Letenská 4, 118 00 Prague 1',
+      form: {
+        legend: 'Demo enquiry',
+        name: 'Full name', namePh: 'Claire Bennett',
+        email: 'Email', emailPh: 'claire@example.com',
+        phone: 'Phone', phonePh: '+44 7700 900333',
+        property: 'Property', propertyAny: 'A general enquiry',
+        message: 'Message', messagePh: 'What would you like to know?',
+        submit: 'Send demo enquiry',
+        errors: {
+          name: 'Please enter your name.',
+          email: 'Please enter a valid email address.',
+          message: 'Please write a short message.',
+        },
+        demoTitle: 'This is a demo enquiry.',
+        demoText: 'Nothing was sent or stored. This is what the confirmation would look like:',
+        demoHint: 'For a real enquiry, this concept would invite you to write to the email listed.',
+      },
+    },
+    footer: {
+      statement: 'Spaces with time to spare.',
+      navLabel: 'Navigation', contactLabel: 'Contact',
+      note: 'FORMA is a fictional real-estate concept created by KERN to demonstrate design and interaction. The properties, prices, addresses and specialist are illustrative.',
+      back: 'Back to KERN®', case: 'Case study',
+    },
+  },
+} as const;
+
+const t = content[lang];
+
+const imageMap = {
+  'vila-brevnov': estateHouse1,
+  'atelier-vinohrady': estateInterior3,
+  'dum-na-svahu': estateHouse2,
+  'loft-karlin': estateInterior1,
+  'vila-troja': estatePool,
+  'byt-letna': estateInterior2,
+} as const;
+
+const galleryMap = {
+  'vila-brevnov': [estateHouse1, estateInterior1, estateInterior4],
+  'atelier-vinohrady': [estateInterior3, estateInterior2, estateFront],
+  'dum-na-svahu': [estateHouse2, estatePool, estateInterior4],
+  'loft-karlin': [estateInterior1, estateInterior2, estateFront],
+  'vila-troja': [estatePool, estateHouse1, estateInterior4],
+  'byt-letna': [estateInterior2, estateInterior3, estateHouse2],
+} as const;
+
+const uniqueImages = Array.from(
+  new Set([estateHero, estateHouse1, estateHouse2, estateFront, estateInterior1, estateInterior2, estateInterior3, estateInterior4, estatePool]),
+);
+
+const fullList = await Promise.all(
+  uniqueImages.map((img) => getImage({ src: img, width: 1800, format: 'webp', quality: 82 })),
+);
+const fullSrc = new Map(uniqueImages.map((img, i) => [img.src, fullList[i].src]));
+
+const properties = t.properties.map((p) => ({
+  ...p,
+  image: imageMap[p.id as keyof typeof imageMap],
+  gallery: galleryMap[p.id as keyof typeof galleryMap].map((img) => ({
+    src: img.src,
+    full: fullSrc.get(img.src) ?? img.src,
+  })),
+}));
+
+const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} — ${p.location}` }));
+---
+
+<div class="forma">
+  <header class="forma-header" data-forma-header>
+    <div class="forma-wrap forma-header__inner">
+      <a class="forma-logo" href="#top" aria-label="FORMA — home">FORMA<span>®</span></a>
+
+      <nav class="forma-nav" id="forma-nav" aria-label={t.nav.menuLabel}>
+        <a href="#collection">{t.nav.collection}</a>
+        <a href="#approach">{t.nav.approach}</a>
+        <a href="#contact">{t.nav.contact}</a>
+      </nav>
+
+      <div class="forma-header__actions">
+        <a class="forma-header__cta" href="#contact">{t.nav.cta}</a>
+        <button
+          class="forma-burger"
+          type="button"
+          aria-expanded="false"
+          aria-controls="forma-nav"
+          aria-label={lang === 'cs' ? 'Otevřít menu' : 'Open menu'}
+          data-forma-menu
+        >
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="forma-hero">
+      <div class="forma-wrap forma-hero__grid">
+        <div class="forma-hero__copy">
+          <p class="forma-kicker">{t.hero.kicker}</p>
+          <h1 class="forma-display forma-hero__title">
+            <span>{t.hero.line1}</span>
+            <em>{t.hero.line2}</em>
+          </h1>
+          <p class="forma-hero__lead">{t.hero.lead}</p>
+          <div class="forma-hero__actions">
+            <a class="forma-btn forma-btn--dark" href="#collection">{t.hero.cta1} <span aria-hidden="true">↗</span></a>
+            <a class="forma-link" href="#approach">{t.hero.cta2} <span aria-hidden="true">→</span></a>
+          </div>
+
+          <dl class="forma-hero__stats">
+            {t.hero.stat.map(([label, value]) => (
+              <div>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <figure class="forma-hero__figure">
+          <Image
+            src={estateHero}
+            alt={t.hero.imageAlt}
+            widths={[700, 1000, 1400, 1800]}
+            sizes="(max-width: 900px) 92vw, 48vw"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <figcaption>
+            <span aria-hidden="true">01</span>
+            {lang === 'cs' ? 'Dům na svahu — Troja' : 'Hillside House — Troja'}
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="forma-marquee" aria-hidden="true">
+      <div class="forma-marquee__track">
+        {[...t.marquee, ...t.marquee, ...t.marquee].map((item) => (
+          <span>{item}<i>·</i></span>
+        ))}
+      </div>
+    </div>
+
+    <section class="forma-section forma-collection" id="collection">
+      <div class="forma-wrap">
+        <header class="forma-collection__head">
+          <div>
+            <p class="forma-eyebrow">{t.collection.eyebrow}</p>
+            <h2 class="forma-display forma-collection__title">
+              <span>{t.collection.title1}</span>
+              <em>{t.collection.title2}</em>
+            </h2>
+          </div>
+          <p class="forma-collection__lead">{t.collection.lead}</p>
+        </header>
+
+        <div class="forma-toolbar" data-forma-toolbar>
+          <div class="forma-search">
+            <label class="forma-search__label" for="forma-search">{t.collection.searchLabel}</label>
+            <div class="forma-search__field">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="8.6" cy="8.6" r="5.6" stroke="currentColor" stroke-width="1.2" />
+                <path d="m13 13 4 4" stroke="currentColor" stroke-width="1.2" />
+              </svg>
+              <input id="forma-search" type="search" placeholder={t.collection.searchPh} autocomplete="off" data-forma-search />
+            </div>
+          </div>
+
+          <div class="forma-filters" role="group" aria-label={t.collection.filtersLabel}>
+            {t.collection.filters.map((f, i) => (
+              <button
+                type="button"
+                class:list={['forma-chip', { 'is-active': i === 0 }]}
+                data-forma-filter={f.id}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+
+          <p class="forma-count" aria-live="polite" data-forma-count>
+            {properties.length} {t.collection.results}
+          </p>
+        </div>
+
+        <div class="forma-grid" data-forma-grid>
+          {properties.map((p, i) => (
+            <article class="forma-card" data-forma-card data-id={p.id} data-type={p.type} data-search={`${p.name} ${p.location} ${p.type}`.toLowerCase()}>
+              <button
+                type="button"
+                class="forma-card__media"
+                data-forma-open={p.id}
+                aria-label={`${t.collection.detail}: ${p.name}`}
+              >
+                <Image
+                  src={p.image}
+                  alt={`${p.name} — ${p.location}`}
+                  widths={[520, 760, 1000]}
+                  sizes="(max-width: 760px) 92vw, (max-width: 1200px) 45vw, 31vw"
+                  loading={i < 3 ? 'eager' : 'lazy'}
+                />
+                <span class="forma-card__type">{t.collection.typeLabels[p.type as keyof typeof t.collection.typeLabels]}</span>
+                <span class="forma-card__arrow" aria-hidden="true">↗</span>
+              </button>
+
+              <div class="forma-card__body">
+                <div class="forma-card__top">
+                  <h3>{p.name}</h3>
+                  <span class="forma-card__index" aria-hidden="true">0{i + 1}</span>
+                </div>
+                <p class="forma-card__loc">{p.location}</p>
+                <div class="forma-card__meta">
+                  <span>{p.area}</span>
+                  <span>{p.rooms}</span>
+                  <span>{p.year}</span>
+                </div>
+                <div class="forma-card__bottom">
+                  <span class="forma-card__price">
+                    <small>{t.collection.priceNote}</small>
+                    {p.price} Kč
+                  </span>
+                  <button type="button" class="forma-link" data-forma-open={p.id}>
+                    {t.collection.view} <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div class="forma-empty" data-forma-empty hidden>
+          <p class="forma-empty__title">{t.collection.emptyTitle}</p>
+          <p>{t.collection.emptyText}</p>
+          <button type="button" class="forma-btn" data-forma-reset>{t.collection.reset}</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="forma-section forma-approach" id="approach">
+      <div class="forma-wrap forma-approach__grid">
+        <figure class="forma-approach__figure">
+          <Image
+            src={estateInterior4}
+            alt={t.approach.imageAlt}
+            widths={[600, 900, 1200]}
+            sizes="(max-width: 900px) 92vw, 42vw"
+            loading="lazy"
+          />
+          <figcaption>{t.approach.caption}</figcaption>
+        </figure>
+
+        <div class="forma-approach__body">
+          <p class="forma-eyebrow">{t.approach.eyebrow}</p>
+          <h2 class="forma-display forma-approach__title">
+            <span>{t.approach.title1}</span>
+            <em>{t.approach.title2}</em>
+          </h2>
+          <p class="forma-approach__lead">{t.approach.lead}</p>
+
+          <ol class="forma-points">
+            {t.approach.points.map((point) => (
+              <li>
+                <span class="forma-points__num" aria-hidden="true">{point.num}</span>
+                <div>
+                  <h3>{point.title}</h3>
+                  <p>{point.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="forma-section forma-contact" id="contact">
+      <div class="forma-wrap forma-contact__grid">
+        <div class="forma-contact__info">
+          <p class="forma-eyebrow">{t.contact.eyebrow}</p>
+          <h2 class="forma-display forma-contact__title">
+            <span>{t.contact.title1}</span>
+            <em>{t.contact.title2}</em>
+          </h2>
+          <p class="forma-contact__lead">{t.contact.lead}</p>
+
+          <div class="forma-specialist">
+            <span class="forma-specialist__label">{t.contact.specialistLabel}</span>
+            <p class="forma-specialist__name">{t.contact.specialistName}</p>
+            <p class="forma-specialist__role">{t.contact.specialistRole}</p>
+            <p class="forma-specialist__note">{t.contact.specialistNote}</p>
+          </div>
+
+          <address class="forma-contact__address">
+            <span>{t.contact.address}</span>
+            <a href={`tel:${t.contact.phone.replace(/\s/g, '')}`}>{t.contact.phone}</a>
+            <a href={`mailto:${t.contact.email}`}>{t.contact.email}</a>
+          </address>
+        </div>
+
+        <div class="forma-contact__formwrap">
+          <form
+            class="forma-form"
+            data-forma-form
+            data-err-name={t.contact.form.errors.name}
+            data-err-email={t.contact.form.errors.email}
+            data-err-message={t.contact.form.errors.message}
+            data-demo-title={t.contact.form.demoTitle}
+            data-demo-text={t.contact.form.demoText}
+            data-demo-hint={t.contact.form.demoHint}
+            novalidate
+          >
+            <p class="forma-form__legend">
+              <span aria-hidden="true"></span>
+              {t.contact.form.legend}
+            </p>
+
+            <div class="forma-form__row">
+              <div class="forma-field">
+                <label for="forma-name">{t.contact.form.name}</label>
+                <input id="forma-name" name="name" type="text" autocomplete="name" placeholder={t.contact.form.namePh} required />
+                <p class="forma-field__error" data-error="name" hidden></p>
+              </div>
+              <div class="forma-field">
+                <label for="forma-email">{t.contact.form.email}</label>
+                <input id="forma-email" name="email" type="email" autocomplete="email" placeholder={t.contact.form.emailPh} required />
+                <p class="forma-field__error" data-error="email" hidden></p>
+              </div>
+            </div>
+
+            <div class="forma-form__row">
+              <div class="forma-field">
+                <label for="forma-phone">{t.contact.form.phone} <span>({lang === 'cs' ? 'nepovinné' : 'optional'})</span></label>
+                <input id="forma-phone" name="phone" type="tel" autocomplete="tel" placeholder={t.contact.form.phonePh} />
+              </div>
+              <div class="forma-field">
+                <label for="forma-property">{t.contact.form.property}</label>
+                <select id="forma-property" name="property" data-forma-property>
+                  <option value="">{t.contact.form.propertyAny}</option>
+                  {propertyOptions.map((o) => <option value={o.value}>{o.label}</option>)}
+                </select>
+              </div>
+            </div>
+
+            <div class="forma-field">
+              <label for="forma-message">{t.contact.form.message}</label>
+              <textarea id="forma-message" name="message" rows="4" placeholder={t.contact.form.messagePh} required></textarea>
+              <p class="forma-field__error" data-error="message" hidden></p>
+            </div>
+
+            <button class="forma-btn forma-btn--dark forma-form__submit" type="submit">
+              {t.contact.form.submit} <span aria-hidden="true">↗</span>
+            </button>
+
+            <div class="forma-form__status" data-forma-status role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="forma-footer">
+    <div class="forma-wrap">
+      <div class="forma-footer__top">
+        <p class="forma-display forma-footer__statement">{t.footer.statement}</p>
+        <a class="forma-btn" href="#contact">{t.nav.cta} <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="forma-footer__grid">
+        <div class="forma-footer__brand">
+          <span class="forma-footer__logo">FORMA<span>®</span></span>
+          <p>{t.footer.note}</p>
+        </div>
+
+        <div>
+          <h3>{t.footer.navLabel}</h3>
+          <ul>
+            <li><a href="#collection">{t.nav.collection}</a></li>
+            <li><a href="#approach">{t.nav.approach}</a></li>
+            <li><a href="#contact">{t.nav.contact}</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>{t.footer.contactLabel}</h3>
+          <ul>
+            <li>{t.contact.address}</li>
+            <li><a href={`tel:${t.contact.phone.replace(/\s/g, '')}`}>{t.contact.phone}</a></li>
+            <li><a href={`mailto:${t.contact.email}`}>{t.contact.email}</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="forma-footer__bottom">
+        <span>© {new Date().getFullYear()} FORMA — {lang === 'cs' ? 'fiktivní koncept' : 'fictional concept'}</span>
+        <div class="forma-footer__links">
+          <a href={lang === 'cs' ? '/projekty/real-estate/' : '/en/projects/real-estate/'}>{t.footer.case} ↗</a>
+          <a href={lang === 'cs' ? '/' : '/en/'}>{t.footer.back} ↗</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="forma-dialog" data-forma-dialog aria-labelledby="forma-dialog-title">
+    <div class="forma-dialog__inner">
+      <button type="button" class="forma-dialog__close" data-forma-close aria-label={lang === 'cs' ? 'Zavřít detail' : 'Close detail'}>×</button>
+
+      <div class="forma-dialog__gallery">
+        <div class="forma-dialog__stage">
+          <img data-forma-main alt="" />
+          <span class="forma-dialog__counter" data-forma-counter aria-hidden="true">01 / 03</span>
+        </div>
+        <div class="forma-dialog__thumbs" data-forma-thumbs></div>
+      </div>
+
+      <div class="forma-dialog__body">
+        <p class="forma-eyebrow" data-forma-type></p>
+        <h2 class="forma-display forma-dialog__title" id="forma-dialog-title" data-forma-title></h2>
+        <p class="forma-dialog__loc" data-forma-loc></p>
+        <p class="forma-dialog__desc" data-forma-desc></p>
+
+        <dl class="forma-dialog__facts">
+          <div><dt>{lang === 'cs' ? 'Plocha' : 'Area'}</dt><dd data-forma-area></dd></div>
+          <div><dt>{lang === 'cs' ? 'Dispozice' : 'Layout'}</dt><dd data-forma-rooms></dd></div>
+          <div><dt>{lang === 'cs' ? 'Rok' : 'Year'}</dt><dd data-forma-year></dd></div>
+          <div><dt>{t.collection.priceNote}</dt><dd data-forma-price></dd></div>
+        </dl>
+
+        <ul class="forma-dialog__features" data-forma-features></ul>
+
+        <button type="button" class="forma-btn forma-btn--dark forma-dialog__cta" data-forma-inquire>
+          {t.nav.cta} <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<style>
+  .forma {
+    --forma-pad: clamp(1.15rem, 4.2vw, 4rem);
+    --forma-line: rgba(5, 5, 5, 0.16);
+    --forma-paper: #f4f4f4;
+    --forma-ink: #0a0a0a;
+    background: var(--forma-paper);
+    color: var(--forma-ink);
+  }
+
+  .forma-wrap {
+    width: 100%;
+    max-width: 1600px;
+    margin-inline: auto;
+    padding-inline: var(--forma-pad);
+  }
+
+  .forma-kicker,
+  .forma-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(5, 5, 5, 0.58);
+  }
+
+  .forma-kicker::before,
+  .forma-eyebrow::before {
+    content: '';
+    width: 16px;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .forma-display {
+    font-family: var(--font-newsreader);
+    font-weight: 400;
+    line-height: 0.94;
+    letter-spacing: -0.035em;
+  }
+
+  .forma-display em {
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  .forma-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.4rem;
+    min-height: 3.1rem;
+    padding: 0.7rem 1.2rem;
+    border: 1px solid rgba(5, 5, 5, 0.4);
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--forma-ink);
+    transition:
+      background-color 0.35s var(--ease),
+      color 0.35s var(--ease),
+      border-color 0.35s var(--ease);
+  }
+
+  .forma-btn:hover {
+    background: var(--forma-ink);
+    border-color: var(--forma-ink);
+    color: var(--forma-paper);
+  }
+
+  .forma-btn--dark {
+    background: var(--forma-ink);
+    border-color: var(--forma-ink);
+    color: var(--forma-paper);
+  }
+
+  .forma-btn--dark:hover {
+    background: transparent;
+    color: var(--forma-ink);
+  }
+
+  .forma-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-bottom: 0.2rem;
+    border-bottom: 1px solid rgba(5, 5, 5, 0.3);
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition:
+      gap 0.35s var(--ease),
+      border-color 0.3s ease;
+  }
+
+  .forma-link:hover {
+    gap: 0.8rem;
+    border-color: var(--forma-ink);
+  }
+
+  /* Header ----------------------------------------------------------------- */
+
+  .forma-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color 0.4s ease,
+      border-color 0.4s ease;
+  }
+
+  .forma-header.is-scrolled,
+  .forma-header.is-open {
+    background: rgba(244, 244, 244, 0.92);
+    border-bottom-color: var(--forma-line);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+
+  .forma-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    min-height: 76px;
+  }
+
+  .forma-logo {
+    font-family: var(--font-newsreader);
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    line-height: 1;
+  }
+
+  .forma-logo span {
+    margin-left: 0.15em;
+    font-family: var(--font-mono);
+    font-size: 0.36em;
+    letter-spacing: 0;
+    vertical-align: top;
+  }
+
+  .forma-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.4rem, 2.6vw, 2.6rem);
+  }
+
+  .forma-nav a {
+    position: relative;
+    padding: 0.4rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(5, 5, 5, 0.62);
+    transition: color 0.3s ease;
+  }
+
+  .forma-nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s var(--ease);
+  }
+
+  .forma-nav a:hover {
+    color: var(--forma-ink);
+  }
+
+  .forma-nav a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .forma-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .forma-header__cta {
+    padding: 0.6rem 0.95rem;
+    border: 1px solid rgba(5, 5, 5, 0.4);
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .forma-header__cta:hover {
+    background: var(--forma-ink);
+    color: var(--forma-paper);
+  }
+
+  .forma-burger {
+    display: none;
+    width: 2.35rem;
+    height: 2.35rem;
+    place-items: center;
+    border: 1px solid rgba(5, 5, 5, 0.3);
+  }
+
+  .forma-burger span {
+    display: block;
+    width: 0.9rem;
+    height: 1px;
+    background: var(--forma-ink);
+    transition: transform 0.35s var(--ease);
+  }
+
+  .forma-burger span + span {
+    margin-top: 0.3rem;
+  }
+
+  .forma-burger[aria-expanded='true'] span:first-child {
+    transform: translateY(2.5px) rotate(45deg);
+  }
+
+  .forma-burger[aria-expanded='true'] span:last-child {
+    transform: translateY(-2.5px) rotate(-45deg);
+  }
+
+  /* Hero ------------------------------------------------------------------- */
+
+  .forma-hero {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(3.5rem, 7vw, 6.5rem);
+  }
+
+  .forma-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+
+  .forma-hero__title {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1.6rem;
+    font-size: clamp(3.4rem, 8.6vw, 8.6rem);
+  }
+
+  .forma-hero__title em {
+    padding-left: 0.06em;
+  }
+
+  .forma-hero__lead {
+    max-width: 40ch;
+    margin-top: clamp(1.4rem, 3vw, 2rem);
+    font-size: clamp(0.95rem, 1.15vw, 1.06rem);
+    line-height: 1.75;
+    color: rgba(5, 5, 5, 0.66);
+  }
+
+  .forma-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.8rem;
+    margin-top: clamp(1.6rem, 3vw, 2.2rem);
+  }
+
+  .forma-hero__stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: clamp(2.2rem, 4vw, 3.2rem);
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--forma-line);
+  }
+
+  .forma-hero__stats dt {
+    font-family: var(--font-mono);
+    font-size: 0.48rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(5, 5, 5, 0.45);
+  }
+
+  .forma-hero__stats dd {
+    margin-top: 0.3rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .forma-hero__figure {
+    position: relative;
+    margin: 0;
+  }
+
+  .forma-hero__figure :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    filter: saturate(1.05) contrast(1.02);
+    border: 1px solid var(--forma-line);
+  }
+
+  .forma-hero__figure figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding-top: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(5, 5, 5, 0.5);
+  }
+
+  .forma-hero__figure figcaption span {
+    color: var(--forma-ink);
+  }
+
+  /* Marquee ---------------------------------------------------------------- */
+
+  .forma-marquee {
+    overflow: hidden;
+    border-block: 1px solid var(--forma-line);
+    background: var(--forma-paper);
+  }
+
+  .forma-marquee__track {
+    display: flex;
+    width: max-content;
+    animation: forma-marquee 52s linear infinite;
+  }
+
+  .forma-marquee__track span {
+    display: inline-flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 0.9rem 2rem;
+    font-family: var(--font-newsreader);
+    font-size: 1.05rem;
+    font-style: italic;
+    color: rgba(5, 5, 5, 0.55);
+    white-space: nowrap;
+  }
+
+  .forma-marquee__track i {
+    font-style: normal;
+    color: rgba(5, 5, 5, 0.3);
+  }
+
+  @keyframes forma-marquee {
+    to {
+      transform: translate3d(-33.333%, 0, 0);
+    }
+  }
+
+  /* Sections --------------------------------------------------------------- */
+
+  .forma-section {
+    padding-block: clamp(4.5rem, 9vw, 8.5rem);
+  }
+
+  .forma-collection {
+    border-bottom: 1px solid var(--forma-line);
+  }
+
+  .forma-collection__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: end;
+    gap: 2rem 5rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .forma-collection__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.22em;
+    margin-top: 1.2rem;
+    font-size: clamp(3rem, 7vw, 7rem);
+  }
+
+  .forma-collection__lead {
+    max-width: 42ch;
+    padding-bottom: 0.4rem;
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: rgba(5, 5, 5, 0.6);
+  }
+
+  /* Toolbar ---------------------------------------------------------------- */
+
+  .forma-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1.2rem 2rem;
+    padding-block: 1.3rem;
+    border-block: 1px solid var(--forma-line);
+  }
+
+  .forma-search {
+    flex: 1 1 280px;
+    min-width: 0;
+  }
+
+  .forma-search__label {
+    display: block;
+    margin-bottom: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.48rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(5, 5, 5, 0.45);
+  }
+
+  .forma-search__field {
+    position: relative;
+  }
+
+  .forma-search__field svg {
+    position: absolute;
+    left: 0.9rem;
+    top: 50%;
+    width: 1rem;
+    height: 1rem;
+    transform: translateY(-50%);
+    color: rgba(5, 5, 5, 0.5);
+    pointer-events: none;
+  }
+
+  .forma-search__field input {
+    width: 100%;
+    min-height: 2.9rem;
+    padding: 0.65rem 0.9rem 0.65rem 2.6rem;
+    border: 1px solid var(--forma-line);
+    border-radius: 0;
+    background: transparent;
+    color: var(--forma-ink);
+    font-size: 0.9rem;
+    appearance: none;
+    transition:
+      border-color 0.3s ease,
+      background-color 0.3s ease;
+  }
+
+  .forma-search__field input::placeholder {
+    color: rgba(5, 5, 5, 0.38);
+  }
+
+  .forma-search__field input:focus {
+    outline: none;
+    border-color: var(--forma-ink);
+    background: rgba(255, 255, 255, 0.55);
+  }
+
+  .forma-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .forma-chip {
+    padding: 0.62rem 0.9rem;
+    border: 1px solid var(--forma-line);
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(5, 5, 5, 0.6);
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .forma-chip:hover {
+    border-color: var(--forma-ink);
+    color: var(--forma-ink);
+  }
+
+  .forma-chip.is-active {
+    background: var(--forma-ink);
+    border-color: var(--forma-ink);
+    color: var(--forma-paper);
+  }
+
+  .forma-count {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(5, 5, 5, 0.48);
+    white-space: nowrap;
+  }
+
+  /* Grid ------------------------------------------------------------------- */
+
+  .forma-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3.2vw, 3rem) clamp(1rem, 2vw, 1.8rem);
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .forma-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    transition:
+      opacity 0.3s ease,
+      transform 0.4s var(--ease);
+  }
+
+  .forma-card.is-hidden {
+    display: none;
+  }
+
+  .forma-card__media {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--forma-line);
+    background: #e5e5e5;
+    text-align: left;
+  }
+
+  .forma-card__media :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    filter: saturate(1.05) contrast(1.02);
+    transition:
+      transform 1.1s var(--ease),
+      filter 0.5s ease;
+  }
+
+  .forma-card:hover .forma-card__media :global(img) {
+    transform: scale(1.04);
+    filter: saturate(1.06) contrast(1.04) brightness(1.02);
+  }
+
+  .forma-card__type {
+    position: absolute;
+    top: 0.7rem;
+    left: 0.7rem;
+    padding: 0.28rem 0.5rem;
+    background: rgba(244, 244, 244, 0.9);
+    font-family: var(--font-mono);
+    font-size: 0.44rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--forma-ink);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+
+  .forma-card__arrow {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.7rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 50%;
+    background: rgba(5, 5, 5, 0.45);
+    font-size: 0.8rem;
+    color: #fff;
+    opacity: 0;
+    transform: translate3d(-4px, 4px, 0);
+    transition:
+      opacity 0.35s ease,
+      transform 0.4s var(--ease);
+  }
+
+  .forma-card:hover .forma-card__arrow {
+    opacity: 1;
+    transform: none;
+  }
+
+  .forma-card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding-top: 0.9rem;
+  }
+
+  .forma-card__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .forma-card__top h3 {
+    font-family: var(--font-newsreader);
+    font-size: clamp(1.35rem, 1.8vw, 1.7rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .forma-card__index {
+    font-family: var(--font-mono);
+    font-size: 0.46rem;
+    letter-spacing: 0.08em;
+    color: rgba(5, 5, 5, 0.35);
+  }
+
+  .forma-card__loc {
+    margin-top: 0.2rem;
+    font-size: 0.78rem;
+    color: rgba(5, 5, 5, 0.55);
+  }
+
+  .forma-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.9rem;
+    margin-top: 0.7rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--forma-line);
+    font-family: var(--font-mono);
+    font-size: 0.48rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(5, 5, 5, 0.55);
+  }
+
+  .forma-card__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.7rem;
+    margin-top: auto;
+    padding-top: 1rem;
+  }
+
+  .forma-card__price {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    font-family: var(--font-newsreader);
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .forma-card__price small {
+    font-family: var(--font-mono);
+    font-size: 0.42rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(5, 5, 5, 0.42);
+  }
+
+  .forma-empty {
+    padding-block: clamp(3rem, 6vw, 5rem);
+    border-top: 1px solid var(--forma-line);
+    margin-top: 2rem;
+    text-align: center;
+  }
+
+  .forma-empty__title {
+    font-family: var(--font-newsreader);
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-style: italic;
+    margin-bottom: 0.5rem;
+  }
+
+  .forma-empty p {
+    font-size: 0.9rem;
+    color: rgba(5, 5, 5, 0.6);
+  }
+
+  .forma-empty .forma-btn {
+    margin-top: 1.4rem;
+  }
+
+  /* Approach --------------------------------------------------------------- */
+
+  .forma-approach {
+    background: #ececec;
+    border-bottom: 1px solid var(--forma-line);
+  }
+
+  .forma-approach__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+  }
+
+  .forma-approach__figure {
+    margin: 0;
+  }
+
+  .forma-approach__figure :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    filter: saturate(1.05) contrast(1.02);
+    border: 1px solid var(--forma-line);
+  }
+
+  .forma-approach__figure figcaption {
+    padding-top: 0.7rem;
+    font-family: var(--font-mono);
+    font-size: 0.48rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(5, 5, 5, 0.45);
+  }
+
+  .forma-approach__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.22em;
+    margin-top: 1.2rem;
+    font-size: clamp(2.8rem, 5.6vw, 5.4rem);
+  }
+
+  .forma-approach__lead {
+    max-width: 44ch;
+    margin-top: 1.3rem;
+    font-size: 0.94rem;
+    line-height: 1.75;
+    color: rgba(5, 5, 5, 0.62);
+  }
+
+  .forma-points {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--forma-line);
+  }
+
+  .forma-points li {
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 1.3rem;
+    border-bottom: 1px solid var(--forma-line);
+  }
+
+  .forma-points__num {
+    padding-top: 0.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.1em;
+    color: rgba(5, 5, 5, 0.4);
+  }
+
+  .forma-points h3 {
+    font-family: var(--font-newsreader);
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .forma-points p {
+    margin-top: 0.25rem;
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: rgba(5, 5, 5, 0.58);
+  }
+
+  /* Contact ---------------------------------------------------------------- */
+
+  .forma-contact__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .forma-contact__title {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1.2rem;
+    font-size: clamp(2.8rem, 6vw, 5.6rem);
+  }
+
+  .forma-contact__lead {
+    max-width: 40ch;
+    margin-top: 1.3rem;
+    font-size: 0.93rem;
+    line-height: 1.75;
+    color: rgba(5, 5, 5, 0.62);
+  }
+
+  .forma-specialist {
+    margin-top: clamp(2rem, 3.5vw, 2.8rem);
+    padding: 1.2rem 1.3rem;
+    border: 1px solid var(--forma-line);
+    background: rgba(255, 255, 255, 0.5);
+  }
+
+  .forma-specialist__label {
+    font-family: var(--font-mono);
+    font-size: 0.46rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(5, 5, 5, 0.45);
+  }
+
+  .forma-specialist__name {
+    margin-top: 0.5rem;
+    font-family: var(--font-newsreader);
+    font-size: 1.4rem;
+    font-weight: 500;
+  }
+
+  .forma-specialist__role {
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.06em;
+    color: rgba(5, 5, 5, 0.55);
+  }
+
+  .forma-specialist__note {
+    margin-top: 0.6rem;
+    font-size: 0.72rem;
+    line-height: 1.55;
+    color: rgba(5, 5, 5, 0.45);
+  }
+
+  .forma-contact__address {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-top: 1.6rem;
+    font-size: 0.86rem;
+    font-style: normal;
+    color: rgba(5, 5, 5, 0.65);
+  }
+
+  .forma-contact__address a:hover {
+    color: var(--forma-ink);
+  }
+
+  .forma-form {
+    padding: clamp(1.25rem, 3vw, 2.4rem);
+    border: 1px solid var(--forma-line);
+    background: rgba(255, 255, 255, 0.55);
+  }
+
+  .forma-form__legend {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--forma-line);
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(5, 5, 5, 0.55);
+  }
+
+  .forma-form__legend span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--forma-ink);
+  }
+
+  .forma-form__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .forma-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+    min-width: 0;
+  }
+
+  .forma-field label {
+    font-family: var(--font-mono);
+    font-size: 0.48rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(5, 5, 5, 0.55);
+  }
+
+  .forma-field label span {
+    letter-spacing: 0;
+    text-transform: none;
+    color: rgba(5, 5, 5, 0.35);
+  }
+
+  .forma-field input,
+  .forma-field select,
+  .forma-field textarea {
+    width: 100%;
+    min-height: 2.85rem;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--forma-line);
+    border-radius: 0;
+    background: transparent;
+    color: var(--forma-ink);
+    font-size: 0.88rem;
+    appearance: none;
+    transition:
+      border-color 0.3s ease,
+      background-color 0.3s ease;
+  }
+
+  .forma-field textarea {
+    min-height: 6.2rem;
+    resize: vertical;
+  }
+
+  .forma-field input::placeholder,
+  .forma-field textarea::placeholder {
+    color: rgba(5, 5, 5, 0.35);
+  }
+
+  .forma-field input:focus,
+  .forma-field select:focus,
+  .forma-field textarea:focus {
+    outline: none;
+    border-color: var(--forma-ink);
+    background: rgba(255, 255, 255, 0.8);
+  }
+
+  .forma-field select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none'%3E%3Cpath d='m2 4 4 4 4-4' stroke='%230a0a0a' stroke-width='1.2'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.8rem center;
+    padding-right: 2rem;
+  }
+
+  .forma-field select option {
+    background: var(--forma-paper);
+    color: var(--forma-ink);
+  }
+
+  .forma-field.is-invalid input,
+  .forma-field.is-invalid select,
+  .forma-field.is-invalid textarea {
+    border-color: var(--forma-ink);
+    box-shadow: inset 2px 0 0 var(--forma-ink);
+  }
+
+  .forma-field__error {
+    font-size: 0.7rem;
+    line-height: 1.5;
+    color: var(--forma-ink);
+  }
+
+  .forma-form__submit {
+    width: 100%;
+    margin-top: 0.3rem;
+  }
+
+  .forma-form__status {
+    margin-top: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--forma-ink);
+    background: var(--forma-ink);
+    color: var(--forma-paper);
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+
+  .forma-form__status strong {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-family: var(--font-newsreader);
+    font-size: 1.3rem;
+    font-weight: 500;
+  }
+
+  .forma-form__status p + p {
+    margin-top: 0.4rem;
+  }
+
+  .forma-form__status small {
+    display: block;
+    margin-top: 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.49rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  /* Footer ----------------------------------------------------------------- */
+
+  .forma-footer {
+    padding-top: clamp(3.5rem, 7vw, 6rem);
+    background: var(--forma-ink);
+    color: var(--forma-paper);
+  }
+
+  .forma-footer__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .forma-footer__statement {
+    max-width: 20ch;
+    font-size: clamp(2rem, 4.4vw, 4rem);
+  }
+
+  .forma-footer .forma-btn {
+    border-color: rgba(255, 255, 255, 0.4);
+    color: var(--forma-paper);
+  }
+
+  .forma-footer .forma-btn:hover {
+    background: var(--forma-paper);
+    border-color: var(--forma-paper);
+    color: var(--forma-ink);
+  }
+
+  .forma-footer__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 0.8fr));
+    gap: 2rem;
+    padding-block: clamp(2rem, 4vw, 3.2rem);
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .forma-footer__brand p {
+    max-width: 40ch;
+    margin-top: 1rem;
+    font-size: 0.72rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.42);
+  }
+
+  .forma-footer__logo {
+    font-family: var(--font-newsreader);
+    font-size: 1.35rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+  }
+
+  .forma-footer__logo span {
+    margin-left: 0.15em;
+    font-family: var(--font-mono);
+    font-size: 0.36em;
+    vertical-align: top;
+  }
+
+  .forma-footer__grid h3 {
+    margin-bottom: 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.47rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  .forma-footer__grid li {
+    font-size: 0.8rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.64);
+  }
+
+  .forma-footer__grid a:hover {
+    color: var(--forma-paper);
+  }
+
+  .forma-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem 2rem;
+    padding-block: 1.2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    font-family: var(--font-mono);
+    font-size: 0.48rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.38);
+  }
+
+  .forma-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+  }
+
+  .forma-footer__links a {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .forma-footer__links a:hover {
+    color: var(--forma-paper);
+  }
+
+  /* Dialog ----------------------------------------------------------------- */
+
+  .forma-dialog {
+    width: min(96vw, 1180px);
+    max-height: 92vh;
+    margin: auto;
+    background: var(--forma-paper);
+    color: var(--forma-ink);
+    border: 1px solid rgba(5, 5, 5, 0.25);
+    overflow: auto;
+  }
+
+  .forma-dialog::backdrop {
+    background: rgba(5, 5, 5, 0.75);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  .forma-dialog__inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(1.2rem, 2.5vw, 2.5rem);
+    padding: clamp(1rem, 2.5vw, 2rem);
+  }
+
+  .forma-dialog__close {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.7rem;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: rgba(5, 5, 5, 0.5);
+    color: #fff;
+    font-size: 1.1rem;
+    line-height: 1;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .forma-dialog__close:hover {
+    background: #fff;
+    color: #050505;
+  }
+
+  .forma-dialog__gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    min-width: 0;
+  }
+
+  .forma-dialog__stage {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--forma-line);
+    background: #e5e5e5;
+  }
+
+  .forma-dialog__stage :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    filter: saturate(1.05) contrast(1.02);
+  }
+
+  .forma-dialog__counter {
+    position: absolute;
+    left: 0.7rem;
+    bottom: 0.6rem;
+    padding: 0.25rem 0.45rem;
+    background: rgba(5, 5, 5, 0.55);
+    font-family: var(--font-mono);
+    font-size: 0.45rem;
+    letter-spacing: 0.1em;
+    color: #fff;
+  }
+
+  .forma-dialog__thumbs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .forma-dialog__thumbs button {
+    overflow: hidden;
+    border: 1px solid transparent;
+    opacity: 0.55;
+    transition:
+      opacity 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .forma-dialog__thumbs button:hover,
+  .forma-dialog__thumbs button.is-active {
+    opacity: 1;
+    border-color: var(--forma-ink);
+  }
+
+  .forma-dialog__thumbs img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    filter: saturate(1.05) contrast(1.02);
+  }
+
+  .forma-dialog__body {
+    min-width: 0;
+    padding-top: 0.4rem;
+  }
+
+  .forma-dialog__title {
+    margin-top: 0.8rem;
+    font-size: clamp(2rem, 3.6vw, 3.2rem);
+  }
+
+  .forma-dialog__loc {
+    margin-top: 0.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(5, 5, 5, 0.5);
+  }
+
+  .forma-dialog__desc {
+    margin-top: 1rem;
+    font-size: 0.86rem;
+    line-height: 1.7;
+    color: rgba(5, 5, 5, 0.65);
+  }
+
+  .forma-dialog__facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin-top: 1.2rem;
+    padding-block: 1rem;
+    border-block: 1px solid var(--forma-line);
+  }
+
+  .forma-dialog__facts dt {
+    font-family: var(--font-mono);
+    font-size: 0.43rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(5, 5, 5, 0.42);
+  }
+
+  .forma-dialog__facts dd {
+    margin-top: 0.2rem;
+    font-family: var(--font-newsreader);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .forma-dialog__features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1rem;
+  }
+
+  .forma-dialog__features li {
+    padding: 0.3rem 0.55rem;
+    border: 1px solid var(--forma-line);
+    font-family: var(--font-mono);
+    font-size: 0.44rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(5, 5, 5, 0.6);
+  }
+
+  .forma-dialog__cta {
+    width: 100%;
+    margin-top: 1.4rem;
+  }
+
+  /* Responsive ------------------------------------------------------------- */
+
+  @media (max-width: 1080px) {
+    .forma-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .forma-hero__grid,
+    .forma-approach__grid,
+    .forma-contact__grid {
+      grid-template-columns: 1fr;
+      gap: 2.2rem;
+    }
+
+    .forma-hero__figure {
+      max-width: 680px;
+    }
+
+    .forma-hero__figure :global(img) {
+      aspect-ratio: 4 / 3.2;
+    }
+
+    .forma-approach__figure {
+      max-width: 560px;
+    }
+
+    .forma-approach__figure :global(img) {
+      aspect-ratio: 4 / 3.4;
+    }
+
+    .forma-collection__head {
+      grid-template-columns: 1fr;
+      gap: 1.4rem;
+    }
+
+    .forma-dialog__inner {
+      grid-template-columns: 1fr;
+    }
+
+    .forma-dialog__stage :global(img) {
+      aspect-ratio: 16 / 10;
+    }
+  }
+
+  @media (max-width: 1000px) {
+    .forma-nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      display: none;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      padding: 0.5rem var(--forma-pad) 1.2rem;
+      background: rgba(244, 244, 244, 0.98);
+      border-bottom: 1px solid var(--forma-line);
+    }
+
+    .forma-nav.is-open {
+      display: flex;
+    }
+
+    .forma-nav a {
+      width: 100%;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--forma-line);
+    }
+
+    .forma-burger {
+      display: grid;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .forma-hero__title {
+      font-size: clamp(3rem, 13.5vw, 5.4rem);
+    }
+
+    .forma-hero__stats {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+
+    .forma-hero__stats div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px dotted rgba(5, 5, 5, 0.16);
+    }
+
+    .forma-grid {
+      grid-template-columns: 1fr;
+      max-width: 560px;
+    }
+
+    .forma-count {
+      margin-left: 0;
+    }
+
+    .forma-form__row {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .forma-footer__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .forma-footer__brand {
+      grid-column: 1 / -1;
+    }
+
+    .forma-dialog__inner {
+      padding-top: 3rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .forma-header__cta {
+      display: none;
+    }
+
+    .forma-footer__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .forma-footer__top .forma-btn {
+      width: 100%;
+    }
+
+    .forma-dialog__facts {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .forma-marquee__track {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-forma-header]');
+  const burger = document.querySelector<HTMLButtonElement>('[data-forma-menu]');
+  const nav = document.querySelector<HTMLElement>('#forma-nav');
+
+  if (header && burger && nav) {
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const setOpen = (open: boolean) => {
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Zavřít menu / Close menu' : 'Otevřít menu / Open menu');
+      nav.classList.toggle('is-open', open);
+      header.classList.toggle('is-open', open);
+    };
+
+    burger.addEventListener('click', () => setOpen(burger.getAttribute('aria-expanded') !== 'true'));
+    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1000) setOpen(false);
+    });
+  }
+
+  /* Collection filtering --------------------------------------------------- */
+  const search = document.querySelector<HTMLInputElement>('[data-forma-search]');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-forma-card]'));
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-forma-filter]'));
+  const count = document.querySelector<HTMLElement>('[data-forma-count]');
+  const empty = document.querySelector<HTMLElement>('[data-forma-empty]');
+  const reset = document.querySelector<HTMLButtonElement>('[data-forma-reset]');
+  const grid = document.querySelector<HTMLElement>('[data-forma-grid]');
+
+  let activeFilter = 'all';
+  let query = '';
+
+  const countLabels = () => {
+    const lang = document.documentElement.lang;
+    return {
+      one: lang === 'en' ? 'property' : 'nemovitost',
+      many: lang === 'en' ? 'properties' : 'nemovitostí',
+    };
+  };
+
+  const applyFilter = () => {
+    if (!cards.length) return;
+    let visible = 0;
+    cards.forEach((card) => {
+      const type = card.dataset.type ?? '';
+      const haystack = card.dataset.search ?? '';
+      const matchesType = activeFilter === 'all' || type === activeFilter;
+      const matchesQuery = !query || haystack.includes(query);
+      const show = matchesType && matchesQuery;
+      card.classList.toggle('is-hidden', !show);
+      if (show) visible += 1;
+    });
+
+    if (count) {
+      const labels = countLabels();
+      count.textContent = `${visible} ${visible === 1 ? labels.one : labels.many}`;
+    }
+    if (empty) empty.hidden = visible !== 0;
+    if (grid) grid.hidden = visible === 0;
+  };
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      activeFilter = chip.dataset.formaFilter ?? 'all';
+      chips.forEach((c) => {
+        const active = c === chip;
+        c.classList.toggle('is-active', active);
+        c.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      applyFilter();
+    });
+  });
+
+  search?.addEventListener('input', () => {
+    query = search.value.trim().toLowerCase();
+    applyFilter();
+  });
+
+  reset?.addEventListener('click', () => {
+    activeFilter = 'all';
+    query = '';
+    if (search) search.value = '';
+    chips.forEach((c, i) => {
+      const active = i === 0;
+      c.classList.toggle('is-active', active);
+      c.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    applyFilter();
+  });
+
+  /* Property detail dialog ------------------------------------------------- */
+  const dialog = document.querySelector<HTMLDialogElement>('[data-forma-dialog]');
+  const openButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-forma-open]'));
+  const propertySelect = document.querySelector<HTMLSelectElement>('[data-forma-property]');
+
+  if (dialog && openButtons.length) {
+    const main = dialog.querySelector<HTMLImageElement>('[data-forma-main]');
+    const thumbs = dialog.querySelector<HTMLElement>('[data-forma-thumbs]');
+    const typeEl = dialog.querySelector<HTMLElement>('[data-forma-type]');
+    const titleEl = dialog.querySelector<HTMLElement>('[data-forma-title]');
+    const locEl = dialog.querySelector<HTMLElement>('[data-forma-loc]');
+    const descEl = dialog.querySelector<HTMLElement>('[data-forma-desc]');
+    const areaEl = dialog.querySelector<HTMLElement>('[data-forma-area]');
+    const roomsEl = dialog.querySelector<HTMLElement>('[data-forma-rooms]');
+    const yearEl = dialog.querySelector<HTMLElement>('[data-forma-year]');
+    const priceEl = dialog.querySelector<HTMLElement>('[data-forma-price]');
+    const featuresEl = dialog.querySelector<HTMLElement>('[data-forma-features]');
+    const counterEl = dialog.querySelector<HTMLElement>('[data-forma-counter]');
+    const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-forma-close]');
+    const inquireBtn = dialog.querySelector<HTMLButtonElement>('[data-forma-inquire]');
+    const lang = document.documentElement.lang;
+    let currentId = '';
+    let lastFocus: HTMLElement | null = null;
+
+    const setSlide = (index: number) => {
+      const data = dialogData[currentId];
+      if (!data || !main) return;
+      const slide = data.gallery[index];
+      if (!slide) return;
+      main.src = slide.full;
+      main.alt = data.name;
+      if (counterEl) {
+        counterEl.textContent = `${String(index + 1).padStart(2, '0')} / ${String(data.gallery.length).padStart(2, '0')}`;
+      }
+      thumbs?.querySelectorAll('button').forEach((b, i) => b.classList.toggle('is-active', i === index));
+    };
+
+    const renderThumbs = () => {
+      const data = dialogData[currentId];
+      if (!thumbs || !data) return;
+      thumbs.innerHTML = '';
+      data.gallery.forEach((slide, i) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-label', `${data.name} — ${i + 1}`);
+        const img = document.createElement('img');
+        img.src = slide.src;
+        img.alt = '';
+        img.loading = 'lazy';
+        button.append(img);
+        button.addEventListener('click', () => setSlide(i));
+        thumbs.append(button);
+      });
+    };
+
+    const openProperty = (id: string) => {
+      const data = dialogData[id];
+      if (!data) return;
+      currentId = id;
+      lastFocus = document.activeElement as HTMLElement;
+      if (typeEl) typeEl.textContent = data.typeLabel;
+      if (titleEl) titleEl.textContent = data.name;
+      if (locEl) locEl.textContent = data.location;
+      if (descEl) descEl.textContent = data.long;
+      if (areaEl) areaEl.textContent = data.area;
+      if (roomsEl) roomsEl.textContent = data.rooms;
+      if (yearEl) yearEl.textContent = data.year;
+      if (priceEl) priceEl.textContent = `${data.price} Kč`;
+      if (featuresEl) {
+        featuresEl.innerHTML = '';
+        data.features.forEach((f) => {
+          const li = document.createElement('li');
+          li.textContent = f;
+          featuresEl.append(li);
+        });
+      }
+      renderThumbs();
+      setSlide(0);
+      dialog.showModal();
+      closeBtn?.focus();
+      void lang;
+    };
+
+    openButtons.forEach((button) => {
+      button.addEventListener('click', () => openProperty(button.dataset.formaOpen ?? ''));
+    });
+
+    closeBtn?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => lastFocus?.focus());
+
+    inquireBtn?.addEventListener('click', () => {
+      dialog.close();
+      if (propertySelect && currentId) {
+        propertySelect.value = currentId;
+        propertySelect.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.setTimeout(() => document.querySelector<HTMLElement>('#forma-name')?.focus({ preventScroll: true }), 650);
+    });
+  }
+
+  /* Demo enquiry form ------------------------------------------------------ */
+  const form = document.querySelector<HTMLFormElement>('[data-forma-form]');
+  if (form) {
+    const setError = (name: string, message: string | null) => {
+      const field = form.querySelector<HTMLElement>(`[name="${name}"]`)?.closest<HTMLElement>('.forma-field');
+      const error = form.querySelector<HTMLElement>(`[data-error="${name}"]`);
+      if (field) field.classList.toggle('is-invalid', Boolean(message));
+      if (error) {
+        error.textContent = message ?? '';
+        error.hidden = !message;
+      }
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const value = (key: string) => String(data.get(key) ?? '').trim();
+      const name = value('name');
+      const email = value('email');
+      const message = value('message');
+
+      const messages = {
+        name: name.length >= 2 ? null : (form.dataset.errName ?? 'Zadejte prosím své jméno.'),
+        email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? null : (form.dataset.errEmail ?? 'Zadejte platnou e-mailovou adresu.'),
+        message: message.length >= 10 ? null : (form.dataset.errMessage ?? 'Napište prosím alespoň krátkou zprávu.'),
+      };
+
+      (Object.keys(messages) as Array<keyof typeof messages>).forEach((key) => setError(key, messages[key]));
+      const status = form.querySelector<HTMLElement>('[data-forma-status]');
+      if (!status) return;
+
+      const firstKey = (Object.keys(messages) as Array<keyof typeof messages>).find((key) => messages[key]);
+      if (firstKey) {
+        status.hidden = true;
+        form.querySelector<HTMLElement>(`[name="${firstKey}"]`)?.focus();
+        return;
+      }
+
+      const propertyName = propertySelect?.selectedOptions[0]?.textContent ?? '';
+
+      status.innerHTML = '';
+      const strong = document.createElement('strong');
+      strong.textContent = form.dataset.demoTitle ?? 'Toto je ukázková poptávka.';
+      const p1 = document.createElement('p');
+      p1.textContent = form.dataset.demoText ?? 'Nic nebylo odesláno ani uloženo.';
+      const p2 = document.createElement('p');
+      p2.textContent = `${name} · ${email}${propertyName ? ` · ${propertyName}` : ''}`;
+      const small = document.createElement('small');
+      small.textContent = form.dataset.demoHint ?? '';
+      status.append(strong, p1, p2, small);
+      status.hidden = false;
+      status.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+  }
+
+  /* Data for the dialog, generated from the page's own markup --------------- */
+  const dialogData: Record<
+    string,
+    {
+      name: string;
+      location: string;
+      typeLabel: string;
+      long: string;
+      area: string;
+      rooms: string;
+      year: string;
+      price: string;
+      features: string[];
+      gallery: { src: string; full: string }[];
+    }
+  > = JSON.parse(document.querySelector<HTMLScriptElement>('[data-forma-data]')?.textContent ?? '{}');
+</script>
+
+<script type="application/json" data-forma-data set:html={JSON.stringify(
+  Object.fromEntries(
+    properties.map((p) => [
+      p.id,
+      {
+        name: p.name,
+        location: p.location,
+        typeLabel: t.collection.typeLabels[p.type as keyof typeof t.collection.typeLabels],
+        long: p.long,
+        area: p.area,
+        rooms: p.rooms,
+        year: p.year,
+        price: p.price,
+        features: [...p.features],
+        gallery: p.gallery,
+      },
+    ]),
+  ),
+)} />

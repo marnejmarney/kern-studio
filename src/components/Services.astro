@@ -1,0 +1,421 @@
+---
+import { Image } from 'astro:assets';
+import { copy } from '@/data/i18n';
+import type { Lang } from '@/data/routes';
+import serviceWeb from '@/assets/images/restaurant-ambience.jpg';
+import serviceVoice from '@/assets/images/auto-garage.jpg';
+import serviceSystems from '@/assets/images/auto-hero.jpg';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const s = t.services;
+
+const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 9.8 9.8 2.2M3.6 2.2h6.2v6.2" stroke="currentColor" stroke-width="1.3"/></svg>`;
+const check = `<svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m2.4 7.4 2.9 2.9 6.3-6.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+const media = [
+  {
+    src: serviceWeb,
+    alt: lang === 'cs' ? 'Teplé světlo restauračního interiéru s hosty u stolu' : 'Warm light of a restaurant interior with guests at a table',
+    label: 'DESIGN / CODE / CONTENT',
+  },
+  {
+    src: serviceVoice,
+    alt: lang === 'cs' ? 'Sportovní vozy v tmavém ateliéru pod bodovým světlem' : 'Sports cars in a dark atelier under spotlights',
+    label: 'VOICE / AI / AUTOMATION',
+  },
+  {
+    src: serviceSystems,
+    alt: lang === 'cs' ? 'Tmavý automobil v pohybu na večerní silnici' : 'Dark car in motion on an evening road',
+    label: 'SYSTEMS / DATA / FLOW',
+  },
+];
+---
+
+<section class="section services" id="services" data-spy="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <header class="section-head services__head" data-reveal-lines>
+      <p class="eyebrow section-head__eyebrow">{s.eyebrow}</p>
+      <div class="section-head__row">
+        <h2 class="display-light section-head__title" id="services-title">
+          <span class="section-head__origin" aria-hidden="true">{s.origin}</span>
+          <span class="line-mask"><span>{s.title}</span></span>
+        </h2>
+        <div class="section-head__aside" data-reveal style="--reveal-delay: 180ms">
+          <p class="section-head__lead">{s.lead}</p>
+          <ul class="services__chips" aria-label={s.title}>
+            {s.items.map((item) => <li class="services__chip">{item.name}</li>)}
+          </ul>
+          <p class="services__meta">{s.meta}</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="services__list">
+      {
+        s.items.map((item, i) => (
+          <article class={`service service--${item.num}`} data-reveal="fade">
+            <div class="service__intro">
+              <div class="service__meta">
+                <span class="service__num" aria-hidden="true">{item.num}</span>
+                <span class="service__tag">{item.tag}</span>
+              </div>
+              <h3 class="service__name">{item.name}</h3>
+              <p class="service__desc">{item.desc}</p>
+              <ul class="service__list">
+                {item.list.map((entry) => (
+                  <li>
+                    <span class="service__check" aria-hidden="true" set:html={check} />
+                    <span>{entry}</span>
+                  </li>
+                ))}
+              </ul>
+              <a class="service__cta" href="#contact" data-prefill={item.prefill}>
+                <span>{item.cta}</span>
+                <span class="service__cta-icon" aria-hidden="true" set:html={arrow} />
+              </a>
+            </div>
+
+            <div class="service__media">
+              <Image
+                src={media[i].src}
+                alt={media[i].alt}
+                class="service__img"
+                widths={[600, 900, 1200, 1600]}
+                sizes="(max-width: 900px) 100vw, 52vw"
+                loading="lazy"
+              />
+              <span class="service__media-tag">
+                <i aria-hidden="true" />
+                {media[i].label}
+              </span>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .services {
+    padding-top: clamp(3.4rem, 6vw, 5.6rem);
+    background: transparent;
+  }
+
+  .services__head {
+    margin-bottom: clamp(2.4rem, 4.6vw, 4rem);
+  }
+
+  .services__head .section-head__row {
+    gap: clamp(1.2rem, 2.2vw, 1.8rem);
+  }
+
+  .services__head .section-head__origin {
+    margin-bottom: clamp(0.8rem, 1.4vw, 1.1rem);
+  }
+
+  .services__head .section-head__title {
+    max-width: 20ch;
+    font-size: clamp(2.7rem, 7.4vw, 7.6rem);
+    color: var(--ink);
+  }
+
+  .services .section-head__aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(1.1rem, 1.9vw, 1.5rem);
+    max-width: 68ch;
+  }
+
+  .services .section-head__lead {
+    color: var(--muted);
+  }
+
+  .services__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .services__chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.68rem 1.15rem;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--r-pill);
+    background: var(--ink);
+    box-shadow: 0 10px 22px -14px rgba(12, 11, 10, 0.6);
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #f1ece4;
+  }
+
+  .services__meta {
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+    width: 100%;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    color: var(--accent-deep);
+  }
+
+  .services__list {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.1rem, 2.2vw, 1.9rem);
+  }
+
+  .service {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    min-height: clamp(420px, 36vw, 540px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--r-xl);
+    background: var(--card);
+    color: #f3efe8;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+      transform 0.75s var(--ease),
+      box-shadow 0.75s var(--ease);
+  }
+
+  .service:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 46px 90px -40px rgba(18, 14, 9, 0.62), 0 2px 6px rgba(18, 14, 9, 0.08);
+  }
+
+  .service__intro {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: clamp(1.7rem, 3.6vw, 3.6rem) clamp(1.5rem, 3.4vw, 3.4rem);
+  }
+
+  .service__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .service__num {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+  }
+
+  .service__tag {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.42);
+  }
+
+  .service__name {
+    margin-top: clamp(0.8rem, 1.4vw, 1.15rem);
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 3.1vw, 3.05rem);
+    font-weight: 300;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+    text-wrap: balance;
+  }
+
+  .service__desc {
+    max-width: 46ch;
+    margin-top: clamp(0.75rem, 1.3vw, 1.05rem);
+    font-size: clamp(0.92rem, 1vw, 1.02rem);
+    line-height: 1.68;
+    color: #a8a299;
+  }
+
+  .service__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.62rem 1.5rem;
+    margin-top: clamp(1.4rem, 2.4vw, 2.05rem);
+  }
+
+  .service__list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    font-size: 0.84rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: #dad5cc;
+  }
+
+  .service__check {
+    flex: none;
+    display: inline-flex;
+    margin-top: 0.2rem;
+    color: var(--accent);
+  }
+
+  .service__check :global(svg) {
+    width: 0.78rem;
+    height: 0.78rem;
+  }
+
+  .service__cta {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: clamp(1.5rem, 2.6vw, 2.2rem);
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.32);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+    transition:
+      color 0.4s var(--ease),
+      border-color 0.4s var(--ease),
+      gap 0.4s var(--ease);
+  }
+
+  .service__cta-icon {
+    display: inline-flex;
+  }
+
+  .service__cta-icon :global(svg) {
+    width: 0.76rem;
+    height: 0.76rem;
+    transition: transform 0.45s var(--ease);
+  }
+
+  .service__cta:hover,
+  .service__cta:focus-visible {
+    gap: 0.75rem;
+    border-color: var(--accent);
+    color: var(--accent-2);
+  }
+
+  .service__cta:hover .service__cta-icon :global(svg),
+  .service__cta:focus-visible .service__cta-icon :global(svg) {
+    transform: translate3d(2px, -2px, 0);
+  }
+
+  .service__media {
+    position: relative;
+    min-width: 0;
+    min-height: 100%;
+    overflow: hidden;
+    background: #141210;
+  }
+
+  .service__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, var(--card) 0%, rgba(13, 12, 11, 0.72) 10%, rgba(13, 12, 11, 0) 44%),
+      linear-gradient(0deg, rgba(13, 12, 11, 0.55) 0%, rgba(13, 12, 11, 0) 34%);
+  }
+
+  .service__media :global(.service__img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.02);
+    transition:
+      transform 1.4s var(--ease),
+      filter 0.8s ease;
+    filter: saturate(1.04) contrast(1.02);
+  }
+
+  .service:hover .service__media :global(.service__img) {
+    transform: scale(1.08);
+    filter: saturate(1.1) contrast(1.03);
+  }
+
+  .service__media-tag {
+    position: absolute;
+    right: 1.2rem;
+    bottom: 1.2rem;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--r-pill);
+    background: rgba(10, 9, 8, 0.58);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.14em;
+    color: #f3eee6;
+    white-space: nowrap;
+  }
+
+  .service__media-tag i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  @media (max-width: 900px) {
+    .service {
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
+
+    .service__media {
+      order: -1;
+      aspect-ratio: 16 / 10;
+      min-height: 0;
+    }
+
+    .service__media::after {
+      background:
+        linear-gradient(0deg, var(--card) 0%, rgba(13, 12, 11, 0.6) 9%, rgba(13, 12, 11, 0) 36%),
+        linear-gradient(180deg, rgba(13, 12, 11, 0.35) 0%, rgba(13, 12, 11, 0) 30%);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .service__list {
+      grid-template-columns: 1fr;
+    }
+
+    .service__media {
+      aspect-ratio: 16 / 11;
+    }
+
+    .service__media-tag {
+      right: 0.85rem;
+      bottom: 0.85rem;
+      font-size: 0.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,442 @@
+/* ==========================================================================
+   KERN® — concept demo base styles
+   Standalone concept pages share this minimal reset and the demo bar.
+   Every concept brings its own visual language on top of it; the shared
+   shell follows the KERN® warm-grey / charcoal / champagne-gold palette.
+   ========================================================================== */
+
+:root {
+  --k-black: #0b0a09;
+  --k-dark: #151311;
+  --k-white: #ffffff;
+  --k-light: #e2ddd6;
+  --k-mid: #9c968d;
+  --k-border: rgba(255, 255, 255, 0.12);
+
+  --k-bg: #d5d2cd;
+  --k-paper: #f0ede8;
+  --k-accent: #c9a266;
+  --k-accent-light: #e2c592;
+  --k-accent-deep: #8a6a36;
+  --k-accent-ink: #1a1409;
+
+  --font-sans: 'Inter Tight Variable', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Manrope Variable', 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', Consolas, monospace;
+  --font-cormorant: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
+  --font-newsreader: 'Newsreader Variable', 'Newsreader', Georgia, serif;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --bar-h: 46px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body.concept {
+  min-height: 100vh;
+  background: var(--k-black);
+  color: var(--k-white);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+body.concept--light {
+  background: var(--k-paper);
+  color: #0c0b0a;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+  filter: saturate(1.04) contrast(1.02);
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--k-accent);
+  color: var(--k-accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+dialog {
+  padding: 0;
+  border: 0;
+  color: inherit;
+}
+
+dialog::backdrop {
+  background: rgba(11, 10, 9, 0.78);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.concept-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Concept / demo bar — dark pill strip
+   -------------------------------------------------------------------------- */
+
+.concept-bar {
+  position: relative;
+  z-index: 60;
+  background: rgba(11, 10, 9, 0.96);
+  color: var(--k-white);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.concept-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  width: 100%;
+  max-width: 1760px;
+  min-height: var(--bar-h);
+  margin-inline: auto;
+  padding-inline: clamp(0.9rem, 2.6vw, 2.4rem);
+}
+
+.concept-bar__left,
+.concept-bar__right {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.55rem, 1.3vw, 1rem);
+  min-width: 0;
+}
+
+.concept-bar__brand {
+  display: inline-flex;
+  align-items: flex-start;
+  padding: 0.4rem 0.72rem;
+  border-radius: 999px;
+  background: var(--k-white);
+  color: #0c0b0a;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.concept-bar__brand:hover {
+  background: var(--k-accent);
+  color: var(--k-accent-ink);
+}
+
+.concept-bar__brand sup {
+  margin-left: 0.1em;
+  margin-top: -0.1em;
+  font-family: var(--font-body);
+  font-size: 0.42em;
+  letter-spacing: 0;
+}
+
+.concept-bar__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 0.78rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f1ece4;
+  white-space: nowrap;
+}
+
+.concept-bar__badge i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--k-accent);
+  box-shadow: 0 0 0 3px rgba(201, 162, 102, 0.25);
+  animation: concept-blink 1.8s ease-in-out infinite;
+}
+
+@keyframes concept-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.concept-bar__note {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8d877e;
+  white-space: nowrap;
+}
+
+.concept-bar__lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #8d877e;
+}
+
+.concept-bar__lang > span {
+  opacity: 0.4;
+}
+
+.concept-bar__lang a {
+  padding: 0.28rem 0.55rem;
+  border-radius: 999px;
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.concept-bar__lang a:hover {
+  color: var(--k-white);
+}
+
+.concept-bar__lang a.is-active {
+  background: var(--k-white);
+  color: #0c0b0a;
+}
+
+.concept-bar__case {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  font-family: var(--font-mono);
+  font-size: 0.53rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--k-white);
+  white-space: nowrap;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.concept-bar__case:hover {
+  background: var(--k-accent);
+  color: var(--k-accent-ink);
+}
+
+.concept-bar__case span {
+  transition: transform 0.35s var(--ease);
+}
+
+.concept-bar__case:hover span:last-child {
+  transform: translate3d(2px, -2px, 0);
+}
+
+/* --------------------------------------------------------------------------
+   Shared demo notices & form feedback
+   -------------------------------------------------------------------------- */
+
+.concept-demo-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-radius: 16px;
+  background: rgba(201, 162, 102, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  opacity: 0.86;
+}
+
+.concept-demo-note::before {
+  content: '!';
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.05rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.concept-form-status {
+  padding: 1rem 1.1rem;
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-radius: 16px;
+  background: rgba(201, 162, 102, 0.1);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.concept-form-status strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.concept-form-status ul {
+  margin-top: 0.4rem;
+  padding-left: 1rem;
+  list-style: disc;
+}
+
+.concept-form-status li {
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+/* --------------------------------------------------------------------------
+   Motion preferences
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --bar-h: 42px;
+  }
+
+  .concept-bar__note {
+    display: none;
+  }
+
+  .concept-bar__case {
+    font-size: 0.48rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .concept-bar__badge {
+    font-size: 0.44rem;
+    padding: 0.3rem 0.6rem;
+  }
+
+  .concept-bar__case span:first-child {
+    display: none;
+  }
+
+  .concept-bar__lang {
+    font-size: 0.5rem;
+  }
+}

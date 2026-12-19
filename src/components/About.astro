@@ -1,0 +1,385 @@
+---
+import { Image } from 'astro:assets';
+import { copy } from '@/data/i18n';
+import type { Lang } from '@/data/routes';
+import aboutImage from '@/assets/images/estate-interior-3.jpg';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const a = t.about;
+const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 9.8 9.8 2.2M3.6 2.2h6.2v6.2" stroke="currentColor" stroke-width="1.3"/></svg>`;
+
+const lines = a.lines.map((line) => {
+  const idx = line.lastIndexOf(a.highlight);
+  if (idx === -1) return { before: line, hit: '', after: '' };
+  return {
+    before: line.slice(0, idx),
+    hit: a.highlight,
+    after: line.slice(idx + a.highlight.length),
+  };
+});
+---
+
+<section class="section about" id="about" data-spy="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <header class="about__head">
+      <p class="eyebrow about__eyebrow" data-reveal="fade">{a.eyebrow}</p>
+      <p class="about__origin" data-reveal="fade" style="--reveal-delay: 80ms">{a.origin}</p>
+
+      <h2 class="display-light about__title" id="about-title" data-reveal-lines>
+        {
+          lines.map((line, i) => (
+            <span class="line-mask">
+              <span style={`--line-i:${i}`}>
+                {line.before}
+                {line.hit && <span class="about__hl">{line.hit}</span>}
+                {line.after}
+              </span>
+            </span>
+          ))
+        }
+      </h2>
+    </header>
+
+    <div class="about__grid">
+      <figure class="about__figure" data-reveal="clip">
+        <div class="about__figure-frame">
+          <Image
+            src={aboutImage}
+            alt={a.imageAlt}
+            class="about__img"
+            widths={[480, 760, 1100]}
+            sizes="(max-width: 960px) 92vw, 40vw"
+            loading="lazy"
+          />
+          <span class="about__figure-tag">
+            <i aria-hidden="true" />
+            {a.imageTag}
+          </span>
+        </div>
+        <figcaption class="about__caption">
+          <span class="about__caption-index" aria-hidden="true">FIG. 01</span>
+          <span>{a.imageCaption}</span>
+        </figcaption>
+      </figure>
+
+      <div class="about__content">
+        <div class="about__copy" data-reveal>
+          {
+            a.paragraphs.map((p, i) => (
+              <p class:list={['about__para', { 'about__para--lead': i === 0 }]}>{p}</p>
+            ))
+          }
+          <a class="text-link text-link--dark about__link" href="#services">
+            <span>{a.link}</span>
+            <span aria-hidden="true" set:html={arrow} />
+          </a>
+        </div>
+
+        <ol class="about__pillars">
+          {
+            a.pillars.map((pillar, i) => (
+              <li class="about-pillar" data-reveal="fade" style={`--reveal-delay:${i * 90}ms`}>
+                <span class="about-pillar__num" aria-hidden="true">{pillar.num}</span>
+                <div class="about-pillar__body">
+                  <h3 class="about-pillar__title">{pillar.title}</h3>
+                  <p class="about-pillar__text">{pillar.text}</p>
+                </div>
+                <span class="about-pillar__mark" aria-hidden="true">↗</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    padding-top: clamp(3rem, 6vw, 5.5rem);
+    background: transparent;
+    overflow: clip;
+  }
+
+  .about__head {
+    margin-bottom: clamp(2.4rem, 5vw, 4.8rem);
+  }
+
+  .about__eyebrow {
+    margin-bottom: clamp(1.2rem, 2.2vw, 1.9rem);
+  }
+
+  .about__origin {
+    margin-bottom: clamp(0.8rem, 1.4vw, 1.15rem);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+  }
+
+  .about__title {
+    max-width: 22ch;
+    font-size: clamp(2.3rem, 6.8vw, 7.3rem);
+    line-height: 0.99;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+
+  .about__title .line-mask {
+    padding-right: 0.06em;
+    margin-right: -0.06em;
+  }
+
+  .about__hl {
+    display: inline-block;
+    padding-inline: 0.05em;
+    background: linear-gradient(
+      180deg,
+      transparent 62%,
+      rgba(201, 162, 102, 0.78) 62%,
+      rgba(201, 162, 102, 0.78) 91%,
+      transparent 91%
+    );
+    color: var(--ink);
+  }
+
+  .about__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: clamp(2rem, 5.5vw, 6rem);
+  }
+
+  .about__figure {
+    position: sticky;
+    top: calc(var(--header-h) + 1.6rem);
+    min-width: 0;
+  }
+
+  .about__figure-frame {
+    position: relative;
+    aspect-ratio: 4 / 4.5;
+    border-radius: var(--r-xl);
+    background: #17140f;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .about__figure-frame :global(.about__img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.5s var(--ease);
+  }
+
+  .about__figure:hover .about__figure-frame :global(.about__img) {
+    transform: scale(1.045);
+  }
+
+  .about__figure-tag {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.48rem 0.82rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--r-pill);
+    background: rgba(10, 9, 8, 0.55);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #f3eee6;
+  }
+
+  .about__figure-tag i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .about__caption {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    margin-top: 0.95rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .about__caption-index {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.13em;
+    color: var(--accent-deep);
+  }
+
+  .about__content {
+    min-width: 0;
+  }
+
+  .about__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .about__para {
+    max-width: 62ch;
+    font-size: clamp(0.95rem, 1.05vw, 1.03rem);
+    line-height: 1.72;
+    color: var(--muted);
+  }
+
+  .about__para--lead {
+    max-width: 30ch;
+    margin-bottom: 0.35rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.85vw, 1.72rem);
+    font-weight: 500;
+    line-height: 1.32;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+  }
+
+  .about__link {
+    margin-top: 0.5rem;
+  }
+
+  .about__link:hover,
+  .about__link:focus-visible {
+    border-color: var(--accent-deep);
+    color: var(--accent-deep);
+  }
+
+  .about__pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-top: clamp(1.9rem, 3.2vw, 2.7rem);
+  }
+
+  .about-pillar {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.8rem, 1.4vw, 1.1rem);
+    padding: clamp(0.95rem, 1.4vw, 1.25rem) clamp(1rem, 1.5vw, 1.4rem);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 22px;
+    background:
+      radial-gradient(60% 120% at 0% 0%, rgba(201, 162, 102, 0.08), transparent 70%),
+      var(--card);
+    color: #f3efe8;
+    box-shadow: var(--shadow-soft);
+    transition:
+      transform 0.55s var(--ease),
+      border-color 0.45s ease,
+      box-shadow 0.55s var(--ease);
+  }
+
+  .about-pillar:hover {
+    transform: translateY(-3px);
+    border-color: rgba(201, 162, 102, 0.34);
+    box-shadow: 0 36px 64px -34px rgba(18, 14, 9, 0.55);
+  }
+
+  .about-pillar__num {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+  }
+
+  .about-pillar__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .about-pillar__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.02rem, 1.24vw, 1.16rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: #ffffff;
+  }
+
+  .about-pillar__text {
+    margin-top: 0.22rem;
+    font-size: 0.86rem;
+    line-height: 1.56;
+    color: #a8a299;
+  }
+
+  .about-pillar__mark {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.15rem;
+    height: 2.15rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 0.82rem;
+    line-height: 1;
+    color: var(--accent);
+    transition:
+      background-color 0.4s ease,
+      border-color 0.4s ease,
+      color 0.4s ease,
+      transform 0.5s var(--ease);
+  }
+
+  .about-pillar:hover .about-pillar__mark {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    transform: translate3d(2px, -2px, 0);
+  }
+
+  @media (max-width: 960px) {
+    .about__grid {
+      grid-template-columns: 1fr;
+      gap: clamp(1.8rem, 4vw, 3rem);
+    }
+
+    .about__figure {
+      position: static;
+    }
+
+    .about__figure-frame {
+      aspect-ratio: 16 / 10;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .about__figure-frame {
+      aspect-ratio: 4 / 3.6;
+    }
+
+    .about-pillar__mark {
+      width: 1.9rem;
+      height: 1.9rem;
+      font-size: 0.74rem;
+    }
+  }
+</style>

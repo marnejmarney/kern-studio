@@ -1,0 +1,381 @@
+---
+import { copy } from '@/data/i18n';
+import { contactHref, type Lang } from '@/data/routes';
+import AiDemo from './AiDemo.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const a = t.ai;
+const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 9.8 9.8 2.2M3.6 2.2h6.2v6.2" stroke="currentColor" stroke-width="1.3"/></svg>`;
+---
+
+<section class="section ai-section" id="ai" data-spy="ai" aria-labelledby="ai-title">
+  <div class="wrap">
+    <header class="ai-section__head">
+      <div class="ai-section__head-main" data-reveal-lines>
+        <p class="eyebrow eyebrow--dark ai-section__eyebrow">{a.eyebrow}</p>
+        <h2 class="display-light ai-section__title" id="ai-title">
+          {a.titleLines.map((line, i) => (
+            <span class="line-mask">
+              <span style={`--line-i:${i}`} class:list={{ 'ai-section__outline': i === a.titleLines.length - 1 }}>
+                {line}
+              </span>
+            </span>
+          ))}
+        </h2>
+      </div>
+      <div class="ai-section__head-aside" data-reveal style="--reveal-delay: 160ms">
+        <p class="ai-section__lead">{a.lead}</p>
+        <p class="ai-section__simnote">
+          <span class="ai-section__simnote-dot" aria-hidden="true"></span>
+          {a.simulationNote}
+        </p>
+      </div>
+    </header>
+
+    <div class="ai-section__grid">
+      <div class="ai-section__demo" data-reveal="fade">
+        <AiDemo lang={lang} />
+      </div>
+
+      <aside class="ai-section__side" aria-label={a.capsLabel}>
+        <p class="ai-section__side-label" data-reveal="fade">
+          <span aria-hidden="true">+</span> {a.capsLabel}
+        </p>
+
+        <ol class="ai-caps">
+          {
+            a.caps.map((cap, i) => (
+              <li class="ai-cap" data-reveal="fade" style={`--reveal-delay:${i * 70}ms`}>
+                <span class="ai-cap__num" aria-hidden="true">{cap.num}</span>
+                <div class="ai-cap__body">
+                  <h3 class="ai-cap__title">{cap.title}</h3>
+                  <p class="ai-cap__text">{cap.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+
+        <div class="ai-section__ctas" data-reveal="fade">
+          <a class="btn btn--dark" href={contactHref(lang, 'ai-voice')} data-magnetic>
+            <span>{a.cta}</span>
+            <span class="btn__icon" aria-hidden="true" set:html={arrow} />
+          </a>
+          <a class="text-link text-link--dark" href={contactHref(lang, 'ai-automation')}>
+            <span>{a.ctaSecondary}</span>
+            <span aria-hidden="true" set:html={arrow} />
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ai-section {
+    position: relative;
+    isolation: isolate;
+    margin-inline: clamp(0.45rem, 1.2vw, 1rem);
+    padding-block: clamp(4.2rem, 8vw, 8rem);
+    border-radius: clamp(28px, 3vw, 44px);
+    background:
+      radial-gradient(46% 38% at 8% 4%, rgba(201, 162, 102, 0.17), transparent 70%),
+      radial-gradient(40% 42% at 96% 92%, rgba(255, 255, 255, 0.07), transparent 72%),
+      linear-gradient(180deg, #13110f 0%, #0b0a09 52%, #090807 100%);
+    color: #f3efe8;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: 0 50px 100px -50px rgba(18, 14, 9, 0.7);
+    overflow: hidden;
+  }
+
+  .ai-section__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.5fr);
+    align-items: end;
+    gap: clamp(2rem, 5vw, 6rem);
+    margin-bottom: clamp(2.6rem, 5vw, 4.6rem);
+  }
+
+  .ai-section__eyebrow {
+    margin-bottom: clamp(1.4rem, 2.6vw, 2.2rem);
+  }
+
+  /* Czech's second line ("DALŠÍHO ZAMĚSTNANCE.") is the longest localized
+     title line; its font-size is capped so the nowrap line fits its column. */
+  .ai-section__title {
+    font-size: clamp(2.35rem, 5.2vw, 5.7rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    color: #ffffff;
+  }
+
+  :global(html[lang='en']) .ai-section__title {
+    font-size: clamp(2.35rem, 6.2vw, 6.8rem);
+  }
+
+  .ai-section__title .line-mask > span {
+    white-space: nowrap;
+  }
+
+  .ai-section__outline {
+    color: transparent;
+    -webkit-text-stroke: clamp(1px, 0.1vw, 1.8px) var(--accent);
+  }
+
+  .ai-section__head-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding-bottom: 0.4rem;
+  }
+
+  .ai-section__lead {
+    font-size: clamp(0.98rem, 1.12vw, 1.1rem);
+    line-height: 1.7;
+    color: #b3ada4;
+  }
+
+  .ai-section__simnote {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.62rem 0.95rem;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.045);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    line-height: 1.6;
+    letter-spacing: 0.05em;
+    color: #cfc9c0;
+  }
+
+  .ai-section__simnote-dot {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-top: 0.36em;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: ai-note-blink 1.8s ease-in-out infinite;
+  }
+
+  @keyframes ai-note-blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.2;
+    }
+  }
+
+  .ai-section__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.58fr) minmax(0, 0.82fr);
+    align-items: start;
+    gap: clamp(1.4rem, 2.8vw, 2.8rem);
+  }
+
+  .ai-section__demo {
+    min-width: 0;
+  }
+
+  .ai-section__side {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: clamp(1.2rem, 2vw, 1.8rem);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--r-lg);
+    background: rgba(255, 255, 255, 0.035);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+
+  .ai-section__side-label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-bottom: 0.95rem;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #d6d0c7;
+  }
+
+  .ai-section__side-label span {
+    font-size: 0.85rem;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .ai-caps {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ai-cap {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.55rem;
+    padding-block: 1.1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    transition:
+      padding-left 0.5s var(--ease),
+      background-color 0.4s ease;
+  }
+
+  .ai-cap:hover {
+    padding-left: 0.45rem;
+  }
+
+  .ai-cap__num {
+    padding-top: 0.28rem;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+
+  .ai-cap__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 1.35vw, 1.28rem);
+    font-weight: 500;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    text-wrap: balance;
+  }
+
+  .ai-cap__text {
+    margin-top: 0.38rem;
+    font-size: 0.86rem;
+    line-height: 1.62;
+    color: #a8a299;
+  }
+
+  .ai-section__ctas {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.2rem;
+    margin-top: 1.4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .ai-section__ctas :global(.btn) {
+    width: 100%;
+    padding-block: 0.58rem;
+    border-color: #ffffff;
+    background: #ffffff;
+    color: var(--ink);
+    line-height: 1.3;
+    white-space: normal;
+    text-align: left;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .ai-section__ctas :global(.btn__icon) {
+    background: rgba(12, 11, 10, 0.08);
+  }
+
+  .ai-section__ctas :global(.btn:hover),
+  .ai-section__ctas :global(.btn:focus-visible) {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .ai-section__ctas :global(.text-link) {
+    border-color: rgba(255, 255, 255, 0.32);
+    color: #ffffff;
+  }
+
+  .ai-section__ctas :global(.text-link:hover),
+  .ai-section__ctas :global(.text-link:focus-visible) {
+    border-color: var(--accent);
+    color: var(--accent-2);
+  }
+
+  @media (max-width: 1180px) {
+    .ai-section__grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .ai-section__side {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(1.5rem, 4vw, 3.5rem);
+    }
+
+    .ai-section__side-label {
+      grid-column: 1 / -1;
+    }
+
+    .ai-caps {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(1.5rem, 4vw, 3.5rem);
+    }
+
+    .ai-section__ctas {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .ai-section__ctas :global(.btn) {
+      width: auto;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .ai-section__head {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .ai-section__lead {
+      max-width: 54ch;
+    }
+
+    /* Single-column layout: the title scales with the viewport again so it
+       stays large on tablets and fits inside the viewport on small phones. */
+    .ai-section__title,
+    :global(html[lang='en']) .ai-section__title {
+      font-size: clamp(1.35rem, 7.6vw, 2.95rem);
+    }
+  }
+
+  @media (max-width: 620px) {
+    .ai-caps {
+      grid-template-columns: 1fr;
+    }
+
+    .ai-section__side {
+      display: flex;
+    }
+
+    .ai-section__ctas {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.1rem;
+    }
+  }
+</style>

@@ -1,0 +1,1304 @@
+---
+import AiDemo from '@/components/AiDemo.astro';
+import { contactHref, routes, type Lang } from '@/data/routes';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const content = {
+  cs: {
+    nav: { demo: 'Demo', capabilities: 'Schopnosti', how: 'Jak to funguje', contact: 'Kontakt', cta: 'Chci asistenta', menuLabel: 'Hlavní navigace' },
+    hero: {
+      kicker: 'KERN VOICE® — AI telefonní operátor',
+      line1: 'Váš další',
+      line2: 'zaměstnanec.',
+      lead: 'AI asistent, který zvedne telefon, když vy nemůžete. Přijímá hovory, odpovídá z vašich informací, zapisuje rezervace a složitější případy předává člověku.',
+      cta1: 'Přehrát demo hovor',
+      cta2: 'Zjistit, co umí',
+      note: 'Toto je simulační demo. Žádný živý AI systém ani telefonní linka není připojena.',
+      stats: [
+        ['Dostupnost', '24 / 7'],
+        ['Jazyky', 'CZ / EN'],
+        ['Předání člověku', 'Kdykoli'],
+      ],
+    },
+    demo: {
+      eyebrow: '(01) — Ukázka',
+      title1: 'Poslechněte si',
+      title2: 'hovor.',
+      lead: 'Vyberte scénář a spusťte simulaci. Uvidíte průběh hovoru, přepis i to, jak by asistent pracoval s informacemi firmy.',
+    },
+    caps: {
+      eyebrow: '(02) — Schopnosti',
+      title1: 'Co všechno',
+      title2: 'umí.',
+      lead: 'Asistent není hlasová schránka. Pracuje s vaším obsahem, rozumí kontextu a drží se pravidel, která mu dáte.',
+      items: [
+        { num: '01', title: 'Přijímá hovory nonstop', text: 'Každý hovor zvedne okamžitě — večer, o víkendu, o svátcích. Bez fronty a bez zmeškaných příležitostí.' },
+        { num: '02', title: 'Odpovídá z vašich dat', text: 'Služby, ceny, otevírací doba, dostupnost. Odpovědi vycházejí z podkladů, které dostane — ne z domněnek.' },
+        { num: '03', title: 'Zapisuje rezervace', text: 'Domluví termín, ověří dostupnost a předá vám přehledné shrnutí hovoru i s kontaktem.' },
+        { num: '04', title: 'Předává složité případy', text: 'Když situace vyžaduje člověka, předá hovor i s kontextem. Bez opakování a bez ztráty informací.' },
+        { num: '05', title: 'Mluví česky i anglicky', text: 'Jazyk přizpůsobí volajícímu. Tón a tempo drží konzistentní s vaší značkou.' },
+        { num: '06', title: 'Měří se, co se děje', text: 'Přehled hovorů, témat a výsledků. Víte, na co se lidé ptají a kde se ztrácejí.' },
+      ],
+    },
+    how: {
+      eyebrow: '(03) — Jak to funguje',
+      title1: 'Od hovoru',
+      title2: 'k výsledku.',
+      lead: 'Tři kroky, které stojí mezi zazvoněním a hotovou rezervací. Zbytek je technologie, kterou nemusíte řešit.',
+      steps: [
+        { num: '01', title: 'Zvedne a rozpozná', text: 'Asistent převezme hovor, představí firmu a zjistí, s čím volající přichází.' },
+        { num: '02', title: 'Vyřeší nebo zapíše', text: 'Odpoví z vašich podkladů, domluví termín nebo zapíše poptávku s kontaktem.' },
+        { num: '03', title: 'Předá shrnutí', text: 'Vy dostanete přehled: kdo volal, co chtěl a co je potřeba udělat dál.' },
+      ],
+      integrationLabel: 'Napojení, se kterým počítáme',
+      integrations: ['Kalendář', 'CRM', 'E-mail', 'Telefonie', 'Rezervační systém', 'Vlastní API'],
+      integrationNote: 'Konkrétní napojení závisí na vašem systému. V tomto konceptu žádné napojení není aktivní.',
+    },
+    boundaries: {
+      eyebrow: '(04) — Hranice',
+      title1: 'Co to',
+      title2: 'není.',
+      lead: 'Poctivě: tohle je koncept rozhraní, ne hotový produkt. Nechceme, abyste odcházeli s dojmem, že už vám někdo zvedá telefon.',
+      items: [
+        'Není to živý AI model — přepis hovoru je předpřipravená simulace.',
+        'Není to náhrada člověka — složité a citlivé případy patří lidem.',
+        'Není to hotová integrace — napojení na vaše systémy by bylo součástí projektu.',
+        'Není to sběr dat — v demu se nic neukládá ani neodesílá.',
+      ],
+    },
+    cta: {
+      eyebrow: '(05) — Další krok',
+      title1: 'Chcete',
+      title2: 'takového asistenta?',
+      lead: 'Řekněte nám, jak dnes funguje váš telefon a co by měl asistent zvládnout. Navrhneme rozsah, scénáře a další kroky.',
+      primary: 'Popsat projekt',
+      secondary: 'Zpět na KERN®',
+      note: 'Ukázka rozhraní a přepisu. Žádný hovor není skutečný a žádná data se neukládají.',
+    },
+    footer: {
+      note: 'KERN VOICE® je koncept AI telefonního operátora vytvořený studiem KERN pro ukázku designu a interakcí. Nejde o produkt v provozu.',
+      case: 'Případová studie',
+      back: 'Zpět na KERN®',
+    },
+  },
+  en: {
+    nav: { demo: 'Demo', capabilities: 'Capabilities', how: 'How it works', contact: 'Contact', cta: 'I want one', menuLabel: 'Main navigation' },
+    hero: {
+      kicker: 'KERN VOICE® — AI telephone operator',
+      line1: 'Your next',
+      line2: 'employee.',
+      lead: 'An AI assistant that answers when you cannot. It takes calls, answers from your information, records bookings and hands complex cases to a human.',
+      cta1: 'Play the demo call',
+      cta2: 'See what it can do',
+      note: 'This is a simulation. No live AI system or telephone line is connected.',
+      stats: [
+        ['Availability', '24 / 7'],
+        ['Languages', 'CZ / EN'],
+        ['Handover', 'Any time'],
+      ],
+    },
+    demo: {
+      eyebrow: '(01) — Demo',
+      title1: 'Listen to',
+      title2: 'a call.',
+      lead: 'Choose a scenario and run the simulation. You will see the call, the transcript and how the assistant would work with company information.',
+    },
+    caps: {
+      eyebrow: '(02) — Capabilities',
+      title1: 'What it',
+      title2: 'can do.',
+      lead: 'This is not a voicemail. It works with your content, understands context and follows the rules you give it.',
+      items: [
+        { num: '01', title: 'Answers around the clock', text: 'Every call is picked up instantly — evenings, weekends, holidays. No queue, no missed opportunities.' },
+        { num: '02', title: 'Answers from your data', text: 'Services, prices, opening hours, availability. Answers come from the material it is given — not from guesswork.' },
+        { num: '03', title: 'Records bookings', text: 'It agrees a time, checks availability and sends you a clear summary with the caller’s details.' },
+        { num: '04', title: 'Hands over complex cases', text: 'When a situation needs a human, it transfers the call with context. No repetition, no lost information.' },
+        { num: '05', title: 'Speaks Czech and English', text: 'It adapts to the caller’s language while keeping the tone and pace consistent with your brand.' },
+        { num: '06', title: 'Measures what happens', text: 'An overview of calls, topics and outcomes. You know what people ask and where they drop off.' },
+      ],
+    },
+    how: {
+      eyebrow: '(03) — How it works',
+      title1: 'From call',
+      title2: 'to outcome.',
+      lead: 'Three steps between the ring and a finished booking. The rest is technology you do not have to think about.',
+      steps: [
+        { num: '01', title: 'Answers and understands', text: 'The assistant takes the call, introduces the business and finds out what the caller needs.' },
+        { num: '02', title: 'Resolves or records', text: 'It answers from your material, agrees a time or records the enquiry with contact details.' },
+        { num: '03', title: 'Sends a summary', text: 'You receive an overview: who called, what they wanted and what needs to happen next.' },
+      ],
+      integrationLabel: 'Integrations we plan for',
+      integrations: ['Calendar', 'CRM', 'Email', 'Telephony', 'Booking system', 'Custom API'],
+      integrationNote: 'Actual integrations depend on your systems. No integration is active in this concept.',
+    },
+    boundaries: {
+      eyebrow: '(04) — Boundaries',
+      title1: 'What it',
+      title2: 'is not.',
+      lead: 'Honestly: this is an interface concept, not a finished product. We do not want you to leave thinking someone is already answering your phone.',
+      items: [
+        'It is not a live AI model — the transcript is a prepared simulation.',
+        'It is not a replacement for people — complex and sensitive cases belong to humans.',
+        'It is not a finished integration — connecting your systems would be part of a project.',
+        'It is not data collection — nothing is stored or sent in the demo.',
+      ],
+    },
+    cta: {
+      eyebrow: '(05) — Next step',
+      title1: 'Want',
+      title2: 'an assistant like this?',
+      lead: 'Tell us how your phone works today and what the assistant should handle. We will propose the scope, scenarios and next steps.',
+      primary: 'Describe a project',
+      secondary: 'Back to KERN®',
+      note: 'An interface and transcript demo. No call is real and no data is stored.',
+    },
+    footer: {
+      note: 'KERN VOICE® is an AI telephone operator concept created by KERN to demonstrate design and interaction. It is not a product in operation.',
+      case: 'Case study',
+      back: 'Back to KERN®',
+    },
+  },
+} as const;
+
+const c = content[lang];
+const contactUrl = contactHref(lang, 'ai-voice');
+const homeUrl = routes.home[lang];
+const caseUrl = routes.project(lang, 'ai-voice');
+---
+
+<div class="kv">
+  <header class="kv-header" data-kv-header>
+    <div class="kv-wrap kv-header__inner">
+      <a class="kv-logo" href="#top" aria-label="KERN VOICE — home">
+        KERN<span>VOICE</span><sup>®</sup>
+      </a>
+
+      <nav class="kv-nav" id="kv-nav" aria-label={c.nav.menuLabel}>
+        <a href="#demo">{c.nav.demo}</a>
+        <a href="#capabilities">{c.nav.capabilities}</a>
+        <a href="#how">{c.nav.how}</a>
+        <a href="#contact">{c.nav.contact}</a>
+      </nav>
+
+      <div class="kv-header__actions">
+        <a class="kv-header__cta" href={contactUrl}>{c.nav.cta}</a>
+        <button
+          class="kv-burger"
+          type="button"
+          aria-expanded="false"
+          aria-controls="kv-nav"
+          aria-label={lang === 'cs' ? 'Otevřít menu' : 'Open menu'}
+          data-kv-menu
+        >
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="kv-hero">
+      <div class="kv-hero__grid" aria-hidden="true"></div>
+      <div class="kv-hero__glow" aria-hidden="true"></div>
+
+      <div class="kv-wrap kv-hero__inner">
+        <div class="kv-hero__topline">
+          <p class="kv-kicker">{c.hero.kicker}</p>
+          <span class="kv-hero__status"><i aria-hidden="true"></i>{lang === 'cs' ? 'SYSTÉM PŘIPRAVEN' : 'SYSTEM READY'}</span>
+        </div>
+
+        <h1 class="kv-hero__title">
+          <span>{c.hero.line1}</span>
+          <span class="kv-hero__outline">{c.hero.line2}</span>
+        </h1>
+
+        <div class="kv-hero__bottom">
+          <div>
+            <p class="kv-hero__lead">{c.hero.lead}</p>
+            <p class="kv-hero__note">
+              <span aria-hidden="true">!</span>
+              {c.hero.note}
+            </p>
+          </div>
+          <div class="kv-hero__actions">
+            <a class="kv-btn kv-btn--solid" href="#demo">{c.hero.cta1} <span aria-hidden="true">▶</span></a>
+            <a class="kv-btn" href="#capabilities">{c.hero.cta2}</a>
+          </div>
+        </div>
+
+        <dl class="kv-hero__stats">
+          {c.hero.stats.map(([label, value]) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="kv-section kv-demo" id="demo">
+      <div class="kv-wrap">
+        <header class="kv-head">
+          <div>
+            <p class="kv-eyebrow">{c.demo.eyebrow}</p>
+            <h2 class="kv-display kv-head__title">
+              <span>{c.demo.title1}</span>
+              <em>{c.demo.title2}</em>
+            </h2>
+          </div>
+          <p class="kv-head__lead">{c.demo.lead}</p>
+        </header>
+
+        <div class="kv-demo__frame">
+          <AiDemo lang={lang} idPrefix="kv" />
+        </div>
+      </div>
+    </section>
+
+    <section class="kv-section kv-caps" id="capabilities">
+      <div class="kv-wrap">
+        <header class="kv-head">
+          <div>
+            <p class="kv-eyebrow">{c.caps.eyebrow}</p>
+            <h2 class="kv-display kv-head__title">
+              <span>{c.caps.title1}</span>
+              <em>{c.caps.title2}</em>
+            </h2>
+          </div>
+          <p class="kv-head__lead">{c.caps.lead}</p>
+        </header>
+
+        <div class="kv-caps__grid">
+          {c.caps.items.map((item) => (
+            <article class="kv-cap">
+              <span class="kv-cap__num" aria-hidden="true">{item.num}</span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              <span class="kv-cap__line" aria-hidden="true"></span>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="kv-section kv-how" id="how">
+      <div class="kv-wrap">
+        <header class="kv-head">
+          <div>
+            <p class="kv-eyebrow">{c.how.eyebrow}</p>
+            <h2 class="kv-display kv-head__title">
+              <span>{c.how.title1}</span>
+              <em>{c.how.title2}</em>
+            </h2>
+          </div>
+          <p class="kv-head__lead">{c.how.lead}</p>
+        </header>
+
+        <ol class="kv-steps">
+          {c.how.steps.map((step) => (
+            <li class="kv-step">
+              <span class="kv-step__num" aria-hidden="true">{step.num}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div class="kv-integrations">
+          <p class="kv-integrations__label">{c.how.integrationLabel}</p>
+          <ul>
+            {c.how.integrations.map((item) => (
+              <li><span aria-hidden="true">+</span>{item}</li>
+            ))}
+          </ul>
+          <p class="kv-integrations__note">{c.how.integrationNote}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="kv-section kv-boundaries" id="boundaries">
+      <div class="kv-wrap kv-boundaries__grid">
+        <div>
+          <p class="kv-eyebrow">{c.boundaries.eyebrow}</p>
+          <h2 class="kv-display kv-boundaries__title">
+            <span>{c.boundaries.title1}</span>
+            <em>{c.boundaries.title2}</em>
+          </h2>
+        </div>
+        <div>
+          <p class="kv-boundaries__lead">{c.boundaries.lead}</p>
+          <ul class="kv-boundaries__list">
+            {c.boundaries.items.map((item) => (
+              <li><span aria-hidden="true">×</span>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="kv-section kv-cta" id="contact">
+      <div class="kv-wrap">
+        <p class="kv-eyebrow">{c.cta.eyebrow}</p>
+        <h2 class="kv-display kv-cta__title">
+          <span>{c.cta.title1}</span>
+          <em>{c.cta.title2}</em>
+        </h2>
+        <p class="kv-cta__lead">{c.cta.lead}</p>
+
+        <div class="kv-cta__actions">
+          <a class="kv-btn kv-btn--solid" href={contactUrl}>{c.cta.primary} <span aria-hidden="true">↗</span></a>
+          <a class="kv-btn" href={homeUrl}>{c.cta.secondary}</a>
+        </div>
+        <p class="kv-cta__note">{c.cta.note}</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="kv-footer">
+    <div class="kv-wrap">
+      <div class="kv-footer__top">
+        <span class="kv-footer__logo">KERN<span>VOICE</span><sup>®</sup></span>
+        <div class="kv-footer__links">
+          <a href={caseUrl}>{c.footer.case} ↗</a>
+          <a href={homeUrl}>{c.footer.back} ↗</a>
+        </div>
+      </div>
+      <p class="kv-footer__note">{c.footer.note}</p>
+      <div class="kv-footer__bottom">
+        <span>© {new Date().getFullYear()} KERN® — {lang === 'cs' ? 'koncept / demo' : 'concept / demo'}</span>
+        <span>KERN VOICE® / {lang === 'cs' ? 'simulace' : 'simulation'}</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<style>
+  .kv {
+    /* Tokens used by the shared AiDemo component */
+    --black: var(--k-black);
+    --dark: var(--k-dark);
+    --white: var(--k-white);
+    --light: var(--k-light);
+    --mid: var(--k-mid);
+    --border: var(--k-border);
+    --font-display: var(--font-sans);
+    /* Shared tokens consumed by AiDemo */
+    --ink: var(--k-black);
+    --accent: var(--k-accent);
+    --accent-2: var(--k-accent-light);
+    --accent-deep: var(--k-accent-deep);
+    --accent-ink: var(--k-accent-ink);
+    --r-xl: clamp(22px, 2.4vw, 30px);
+    --r-pill: 999px;
+
+    --kv-pad: clamp(1.15rem, 4.2vw, 4rem);
+    --kv-line: rgba(255, 255, 255, 0.14);
+    --kv-accent: var(--k-accent);
+    background:
+      radial-gradient(46% 34% at 82% 0%, rgba(201, 162, 102, 0.1), transparent 70%),
+      var(--k-black);
+    color: var(--k-white);
+  }
+
+  .kv-wrap {
+    width: 100%;
+    max-width: 1600px;
+    margin-inline: auto;
+    padding-inline: var(--kv-pad);
+  }
+
+  .kv-kicker,
+  .kv-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--font-mono);
+    font-size: 0.57rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--k-light);
+  }
+
+  .kv-kicker::before,
+  .kv-eyebrow::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--kv-accent);
+    box-shadow: 0 0 0 3px rgba(201, 162, 102, 0.24);
+  }
+
+  .kv-display {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+  }
+
+  .kv-display em {
+    font-style: normal;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(201, 162, 102, 0.7);
+  }
+
+  .kv-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.4rem;
+    min-height: 3.1rem;
+    padding: 0.7rem 1.35rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--k-white);
+    transition:
+      background-color 0.35s var(--ease),
+      color 0.35s var(--ease),
+      border-color 0.35s var(--ease);
+  }
+
+  .kv-btn:hover {
+    background: var(--kv-accent);
+    border-color: var(--kv-accent);
+    color: #1a1409;
+  }
+
+  .kv-btn--solid {
+    background: var(--kv-accent);
+    border-color: var(--kv-accent);
+    color: #1a1409;
+  }
+
+  .kv-btn--solid:hover {
+    background: var(--k-white);
+    border-color: var(--k-white);
+    color: var(--k-black);
+  }
+
+  /* Header ----------------------------------------------------------------- */
+
+  .kv-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color 0.4s ease,
+      border-color 0.4s ease;
+  }
+
+  .kv-header.is-scrolled,
+  .kv-header.is-open {
+    background: rgba(5, 5, 5, 0.92);
+    border-bottom-color: var(--kv-line);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+
+  .kv-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    min-height: 74px;
+  }
+
+  .kv-logo {
+    display: inline-flex;
+    align-items: flex-start;
+    font-family: var(--font-sans);
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+
+  .kv-logo span {
+    margin-left: 0.3em;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .kv-logo sup {
+    margin-left: 0.1em;
+    font-family: var(--font-mono);
+    font-size: 0.34em;
+  }
+
+  .kv-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.4rem, 2.6vw, 2.6rem);
+  }
+
+  .kv-nav a {
+    position: relative;
+    padding: 0.4rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+    transition: color 0.3s ease;
+  }
+
+  .kv-nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s var(--ease);
+  }
+
+  .kv-nav a:hover {
+    color: var(--k-white);
+  }
+
+  .kv-nav a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .kv-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .kv-header__cta {
+    padding: 0.6rem 1.05rem;
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .kv-header__cta:hover {
+    background: var(--kv-accent);
+    border-color: var(--kv-accent);
+    color: #1a1409;
+  }
+
+  .kv-burger {
+    display: none;
+    width: 2.35rem;
+    height: 2.35rem;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+  }
+
+  .kv-burger span {
+    display: block;
+    width: 0.9rem;
+    height: 1px;
+    background: var(--k-white);
+    transition: transform 0.35s var(--ease);
+  }
+
+  .kv-burger span + span {
+    margin-top: 0.3rem;
+  }
+
+  .kv-burger[aria-expanded='true'] span:first-child {
+    transform: translateY(2.5px) rotate(45deg);
+  }
+
+  .kv-burger[aria-expanded='true'] span:last-child {
+    transform: translateY(-2.5px) rotate(-45deg);
+  }
+
+  /* Hero ------------------------------------------------------------------- */
+
+  .kv-hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border-bottom: 1px solid var(--kv-line);
+  }
+
+  .kv-hero__grid {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image:
+      linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+      linear-gradient(0deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 25% 100%, 100% 25%;
+    mask-image: linear-gradient(180deg, #000, transparent 88%);
+  }
+
+  .kv-hero__glow {
+    position: absolute;
+    z-index: -1;
+    top: -30%;
+    right: -10%;
+    width: min(70vw, 900px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201, 162, 102, 0.2), transparent 62%);
+    pointer-events: none;
+  }
+
+  .kv-hero__inner {
+    display: flex;
+    flex-direction: column;
+    padding-block: clamp(3rem, 7vw, 6.5rem) clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .kv-hero__topline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .kv-hero__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.48rem;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .kv-hero__status i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--kv-accent);
+    box-shadow: 0 0 0 3px rgba(201, 162, 102, 0.25);
+    animation: kv-blink 2s ease-in-out infinite;
+  }
+
+  @keyframes kv-blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.2;
+    }
+  }
+
+  .kv-hero__title {
+    display: flex;
+    flex-direction: column;
+    margin-top: clamp(2.2rem, 6vw, 4.5rem);
+    font-family: var(--font-sans);
+    font-size: clamp(3.4rem, 11.4vw, 11.4rem);
+    font-weight: 800;
+    line-height: 0.84;
+    letter-spacing: -0.07em;
+    text-transform: uppercase;
+  }
+
+  .kv-hero__outline {
+    align-self: flex-end;
+    color: transparent;
+    -webkit-text-stroke: clamp(1px, 0.11vw, 2px) rgba(226, 197, 146, 0.85);
+  }
+
+  .kv-hero__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.6rem 3rem;
+    margin-top: clamp(2rem, 4.5vw, 3.2rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .kv-hero__lead {
+    max-width: 46ch;
+    font-size: clamp(0.92rem, 1.1vw, 1.02rem);
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .kv-hero__note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    max-width: 52ch;
+    margin-top: 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.42);
+  }
+
+  .kv-hero__note span {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 0.95rem;
+    height: 0.95rem;
+    margin-top: 0.05rem;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 0.48rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .kv-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .kv-hero__stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .kv-hero__stats dt {
+    font-family: var(--font-mono);
+    font-size: 0.48rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.42);
+  }
+
+  .kv-hero__stats dd {
+    margin-top: 0.3rem;
+    font-family: var(--font-sans);
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  /* Sections --------------------------------------------------------------- */
+
+  .kv-section {
+    padding-block: clamp(4.5rem, 9vw, 8.5rem);
+    border-bottom: 1px solid var(--kv-line);
+  }
+
+  .kv-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: end;
+    gap: 2rem 5rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .kv-head__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.22em;
+    margin-top: 1.2rem;
+    font-size: clamp(2.6rem, 6vw, 6rem);
+  }
+
+  .kv-head__lead {
+    max-width: 42ch;
+    padding-bottom: 0.35rem;
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  /* Demo ------------------------------------------------------------------- */
+
+  .kv-demo {
+    background: var(--k-dark);
+  }
+
+  .kv-demo__frame {
+    max-width: 1180px;
+    margin-inline: auto;
+  }
+
+  /* Capabilities ----------------------------------------------------------- */
+
+  .kv-caps__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--kv-line);
+    border-left: 1px solid var(--kv-line);
+  }
+
+  .kv-cap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: clamp(1.3rem, 2.4vw, 2.2rem);
+    border-right: 1px solid var(--kv-line);
+    border-bottom: 1px solid var(--kv-line);
+    overflow: hidden;
+  }
+
+  .kv-cap__num {
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  .kv-cap h3 {
+    font-family: var(--font-sans);
+    font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+  }
+
+  .kv-cap p {
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .kv-cap__line {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--kv-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.7s var(--ease);
+  }
+
+  .kv-cap:hover .kv-cap__line {
+    transform: scaleX(1);
+  }
+
+  .kv-cap:hover {
+    background: rgba(255, 255, 255, 0.025);
+  }
+
+  /* How -------------------------------------------------------------------- */
+
+  .kv-how {
+    background: var(--k-dark);
+  }
+
+  .kv-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2.4vw, 2.4rem);
+  }
+
+  .kv-step {
+    position: relative;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .kv-step__num {
+    display: block;
+    margin-bottom: 1.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.42);
+  }
+
+  .kv-step h3 {
+    font-family: var(--font-sans);
+    font-size: clamp(1.35rem, 2.1vw, 1.8rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+  }
+
+  .kv-step p {
+    margin-top: 0.5rem;
+    font-size: 0.86rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .kv-integrations {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--kv-line);
+  }
+
+  .kv-integrations__label {
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.42);
+  }
+
+  .kv-integrations ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+  }
+
+  .kv-integrations li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--kv-line);
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .kv-integrations li span {
+    color: var(--k-white);
+  }
+
+  .kv-integrations__note {
+    margin-top: 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.49rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.35);
+  }
+
+  /* Boundaries ------------------------------------------------------------- */
+
+  .kv-boundaries__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  .kv-boundaries__title {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1.2rem;
+    font-size: clamp(2.6rem, 5.6vw, 5.6rem);
+  }
+
+  .kv-boundaries__lead {
+    max-width: 48ch;
+    font-size: 0.94rem;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .kv-boundaries__list {
+    margin-top: 1.4rem;
+    border-top: 1px solid var(--kv-line);
+  }
+
+  .kv-boundaries__list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--kv-line);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.58);
+  }
+
+  .kv-boundaries__list span {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--kv-accent);
+  }
+
+  /* CTA -------------------------------------------------------------------- */
+
+  .kv-cta {
+    border-bottom: 0;
+    background:
+      radial-gradient(60% 90% at 50% 110%, rgba(201, 162, 102, 0.2), transparent 70%),
+      var(--k-black);
+    text-align: center;
+  }
+
+  .kv-cta .kv-eyebrow {
+    justify-content: center;
+  }
+
+  .kv-cta__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.22em;
+    margin-top: 1.2rem;
+    font-size: clamp(2.6rem, 6.4vw, 6.6rem);
+  }
+
+  .kv-cta__lead {
+    max-width: 52ch;
+    margin: 1.3rem auto 0;
+    font-size: 0.94rem;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.62);
+  }
+
+  .kv-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 1.8rem;
+  }
+
+  .kv-cta__note {
+    margin-top: 1.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.03em;
+    color: rgba(255, 255, 255, 0.35);
+  }
+
+  /* Footer ----------------------------------------------------------------- */
+
+  .kv-footer {
+    border-top: 1px solid var(--kv-line);
+    padding-block: clamp(2rem, 4vw, 3.2rem);
+  }
+
+  .kv-footer__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+
+  .kv-footer__logo {
+    display: inline-flex;
+    align-items: flex-start;
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+  }
+
+  .kv-footer__logo span {
+    margin-left: 0.3em;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .kv-footer__logo sup {
+    margin-left: 0.1em;
+    font-family: var(--font-mono);
+    font-size: 0.34em;
+  }
+
+  .kv-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .kv-footer__links a {
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .kv-footer__links a:hover {
+    color: var(--kv-accent);
+  }
+
+  .kv-footer__note {
+    max-width: 72ch;
+    margin-top: 1.2rem;
+    font-size: 0.72rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.38);
+  }
+
+  .kv-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 2rem;
+    margin-top: 1.4rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--kv-line);
+    font-family: var(--font-mono);
+    font-size: 0.47rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.34);
+  }
+
+  /* Responsive ------------------------------------------------------------- */
+
+  @media (max-width: 1000px) {
+    .kv-nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      display: none;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      padding: 0.5rem var(--kv-pad) 1.2rem;
+      background: rgba(5, 5, 5, 0.98);
+      border-bottom: 1px solid var(--kv-line);
+    }
+
+    .kv-nav.is-open {
+      display: flex;
+    }
+
+    .kv-nav a {
+      width: 100%;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--kv-line);
+    }
+
+    .kv-burger {
+      display: grid;
+    }
+
+    .kv-head,
+    .kv-boundaries__grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .kv-caps__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .kv-steps {
+      grid-template-columns: 1fr;
+      gap: 1.6rem;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .kv-hero__title {
+      font-size: clamp(3rem, 14vw, 5.8rem);
+    }
+
+    .kv-hero__bottom {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .kv-hero__stats {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+
+    .kv-hero__stats div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px dotted rgba(255, 255, 255, 0.14);
+    }
+
+    .kv-hero__stats dd {
+      margin-top: 0;
+    }
+
+    .kv-caps__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .kv-cta__actions {
+      flex-direction: column;
+      align-items: stretch;
+      max-width: 420px;
+      margin-inline: auto;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .kv-header__cta {
+      display: none;
+    }
+
+    .kv-hero__actions {
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .kv-footer__top {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kv-hero__status i {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-kv-header]');
+  const burger = document.querySelector<HTMLButtonElement>('[data-kv-menu]');
+  const nav = document.querySelector<HTMLElement>('#kv-nav');
+
+  if (header && burger && nav) {
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const setOpen = (open: boolean) => {
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Zavřít menu / Close menu' : 'Otevřít menu / Open menu');
+      nav.classList.toggle('is-open', open);
+      header.classList.toggle('is-open', open);
+    };
+
+    burger.addEventListener('click', () => setOpen(burger.getAttribute('aria-expanded') !== 'true'));
+    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1000) setOpen(false);
+    });
+  }
+</script>

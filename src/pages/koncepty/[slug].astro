@@ -1,0 +1,46 @@
+---
+import ConceptLayout from '@/layouts/ConceptLayout.astro';
+import ConceptRestaurant from '@/components/concepts/ConceptRestaurant.astro';
+import ConceptAutomotive from '@/components/concepts/ConceptAutomotive.astro';
+import ConceptRealEstate from '@/components/concepts/ConceptRealEstate.astro';
+import ConceptAiVoice from '@/components/concepts/ConceptAiVoice.astro';
+import { projectSlugs, type ProjectSlug } from '@/data/routes';
+
+export function getStaticPaths() {
+  return projectSlugs.map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params as { slug: ProjectSlug };
+
+const meta: Record<ProjectSlug, { title: string; description: string; theme: 'dark' | 'light' }> = {
+  restaurant: {
+    title: 'NOIR — koncept fine dining restaurace | KERN®',
+    description: 'NOIR je koncept webu fine dining restaurace: atmosférický úvod, interaktivní menu, galerie a ukázkový rezervační formulář. Koncept / demo studia KERN®.',
+    theme: 'dark',
+  },
+  automotive: {
+    title: 'VANTA — koncept prémiového autoservisu | KERN®',
+    description: 'VANTA je koncept webu prémiového autoservisu: služby, ceník balíčků, galerie a ukázková poptávka termínu. Koncept / demo studia KERN®.',
+    theme: 'dark',
+  },
+  'real-estate': {
+    title: 'FORMA — koncept realitní kanceláře | KERN®',
+    description: 'FORMA je světlý editoriální koncept realitní kanceláře: vyhledávání, filtry typu nemovitosti, detail s galerií a ukázková poptávka. Koncept / demo studia KERN®.',
+    theme: 'light',
+  },
+  'ai-voice': {
+    title: 'KERN VOICE — AI telefonní operátor (simulace) | KERN®',
+    description: 'KERN VOICE je koncept rozhraní AI telefonního operátora se simulací hovoru, waveformem, přepisem a scénáři. Simulace — žádný živý AI systém není připojen.',
+    theme: 'dark',
+  },
+};
+
+const m = meta[slug];
+---
+
+<ConceptLayout lang="cs" slug={slug} title={m.title} description={m.description} theme={m.theme}>
+  {slug === 'restaurant' && <ConceptRestaurant lang="cs" />}
+  {slug === 'automotive' && <ConceptAutomotive lang="cs" />}
+  {slug === 'real-estate' && <ConceptRealEstate lang="cs" />}
+  {slug === 'ai-voice' && <ConceptAiVoice lang="cs" />}
+</ConceptLayout>

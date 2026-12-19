@@ -1,0 +1,479 @@
+---
+import { copy } from '@/data/i18n';
+import type { Lang } from '@/data/routes';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const p = t.process;
+---
+
+<section class="section process" id="process" aria-labelledby="process-title">
+  <div class="wrap">
+    <header class="section-head process__head" data-reveal-lines>
+      <p class="eyebrow section-head__eyebrow">{p.eyebrow}</p>
+      <div class="section-head__row">
+        <h2 class="display-light section-head__title" id="process-title">
+          <span class="section-head__origin" aria-hidden="true">{p.origin}</span>
+          <span class="line-mask"><span>{p.title}</span></span>
+        </h2>
+        <div class="process__aside" data-reveal style="--reveal-delay: 180ms">
+          <p class="section-head__lead">{p.lead}</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="process__widget" data-process data-active="0" data-reveal="fade">
+      <div class="process__rail" aria-hidden="true">
+        <span class="process__rail-base"></span>
+        <span class="process__rail-fill" data-process-fill></span>
+      </div>
+
+      <div class="process__tabs" role="tablist" aria-label={p.title}>
+        {
+          p.steps.map((step, i) => (
+            <button
+              type="button"
+              role="tab"
+              class:list={['process-tab', { 'is-active': i === 0 }]}
+              id={`process-tab-${i}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              aria-controls={`process-panel-${i}`}
+              tabindex={i === 0 ? 0 : -1}
+              data-process-tab={i}
+            >
+              <span class="process-tab__num" aria-hidden="true">{step.num}</span>
+              <span class="process-tab__label">
+                <span class="process-tab__step">{p.stepLabel} {step.num}</span>
+                <span class="process-tab__title">{step.title}</span>
+              </span>
+              <span class="process-tab__mark" aria-hidden="true" />
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="process__panels">
+        {
+          p.steps.map((step, i) => (
+            <div
+              class="process-panel"
+              id={`process-panel-${i}`}
+              role="tabpanel"
+              aria-labelledby={`process-tab-${i}`}
+              hidden={i !== 0}
+              data-process-panel={i}
+              tabindex="0"
+            >
+              <div class="process-panel__head">
+                <span class="process-panel__big" aria-hidden="true">{step.num}</span>
+                <div class="process-panel__heading">
+                  <span class="process-panel__label">
+                    {p.stepLabel} {step.num} / 04 — {p.detailLabel}
+                  </span>
+                  <h3 class="process-panel__title">{step.title}</h3>
+                </div>
+              </div>
+
+              <div class="process-panel__content">
+                <p class="process-panel__short">{step.short}</p>
+                <p class="process-panel__detail">{step.detail}</p>
+              </div>
+
+              <div class="process-panel__deliverables">
+                <span class="process-panel__deliverables-label">{p.deliverablesLabel}</span>
+                <ul>
+                  {step.deliverables.map((d, di) => (
+                    <li>
+                      <span class="process-panel__tick" aria-hidden="true">+</span>
+                      <span class="process-panel__dnum" aria-hidden="true">0{di + 1}</span>
+                      <span>{d}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .process {
+    padding-top: clamp(3rem, 6vw, 5.5rem);
+    background: transparent;
+  }
+
+  .process__head .section-head__title {
+    max-width: 20ch;
+    font-size: clamp(2.7rem, 7.4vw, 7.6rem);
+    color: var(--ink);
+  }
+
+  .process__head .section-head__origin {
+    margin-bottom: clamp(0.8rem, 1.4vw, 1.1rem);
+  }
+
+  .process__aside {
+    max-width: 62ch;
+  }
+
+  .process__widget {
+    position: relative;
+    padding: clamp(0.85rem, 1.8vw, 1.6rem);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: var(--r-lg);
+    background:
+      radial-gradient(50% 46% at 100% 0%, rgba(201, 162, 102, 0.1), transparent 70%),
+      linear-gradient(180deg, #15130f 0%, #0c0b0a 58%, #0a0908 100%);
+    color: #f3efe8;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+
+  .process__rail {
+    position: relative;
+    height: 2px;
+    margin: 0.15rem 0.35rem 0.95rem;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+
+  .process__rail-base {
+    display: none;
+  }
+
+  .process__rail-fill {
+    position: absolute;
+    inset: 0;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent-deep), var(--accent), var(--accent-2));
+    transform-origin: left center;
+    transform: scaleX(0.25);
+    transition: transform 0.7s var(--ease);
+  }
+
+  .process__tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.35rem;
+    padding: 0.4rem;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 22px;
+    background: rgba(0, 0, 0, 0.42);
+  }
+
+  .process-tab {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 0.85rem clamp(0.65rem, 1.2vw, 1.05rem);
+    border: 0;
+    border-radius: 17px;
+    text-align: left;
+    color: #c6c0b7;
+    transition:
+      background-color 0.35s ease,
+      color 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+
+  .process-tab:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+  }
+
+  .process-tab.is-active {
+    background: #ffffff;
+    color: var(--ink);
+    box-shadow: 0 12px 24px -14px rgba(0, 0, 0, 0.7);
+  }
+
+  .process-tab__num {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    opacity: 0.7;
+  }
+
+  .process-tab.is-active .process-tab__num {
+    color: var(--accent-deep);
+    opacity: 1;
+  }
+
+  .process-tab__label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  .process-tab__step {
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.66;
+  }
+
+  .process-tab.is-active .process-tab__step {
+    color: var(--accent-deep);
+    opacity: 1;
+  }
+
+  .process-tab__title {
+    font-family: var(--font-display);
+    font-size: clamp(0.86rem, 1.16vw, 1.06rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .process-tab__mark {
+    display: none;
+  }
+
+  .process__panels {
+    margin-top: 0.55rem;
+  }
+
+  .process-panel {
+    padding: clamp(1.2rem, 2.5vw, 2.5rem);
+    animation: process-panel-in 0.6s var(--ease) both;
+  }
+
+  @keyframes process-panel-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .process-panel__head {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(1rem, 2vw, 1.8rem);
+  }
+
+  .process-panel__big {
+    flex: none;
+    font-family: var(--font-display);
+    font-size: clamp(3.4rem, 6.6vw, 6.6rem);
+    font-weight: 300;
+    line-height: 0.82;
+    letter-spacing: -0.05em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(201, 162, 102, 0.85);
+  }
+
+  .process-panel__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: 0.25rem;
+    min-width: 0;
+  }
+
+  .process-panel__label {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .process-panel__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 3vw, 2.9rem);
+    font-weight: 300;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+  }
+
+  .process-panel__content {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(1.1rem, 3vw, 3rem);
+    margin-top: clamp(1.3rem, 2.5vw, 2.1rem);
+    padding-top: clamp(1.1rem, 2vw, 1.7rem);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .process-panel__short {
+    font-family: var(--font-display);
+    font-size: clamp(1.08rem, 1.45vw, 1.32rem);
+    font-weight: 500;
+    line-height: 1.36;
+    letter-spacing: -0.015em;
+    color: #ffffff;
+  }
+
+  .process-panel__detail {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #a8a299;
+  }
+
+  .process-panel__deliverables {
+    display: grid;
+    grid-template-columns: minmax(120px, 0.24fr) minmax(0, 1fr);
+    gap: 0.8rem 1.8rem;
+    margin-top: clamp(1.3rem, 2.2vw, 1.9rem);
+    padding-top: 1.15rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .process-panel__deliverables-label {
+    padding-top: 0.15rem;
+    font-family: var(--font-mono);
+    font-size: 0.57rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #8d877e;
+  }
+
+  .process-panel__deliverables ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem 1.6rem;
+  }
+
+  .process-panel__deliverables li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    color: #d6d0c7;
+  }
+
+  .process-panel__tick {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    background: rgba(201, 162, 102, 0.16);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .process-panel__dnum {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.06em;
+    color: #8d877e;
+  }
+
+  @media (max-width: 980px) {
+    .process__tabs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 760px) {
+    .process-panel__content {
+      grid-template-columns: 1fr;
+    }
+
+    .process-panel__deliverables {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .process__rail {
+      margin-inline: 0.15rem;
+    }
+
+    .process-tab {
+      gap: 0.55rem;
+      padding: 0.75rem 0.7rem;
+    }
+
+    .process-tab__step {
+      display: none;
+    }
+
+    .process-panel__big {
+      font-size: 3rem;
+    }
+
+    .process-panel__deliverables ul {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  function setupProcess(root: HTMLElement): void {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-process-tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-process-panel]'));
+    const fill = root.querySelector<HTMLElement>('[data-process-fill]');
+    if (!tabs.length || !panels.length) return;
+
+    const select = (index: number, focus = false): void => {
+      tabs.forEach((tab, i) => {
+        const active = i === index;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach((panel, i) => {
+        const active = i === index;
+        panel.hidden = !active;
+        if (active) {
+          // Restart the entry animation
+          panel.style.animation = 'none';
+          void panel.offsetWidth;
+          panel.style.animation = '';
+        }
+      });
+      root.dataset.active = String(index);
+      if (fill) {
+        const ratio = (index + 1) / tabs.length;
+        fill.style.transform = `scaleX(${ratio})`;
+      }
+      if (focus) tabs[index]?.focus();
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (event) => {
+        let next = i;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (i + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (i - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        select(next, true);
+      });
+    });
+
+    select(0);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-process]').forEach(setupProcess);
+</script>

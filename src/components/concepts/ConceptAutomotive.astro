@@ -1,0 +1,2226 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { Lang } from '@/data/routes';
+import autoHero from '@/assets/images/auto-hero.jpg';
+import autoGarage from '@/assets/images/auto-garage.jpg';
+import autoFront from '@/assets/images/auto-front.jpg';
+import autoSide from '@/assets/images/auto-side.jpg';
+import autoCoupe from '@/assets/images/auto-coupe.jpg';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const content = {
+  cs: {
+    nav: { services: 'Služby', pricing: 'Ceník', gallery: 'Galerie', contact: 'Kontakt', book: 'Objednat termín', menuLabel: 'Hlavní navigace' },
+    hero: {
+      kicker: 'Auto atelier — Praha',
+      line1: 'Přesnost',
+      line2: 'v pohybu.',
+      lead: 'Servis, který se dívá na auto jako na celek. Diagnostika, detailing a úpravy pod jednou střechou — bez kompromisů a bez zbytečných slov.',
+      cta1: 'Objednat termín',
+      cta2: 'Prohlédnout služby',
+      meta: [
+        ['Otevírací doba', 'Po — Pá · 08:00 — 18:00'],
+        ['Adresa', 'Průmyslová 8, Praha 10'],
+        ['Telefon', '+420 272 000 440'],
+      ],
+      imageAlt: 'Tmavý automobil v teplém ateliérovém světle',
+    },
+    strip: ['Diagnostika', 'Detailing', 'Keramická ochrana', 'PPF fólie', 'Lakování', 'Servis'],
+    services: {
+      eyebrow: '(01) — Služby',
+      title1: 'Co děláme',
+      title2: 's vaším vozem.',
+      lead: 'Každý vůz prochází stejnou cestou: nejdřív měříme, potom rozhodujeme. Žádná práce navíc, žádné dohady.',
+      items: [
+        { num: '01', title: 'Diagnostika & servis', text: 'Kompletní kontrola, výměna kapalin, brzdy, podvozek. Pracujeme s originálními díly a přesnými momenty.', tag: 'MECHANIKA' },
+        { num: '02', title: 'Detailing & ochrana', text: 'Dvoufázové mytí, korekce laku, keramická ochrana a PPF fólie. Výsledek, který vydrží roky.', tag: 'PÉČE O LAK' },
+        { num: '03', title: 'Performance & úpravy', text: 'Podvozek, výfuk, kola a brzdy. Úpravy, které respektují charakter vozu i legislativu.', tag: 'TUNING' },
+      ],
+      imageAlt: 'Detail přední masky automobilu v tmavém ateliéru',
+    },
+    pricing: {
+      eyebrow: '(02) — Ceník',
+      title1: 'Balíčky',
+      title2: 'péče.',
+      lead: 'Transparentní ceny za jasně definovaný rozsah. Ceny jsou ilustrativní — finální nabídku potvrdíme po prohlídce vozu.',
+      popular: 'NEJVYŠŠÍ PÉČE',
+      from: 'od',
+      cta: 'Vybrat balíček',
+      note: 'Ceny jsou ukázkové a nezahrnují materiál nad rámec balíčku. Doba realizace 1–3 dny podle rozsahu.',
+      packages: [
+        {
+          id: 'essential',
+          name: 'Essential',
+          price: '2 900',
+          desc: 'Základní péče pro každodenní vůz.',
+          features: ['Dvoufázové mytí', 'Čištění interiéru', 'Kontrola kapalin', 'Diagnostika', 'Basic vosk'],
+        },
+        {
+          id: 'signature',
+          name: 'Signature',
+          price: '7 900',
+          desc: 'Nejčastější volba. Lesk, ochrana a jistota.',
+          features: ['Vše z balíčku Essential', 'Korekce laku jednostupňová', 'Keramická ochrana 2 roky', 'Čištění motoru', 'Ošetření kůže', 'Fotodokumentace'],
+          featured: true,
+        },
+        {
+          id: 'atelier',
+          name: 'Atelier',
+          price: '14 900',
+          desc: 'Kompletní transformace vozu do prvotřídního stavu.',
+          features: ['Vše z balíčku Signature', 'Korekce laku třístupňová', 'Keramická ochrana 5 let', 'PPF na přední části', 'Renovace disků', 'Ochrana skel'],
+        },
+      ],
+    },
+    gallery: {
+      eyebrow: '(03) — Galerie',
+      title1: 'Světlo', title2: 'a karoserie.',
+      captions: ['Ateliér VANTA', 'Přední maska', 'Profil vozu', 'Zadní partie', 'Detail laku'],
+      open: 'Otevřít fotografii', close: 'Zavřít galerii', prev: 'Předchozí', next: 'Další',
+    },
+    book: {
+      eyebrow: '(04) — Objednávka',
+      title1: 'Objednejte', title2: 'si termín.',
+      lead: 'Vyberte službu, datum a čas. Ukázkový formulář ukazuje, jak by objednávka probíhala — nic se neodesílá ani neukládá.',
+      hoursLabel: 'Otevírací doba',
+      hours: [['Pondělí — Pátek', '08:00 — 18:00'], ['Sobota', '09:00 — 13:00'], ['Neděle', 'Zavřeno']],
+      contactLabel: 'Kontakt',
+      address: 'Průmyslová 8, 102 00 Praha 10',
+      phone: '+420 272 000 440',
+      email: 'servis@vanta.example',
+      form: {
+        legend: 'Ukázková objednávka',
+        name: 'Jméno a příjmení', namePh: 'Jan Novák',
+        email: 'E-mail', emailPh: 'jan@example.com',
+        phone: 'Telefon', phonePh: '+420 777 000 222',
+        service: 'Služba / balíček',
+        vehicle: 'Vůz', vehiclePh: 'Značka, model, rok',
+        date: 'Datum', time: 'Čas',
+        note: 'Poznámka', notePh: 'Popis problému, přání…',
+        submit: 'Odeslat ukázkovou objednávku',
+        errors: {
+          name: 'Zadejte prosím své jméno.',
+          email: 'Zadejte platnou e-mailovou adresu.',
+          service: 'Vyberte prosím službu.',
+          vehicle: 'Zadejte prosím vůz.',
+          date: 'Vyberte datum.',
+          time: 'Vyberte čas.',
+        },
+        demoTitle: 'Toto je ukázková objednávka.',
+        demoText: 'Nic nebylo odesláno ani uloženo. Takto by vypadalo potvrzení:',
+        demoHint: 'Pro skutečnou objednávku byste v tomto konceptu zavolali na uvedené číslo.',
+        at: 'v',
+      },
+    },
+    footer: {
+      statement: 'Přesnost, která je vidět. Péče, která je cítit.',
+      navLabel: 'Navigace', contactLabel: 'Kontakt', hoursLabel: 'Otevírací doba',
+      note: 'VANTA je fiktivní koncept autoservisu vytvořený studiem KERN pro ukázku designu a interakcí. Adresa, telefon, ceny i balíčky jsou ukázkové.',
+      back: 'Zpět na KERN®', case: 'Případová studie',
+    },
+  },
+  en: {
+    nav: { services: 'Services', pricing: 'Pricing', gallery: 'Gallery', contact: 'Contact', book: 'Book a service', menuLabel: 'Main navigation' },
+    hero: {
+      kicker: 'Auto atelier — Prague',
+      line1: 'Precision',
+      line2: 'in motion.',
+      lead: 'A workshop that sees the car as a whole. Diagnostics, detailing and tuning under one roof — no compromises, no wasted words.',
+      cta1: 'Book a service',
+      cta2: 'Explore services',
+      meta: [
+        ['Opening hours', 'Mon — Fri · 8 am — 6 pm'],
+        ['Address', 'Průmyslová 8, Prague 10'],
+        ['Phone', '+420 272 000 440'],
+      ],
+      imageAlt: 'A dark car under warm studio light',
+    },
+    strip: ['Diagnostics', 'Detailing', 'Ceramic coating', 'PPF film', 'Paintwork', 'Servicing'],
+    services: {
+      eyebrow: '(01) — Services',
+      title1: 'What we do',
+      title2: 'to your car.',
+      lead: 'Every car follows the same path: first we measure, then we decide. No extra work, no guesswork.',
+      items: [
+        { num: '01', title: 'Diagnostics & servicing', text: 'Full inspection, fluid changes, brakes, suspension. Genuine parts and precise torque values.', tag: 'MECHANICAL' },
+        { num: '02', title: 'Detailing & protection', text: 'Two-stage wash, paint correction, ceramic coating and PPF film. A result that lasts for years.', tag: 'PAINT CARE' },
+        { num: '03', title: 'Performance & tuning', text: 'Suspension, exhaust, wheels and brakes. Upgrades that respect the car’s character and the law.', tag: 'TUNING' },
+      ],
+      imageAlt: 'Detail of a car’s front grille in a dark atelier',
+    },
+    pricing: {
+      eyebrow: '(02) — Pricing',
+      title1: 'Care',
+      title2: 'packages.',
+      lead: 'Transparent prices for a clearly defined scope. Prices are illustrative — we confirm the final quote after inspecting the car.',
+      popular: 'MOST COMPLETE CARE',
+      from: 'from',
+      cta: 'Choose package',
+      note: 'Illustrative prices, excluding materials beyond the package scope. Lead time 1–3 days depending on scope.',
+      packages: [
+        {
+          id: 'essential',
+          name: 'Essential',
+          price: '2,900',
+          desc: 'Essential care for an everyday car.',
+          features: ['Two-stage wash', 'Interior cleaning', 'Fluid check', 'Diagnostics', 'Basic wax'],
+        },
+        {
+          id: 'signature',
+          name: 'Signature',
+          price: '7,900',
+          desc: 'The most popular choice. Gloss, protection and peace of mind.',
+          features: ['Everything in Essential', 'Single-stage paint correction', 'Ceramic coating, 2 years', 'Engine bay cleaning', 'Leather treatment', 'Photo documentation'],
+          featured: true,
+        },
+        {
+          id: 'atelier',
+          name: 'Atelier',
+          price: '14,900',
+          desc: 'A complete transformation to first-class condition.',
+          features: ['Everything in Signature', 'Three-stage paint correction', 'Ceramic coating, 5 years', 'PPF on the front end', 'Wheel refurbishment', 'Glass protection'],
+        },
+      ],
+    },
+    gallery: {
+      eyebrow: '(03) — Gallery',
+      title1: 'Light', title2: 'and bodywork.',
+      captions: ['The VANTA atelier', 'Front grille', 'Side profile', 'Rear section', 'A detail of the paint'],
+      open: 'Open photograph', close: 'Close gallery', prev: 'Previous', next: 'Next',
+    },
+    book: {
+      eyebrow: '(04) — Booking',
+      title1: 'Book your', title2: 'appointment.',
+      lead: 'Choose a service, date and time. This demo form shows how a booking could work — nothing is sent or stored.',
+      hoursLabel: 'Opening hours',
+      hours: [['Monday — Friday', '8 am — 6 pm'], ['Saturday', '9 am — 1 pm'], ['Sunday', 'Closed']],
+      contactLabel: 'Contact',
+      address: 'Průmyslová 8, 102 00 Prague 10',
+      phone: '+420 272 000 440',
+      email: 'service@vanta.example',
+      form: {
+        legend: 'Demo booking',
+        name: 'Full name', namePh: 'James Carter',
+        email: 'Email', emailPh: 'james@example.com',
+        phone: 'Phone', phonePh: '+44 7700 900222',
+        service: 'Service / package',
+        vehicle: 'Vehicle', vehiclePh: 'Make, model, year',
+        date: 'Date', time: 'Time',
+        note: 'Note', notePh: 'Describe the issue or your wishes…',
+        submit: 'Send demo booking',
+        errors: {
+          name: 'Please enter your name.',
+          email: 'Please enter a valid email address.',
+          service: 'Please choose a service.',
+          vehicle: 'Please enter your vehicle.',
+          date: 'Please choose a date.',
+          time: 'Please choose a time.',
+        },
+        demoTitle: 'This is a demo booking.',
+        demoText: 'Nothing was sent or stored. This is what the confirmation would look like:',
+        demoHint: 'For a real booking, this concept would invite you to call the number listed.',
+        at: 'at',
+      },
+    },
+    footer: {
+      statement: 'Precision you can see. Care you can feel.',
+      navLabel: 'Navigation', contactLabel: 'Contact', hoursLabel: 'Opening hours',
+      note: 'VANTA is a fictional workshop concept created by KERN to demonstrate design and interaction. The address, phone number, prices and packages are illustrative.',
+      back: 'Back to KERN®', case: 'Case study',
+    },
+  },
+} as const;
+
+const t = content[lang];
+
+const galleryImages = [
+  { img: autoHero, caption: t.gallery.captions[0], alt: lang === 'cs' ? 'Automobil v tmavém ateliéru VANTA' : 'A car in the dark VANTA atelier' },
+  { img: autoFront, caption: t.gallery.captions[1], alt: lang === 'cs' ? 'Přední maska vozu' : 'The front grille of a car' },
+  { img: autoSide, caption: t.gallery.captions[2], alt: lang === 'cs' ? 'Profil automobilu' : 'A car side profile' },
+  { img: autoGarage, caption: t.gallery.captions[3], alt: lang === 'cs' ? 'Zadní partie vozu v garáži' : 'The rear of a car in a garage' },
+  { img: autoCoupe, caption: t.gallery.captions[4], alt: lang === 'cs' ? 'Detail laku a křivek vozu' : 'A detail of paint and body lines' },
+];
+
+const fullImages = await Promise.all(
+  galleryImages.map((item) => getImage({ src: item.img, width: 1800, format: 'webp', quality: 82 })),
+);
+const gallery = galleryImages.map((item, i) => ({ ...item, full: fullImages[i].src }));
+
+const times = ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
+const serviceOptions = [
+  { value: 'essential', label: lang === 'cs' ? 'Essential — základní péče' : 'Essential — essential care' },
+  { value: 'signature', label: lang === 'cs' ? 'Signature — detailing & ochrana' : 'Signature — detailing & protection' },
+  { value: 'atelier', label: lang === 'cs' ? 'Atelier — kompletní péče' : 'Atelier — complete care' },
+  { value: 'diagnostics', label: lang === 'cs' ? 'Diagnostika & servis' : 'Diagnostics & servicing' },
+  { value: 'other', label: lang === 'cs' ? 'Jiné / nevím' : 'Other / not sure' },
+];
+---
+
+
+<div class="vanta">
+  <header class="vanta-header" data-vanta-header>
+    <div class="vanta-wrap vanta-header__inner">
+      <a class="vanta-logo" href="#top" aria-label="VANTA — home">
+        VANTA<span>®</span>
+      </a>
+
+      <nav class="vanta-nav" id="vanta-nav" aria-label={t.nav.menuLabel}>
+        <a href="#services">{t.nav.services}</a>
+        <a href="#pricing">{t.nav.pricing}</a>
+        <a href="#gallery">{t.nav.gallery}</a>
+        <a href="#book">{t.nav.contact}</a>
+      </nav>
+
+      <div class="vanta-header__actions">
+        <a class="vanta-header__cta" href="#book">{t.nav.book}</a>
+        <button
+          class="vanta-burger"
+          type="button"
+          aria-expanded="false"
+          aria-controls="vanta-nav"
+          aria-label={lang === 'cs' ? 'Otevřít menu' : 'Open menu'}
+          data-vanta-menu
+        >
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="vanta-hero">
+      <div class="vanta-hero__bg">
+        <Image
+          src={autoHero}
+          alt={t.hero.imageAlt}
+          widths={[900, 1400, 2000, 2400]}
+          sizes="100vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="vanta-hero__grid" aria-hidden="true"></div>
+      <div class="vanta-hero__shade" aria-hidden="true"></div>
+
+      <div class="vanta-wrap vanta-hero__inner">
+        <div class="vanta-hero__topline">
+          <p class="vanta-kicker">{t.hero.kicker}</p>
+          <p class="vanta-hero__index" aria-hidden="true">EST. 2026 / ATELIER 01</p>
+        </div>
+
+        <h1 class="vanta-hero__title">
+          <span>{t.hero.line1}</span>
+          <span class="vanta-hero__outline">{t.hero.line2}</span>
+        </h1>
+
+        <div class="vanta-hero__bottom">
+          <p class="vanta-hero__lead">{t.hero.lead}</p>
+          <div class="vanta-hero__actions">
+            <a class="vanta-btn vanta-btn--solid" href="#book">{t.hero.cta1} <span aria-hidden="true">↗</span></a>
+            <a class="vanta-btn" href="#services">{t.hero.cta2}</a>
+          </div>
+        </div>
+
+        <dl class="vanta-hero__meta">
+          {t.hero.meta.map(([label, value]) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <span class="vanta-hero__side" aria-hidden="true">PRECISION / CARE / DETAIL</span>
+    </section>
+
+    <div class="vanta-strip" aria-hidden="true">
+      <div class="vanta-strip__track">
+        {[...t.strip, ...t.strip, ...t.strip].map((item) => (
+          <span>{item}<i>◆</i></span>
+        ))}
+      </div>
+    </div>
+
+    <section class="vanta-section vanta-services" id="services">
+      <div class="vanta-wrap">
+        <header class="vanta-head">
+          <div>
+            <p class="vanta-eyebrow">{t.services.eyebrow}</p>
+            <h2 class="vanta-display vanta-head__title">
+              <span>{t.services.title1}</span>
+              <em>{t.services.title2}</em>
+            </h2>
+          </div>
+          <p class="vanta-head__lead">{t.services.lead}</p>
+        </header>
+
+        <div class="vanta-services__grid">
+          <figure class="vanta-services__figure">
+            <Image
+              src={autoFront}
+              alt={t.services.imageAlt}
+              widths={[600, 900, 1200]}
+              sizes="(max-width: 900px) 92vw, 38vw"
+              loading="lazy"
+            />
+            <figcaption aria-hidden="true">FIG. 01 — FRONT END</figcaption>
+          </figure>
+
+          <ol class="vanta-services__list">
+            {t.services.items.map((item) => (
+              <li class="vanta-service">
+                <div class="vanta-service__top">
+                  <span class="vanta-service__num" aria-hidden="true">{item.num}</span>
+                  <span class="vanta-service__tag">{item.tag}</span>
+                </div>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+                <span class="vanta-service__line" aria-hidden="true"></span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="vanta-section vanta-pricing" id="pricing">
+      <div class="vanta-wrap">
+        <header class="vanta-head">
+          <div>
+            <p class="vanta-eyebrow">{t.pricing.eyebrow}</p>
+            <h2 class="vanta-display vanta-head__title">
+              <span>{t.pricing.title1}</span>
+              <em>{t.pricing.title2}</em>
+            </h2>
+          </div>
+          <p class="vanta-head__lead">{t.pricing.lead}</p>
+        </header>
+
+        <div class="vanta-pricing__grid">
+          {t.pricing.packages.map((pkg) => (
+            <article class:list={['vanta-package', { 'is-featured': 'featured' in pkg && pkg.featured }]}>
+              {'featured' in pkg && pkg.featured && <span class="vanta-package__flag">{t.pricing.popular}</span>}
+              <div class="vanta-package__head">
+                <h3>{pkg.name}</h3>
+                <p class="vanta-package__desc">{pkg.desc}</p>
+              </div>
+              <p class="vanta-package__price">
+                <small>{t.pricing.from}</small>
+                {pkg.price} <span>Kč</span>
+              </p>
+              <ul class="vanta-package__features">
+                {pkg.features.map((f) => (
+                  <li><span aria-hidden="true">+</span>{f}</li>
+                ))}
+              </ul>
+              <a class="vanta-btn vanta-package__cta" href="#book" data-vanta-package={pkg.id}>
+                {t.pricing.cta} <span aria-hidden="true">↗</span>
+              </a>
+            </article>
+          ))}
+        </div>
+        <p class="vanta-pricing__note">{t.pricing.note}</p>
+      </div>
+    </section>
+
+    <section class="vanta-section vanta-gallery" id="gallery">
+      <div class="vanta-wrap">
+        <header class="vanta-gallery__head">
+          <p class="vanta-eyebrow">{t.gallery.eyebrow}</p>
+          <h2 class="vanta-display vanta-gallery__title">
+            <span>{t.gallery.title1}</span>
+            <em>{t.gallery.title2}</em>
+          </h2>
+        </header>
+
+        <div class="vanta-gallery__grid">
+          {gallery.map((item, i) => (
+            <button
+              type="button"
+              class:list={['vanta-gallery__item', `vanta-gallery__item--${i + 1}`]}
+              data-vanta-gallery={i}
+              data-full={item.full}
+              data-caption={item.caption}
+              aria-label={`${t.gallery.open}: ${item.caption}`}
+            >
+              <Image
+                src={item.img}
+                alt={item.alt}
+                widths={[420, 640, 900, 1200]}
+                sizes="(max-width: 700px) 46vw, 30vw"
+                loading="lazy"
+              />
+              <span class="vanta-gallery__plus" aria-hidden="true">+</span>
+              <span class="vanta-gallery__cap">{item.caption}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="vanta-section vanta-book" id="book">
+      <div class="vanta-wrap vanta-book__grid">
+        <div class="vanta-book__info">
+          <p class="vanta-eyebrow">{t.book.eyebrow}</p>
+          <h2 class="vanta-display vanta-book__title">
+            <span>{t.book.title1}</span>
+            <em>{t.book.title2}</em>
+          </h2>
+          <p class="vanta-book__lead">{t.book.lead}</p>
+
+          <div class="vanta-book__details">
+            <div>
+              <h3>{t.book.hoursLabel}</h3>
+              <ul class="vanta-book__hours">
+                {t.book.hours.map(([day, hours]) => (
+                  <li><span>{day}</span><span>{hours}</span></li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3>{t.book.contactLabel}</h3>
+              <address class="vanta-book__contact">
+                <span>{t.book.address}</span>
+                <a href={`tel:${t.book.phone.replace(/\s/g, '')}`}>{t.book.phone}</a>
+                <a href={`mailto:${t.book.email}`}>{t.book.email}</a>
+              </address>
+              <p class="vanta-book__demo">{lang === 'cs' ? 'Ukázkové kontaktní údaje.' : 'Illustrative contact details.'}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="vanta-book__formwrap">
+          <form
+            class="vanta-form"
+            data-vanta-form
+            data-err-name={t.book.form.errors.name}
+            data-err-email={t.book.form.errors.email}
+            data-err-service={t.book.form.errors.service}
+            data-err-vehicle={t.book.form.errors.vehicle}
+            data-err-date={t.book.form.errors.date}
+            data-err-time={t.book.form.errors.time}
+            data-demo-title={t.book.form.demoTitle}
+            data-demo-text={t.book.form.demoText}
+            data-demo-hint={t.book.form.demoHint}
+            data-at={t.book.form.at}
+            novalidate
+          >
+            <p class="vanta-form__legend">
+              <span aria-hidden="true"></span>
+              {t.book.form.legend}
+            </p>
+
+            <div class="vanta-form__row">
+              <div class="vanta-field">
+                <label for="vanta-name">{t.book.form.name}</label>
+                <input id="vanta-name" name="name" type="text" autocomplete="name" placeholder={t.book.form.namePh} required />
+                <p class="vanta-field__error" data-error="name" hidden></p>
+              </div>
+              <div class="vanta-field">
+                <label for="vanta-email">{t.book.form.email}</label>
+                <input id="vanta-email" name="email" type="email" autocomplete="email" placeholder={t.book.form.emailPh} required />
+                <p class="vanta-field__error" data-error="email" hidden></p>
+              </div>
+            </div>
+
+            <div class="vanta-form__row">
+              <div class="vanta-field">
+                <label for="vanta-phone">{t.book.form.phone} <span>({lang === 'cs' ? 'nepovinné' : 'optional'})</span></label>
+                <input id="vanta-phone" name="phone" type="tel" autocomplete="tel" placeholder={t.book.form.phonePh} />
+              </div>
+              <div class="vanta-field">
+                <label for="vanta-vehicle">{t.book.form.vehicle}</label>
+                <input id="vanta-vehicle" name="vehicle" type="text" placeholder={t.book.form.vehiclePh} required />
+                <p class="vanta-field__error" data-error="vehicle" hidden></p>
+              </div>
+            </div>
+
+            <div class="vanta-field">
+              <label for="vanta-service">{t.book.form.service}</label>
+              <select id="vanta-service" name="service" required data-vanta-service>
+                <option value="" selected disabled>—</option>
+                {serviceOptions.map((o) => <option value={o.value}>{o.label}</option>)}
+              </select>
+              <p class="vanta-field__error" data-error="service" hidden></p>
+            </div>
+
+            <div class="vanta-form__row">
+              <div class="vanta-field">
+                <label for="vanta-date">{t.book.form.date}</label>
+                <input id="vanta-date" name="date" type="date" required data-vanta-date />
+                <p class="vanta-field__error" data-error="date" hidden></p>
+              </div>
+              <div class="vanta-field">
+                <label for="vanta-time">{t.book.form.time}</label>
+                <select id="vanta-time" name="time" required>
+                  <option value="" selected disabled>—</option>
+                  {times.map((time) => <option value={time}>{time}</option>)}
+                </select>
+                <p class="vanta-field__error" data-error="time" hidden></p>
+              </div>
+            </div>
+
+            <div class="vanta-field">
+              <label for="vanta-note">{t.book.form.note}</label>
+              <textarea id="vanta-note" name="note" rows="3" placeholder={t.book.form.notePh}></textarea>
+            </div>
+
+            <button class="vanta-btn vanta-btn--solid vanta-form__submit" type="submit">
+              {t.book.form.submit} <span aria-hidden="true">↗</span>
+            </button>
+
+            <div class="vanta-form__status" data-vanta-status role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="vanta-footer">
+    <div class="vanta-wrap">
+      <div class="vanta-footer__top">
+        <p class="vanta-footer__statement">{t.footer.statement}</p>
+        <a class="vanta-btn" href="#book">{t.nav.book} <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="vanta-footer__grid">
+        <div class="vanta-footer__brand">
+          <span class="vanta-footer__logo">VANTA<span>®</span></span>
+          <p>{t.footer.note}</p>
+        </div>
+
+        <div>
+          <h3>{t.footer.navLabel}</h3>
+          <ul>
+            <li><a href="#services">{t.nav.services}</a></li>
+            <li><a href="#pricing">{t.nav.pricing}</a></li>
+            <li><a href="#gallery">{t.nav.gallery}</a></li>
+            <li><a href="#book">{t.nav.contact}</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>{t.footer.contactLabel}</h3>
+          <ul>
+            <li>{t.book.address}</li>
+            <li><a href={`tel:${t.book.phone.replace(/\s/g, '')}`}>{t.book.phone}</a></li>
+            <li><a href={`mailto:${t.book.email}`}>{t.book.email}</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>{t.footer.hoursLabel}</h3>
+          <ul>
+            {t.book.hours.map(([day, hours]) => (
+              <li><span>{day}</span> <span>{hours}</span></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="vanta-footer__bottom">
+        <span>© {new Date().getFullYear()} VANTA — {lang === 'cs' ? 'fiktivní koncept' : 'fictional concept'}</span>
+        <div class="vanta-footer__links">
+          <a href={lang === 'cs' ? '/projekty/automotive/' : '/en/projects/automotive/'}>{t.footer.case} ↗</a>
+          <a href={lang === 'cs' ? '/' : '/en/'}>{t.footer.back} ↗</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="vanta-lightbox" data-vanta-lightbox aria-label={t.gallery.title1}>
+    <div class="vanta-lightbox__inner">
+      <div class="vanta-lightbox__bar">
+        <span class="vanta-lightbox__counter" data-vanta-counter>01 / {String(gallery.length).padStart(2, '0')}</span>
+        <button type="button" class="vanta-lightbox__close" data-vanta-close aria-label={t.gallery.close}>×</button>
+      </div>
+      <div class="vanta-lightbox__stage">
+        <button type="button" class="vanta-lightbox__nav" data-vanta-prev aria-label={t.gallery.prev}>←</button>
+        <img data-vanta-lightbox-img alt="" />
+        <button type="button" class="vanta-lightbox__nav" data-vanta-next aria-label={t.gallery.next}>→</button>
+      </div>
+      <p class="vanta-lightbox__caption" data-vanta-caption></p>
+    </div>
+  </dialog>
+</div>
+
+<style>
+  .vanta {
+    --vanta-pad: clamp(1.15rem, 4.2vw, 4rem);
+    --vanta-line: rgba(255, 255, 255, 0.14);
+    background: var(--k-black);
+    color: var(--k-white);
+  }
+
+  .vanta-wrap {
+    width: 100%;
+    max-width: 1600px;
+    margin-inline: auto;
+    padding-inline: var(--vanta-pad);
+  }
+
+  .vanta-kicker,
+  .vanta-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--k-light);
+  }
+
+  .vanta-kicker::before,
+  .vanta-eyebrow::before {
+    content: '';
+    width: 16px;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .vanta-display {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    line-height: 0.88;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+  }
+
+  .vanta-display em {
+    font-style: normal;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.55);
+  }
+
+  .vanta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.4rem;
+    min-height: 3.1rem;
+    padding: 0.7rem 1.15rem;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--k-white);
+    transition:
+      background-color 0.35s var(--ease),
+      color 0.35s var(--ease),
+      border-color 0.35s var(--ease);
+  }
+
+  .vanta-btn:hover {
+    background: var(--k-white);
+    border-color: var(--k-white);
+    color: var(--k-black);
+  }
+
+  .vanta-btn--solid {
+    background: var(--k-white);
+    border-color: var(--k-white);
+    color: var(--k-black);
+  }
+
+  .vanta-btn--solid:hover {
+    background: transparent;
+    color: var(--k-white);
+  }
+
+  /* Header ----------------------------------------------------------------- */
+
+  .vanta-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color 0.4s ease,
+      border-color 0.4s ease;
+  }
+
+  .vanta-header.is-scrolled,
+  .vanta-header.is-open {
+    background: rgba(5, 5, 5, 0.92);
+    border-bottom-color: var(--vanta-line);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+
+  .vanta-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    min-height: 74px;
+  }
+
+  .vanta-logo {
+    display: inline-flex;
+    align-items: flex-start;
+    font-family: var(--font-sans);
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+
+  .vanta-logo span {
+    margin-left: 0.12em;
+    font-family: var(--font-mono);
+    font-size: 0.36em;
+    letter-spacing: 0;
+  }
+
+  .vanta-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.4rem, 2.6vw, 2.6rem);
+  }
+
+  .vanta-nav a {
+    position: relative;
+    padding: 0.4rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.62);
+    transition: color 0.3s ease;
+  }
+
+  .vanta-nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s var(--ease);
+  }
+
+  .vanta-nav a:hover {
+    color: var(--k-white);
+  }
+
+  .vanta-nav a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .vanta-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .vanta-header__cta {
+    padding: 0.6rem 0.95rem;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    font-family: var(--font-mono);
+    font-size: 0.53rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .vanta-header__cta:hover {
+    background: var(--k-white);
+    color: var(--k-black);
+  }
+
+  .vanta-burger {
+    display: none;
+    width: 2.35rem;
+    height: 2.35rem;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+
+  .vanta-burger span {
+    display: block;
+    width: 0.9rem;
+    height: 1px;
+    background: var(--k-white);
+    transition: transform 0.35s var(--ease);
+  }
+
+  .vanta-burger span + span {
+    margin-top: 0.3rem;
+  }
+
+  .vanta-burger[aria-expanded='true'] span:first-child {
+    transform: translateY(2.5px) rotate(45deg);
+  }
+
+  .vanta-burger[aria-expanded='true'] span:last-child {
+    transform: translateY(-2.5px) rotate(-45deg);
+  }
+
+  /* Hero ------------------------------------------------------------------- */
+
+  .vanta-hero {
+    position: relative;
+    display: flex;
+    min-height: calc(100svh - var(--bar-h));
+    margin-top: -74px;
+    padding-top: 74px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .vanta-hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+  }
+
+  .vanta-hero__bg :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 55%;
+    filter: saturate(1.06) contrast(1.08) brightness(0.8);
+    transform: scale(1.02);
+  }
+
+  .vanta-hero__grid {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image:
+      linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(0deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 25% 100%, 100% 25%;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), transparent 80%);
+  }
+
+  .vanta-hero__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(180deg, rgba(5, 5, 5, 0.75) 0%, rgba(5, 5, 5, 0.15) 30%, rgba(5, 5, 5, 0.55) 68%, var(--k-black) 100%),
+      linear-gradient(90deg, rgba(5, 5, 5, 0.72) 0%, transparent 60%);
+  }
+
+  .vanta-hero__inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    flex: 1;
+    padding-top: clamp(3rem, 9vh, 7rem);
+    padding-bottom: clamp(2rem, 5vh, 3.5rem);
+  }
+
+  .vanta-hero__topline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .vanta-hero__index {
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.16em;
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .vanta-hero__title {
+    display: flex;
+    flex-direction: column;
+    margin-top: clamp(2rem, 6vh, 4.5rem);
+    font-family: var(--font-sans);
+    font-size: clamp(4rem, 12.6vw, 12.5rem);
+    font-weight: 800;
+    line-height: 0.82;
+    letter-spacing: -0.07em;
+    text-transform: uppercase;
+  }
+
+  .vanta-hero__outline {
+    align-self: flex-end;
+    color: transparent;
+    -webkit-text-stroke: clamp(1px, 0.12vw, 2px) rgba(255, 255, 255, 0.75);
+  }
+
+  .vanta-hero__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    margin-top: clamp(1.8rem, 4.5vh, 3rem);
+    padding-top: 1.4rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .vanta-hero__lead {
+    max-width: 42ch;
+    font-size: clamp(0.9rem, 1.05vw, 1rem);
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .vanta-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .vanta-hero__meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: clamp(1.6rem, 3.5vh, 2.6rem);
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .vanta-hero__meta dt {
+    font-family: var(--font-mono);
+    font-size: 0.49rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .vanta-hero__meta dd {
+    margin-top: 0.3rem;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .vanta-hero__side {
+    position: absolute;
+    right: var(--vanta-pad);
+    top: 50%;
+    font-family: var(--font-mono);
+    font-size: 0.48rem;
+    letter-spacing: 0.22em;
+    color: rgba(255, 255, 255, 0.4);
+    writing-mode: vertical-rl;
+    transform: translateY(-50%);
+  }
+
+  /* Strip ------------------------------------------------------------------ */
+
+  .vanta-strip {
+    overflow: hidden;
+    border-block: 1px solid var(--vanta-line);
+    background: var(--k-dark);
+  }
+
+  .vanta-strip__track {
+    display: flex;
+    width: max-content;
+    animation: vanta-ticker 48s linear infinite;
+  }
+
+  .vanta-strip__track span {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.8rem;
+    padding: 0.85rem 1.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.53rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    white-space: nowrap;
+  }
+
+  .vanta-strip__track i {
+    font-style: normal;
+    font-size: 0.42rem;
+    color: rgba(255, 255, 255, 0.3);
+  }
+
+  @keyframes vanta-ticker {
+    to {
+      transform: translate3d(-33.333%, 0, 0);
+    }
+  }
+
+  /* Sections --------------------------------------------------------------- */
+
+  .vanta-section {
+    padding-block: clamp(4.5rem, 9vw, 8.5rem);
+  }
+
+  .vanta-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: end;
+    gap: 2rem 5rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .vanta-head__title {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1.4rem;
+    font-size: clamp(2.8rem, 6.4vw, 6.4rem);
+  }
+
+  .vanta-head__lead {
+    max-width: 38ch;
+    padding-bottom: 0.35rem;
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.62);
+  }
+
+  /* Services --------------------------------------------------------------- */
+
+  .vanta-services__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  .vanta-services__figure {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--vanta-line);
+  }
+
+  .vanta-services__figure :global(img) {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    filter: saturate(1.06) contrast(1.08) brightness(0.86);
+    transition: transform 1.4s var(--ease);
+  }
+
+  .vanta-services__figure:hover :global(img) {
+    transform: scale(1.04);
+  }
+
+  .vanta-services__figure figcaption {
+    position: absolute;
+    left: 0.8rem;
+    bottom: 0.7rem;
+    font-family: var(--font-mono);
+    font-size: 0.46rem;
+    letter-spacing: 0.13em;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .vanta-services__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .vanta-service {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding-block: clamp(1.4rem, 2.6vw, 2.2rem);
+    border-top: 1px solid var(--vanta-line);
+  }
+
+  .vanta-service:last-child {
+    border-bottom: 1px solid var(--vanta-line);
+  }
+
+  .vanta-service__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .vanta-service__num {
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  .vanta-service__tag {
+    font-family: var(--font-mono);
+    font-size: 0.47rem;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.42);
+  }
+
+  .vanta-service h3 {
+    font-family: var(--font-sans);
+    font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    transition: transform 0.5s var(--ease);
+  }
+
+  .vanta-service p {
+    max-width: 46ch;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.56);
+  }
+
+  .vanta-service__line {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 1px;
+    background: var(--k-white);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.7s var(--ease);
+  }
+
+  .vanta-service:hover .vanta-service__line {
+    transform: scaleX(1);
+  }
+
+  .vanta-service:hover h3 {
+    transform: translateX(0.35rem);
+  }
+
+  /* Pricing ---------------------------------------------------------------- */
+
+  .vanta-pricing {
+    background: var(--k-dark);
+    border-block: 1px solid var(--vanta-line);
+  }
+
+  .vanta-pricing__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.8rem, 1.6vw, 1.4rem);
+  }
+
+  .vanta-package {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.3rem, 2.4vw, 2.2rem);
+    border: 1px solid var(--vanta-line);
+    background: var(--k-black);
+    transition:
+      border-color 0.35s ease,
+      background-color 0.35s ease;
+  }
+
+  .vanta-package:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+    background: #0c0c0c;
+  }
+
+  .vanta-package.is-featured {
+    border-color: rgba(255, 255, 255, 0.75);
+  }
+
+  .vanta-package__flag {
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    padding: 0.35rem 0.6rem;
+    background: var(--k-white);
+    color: var(--k-black);
+    font-family: var(--font-mono);
+    font-size: 0.44rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+  }
+
+  .vanta-package.is-featured .vanta-package__head {
+    padding-top: 1.1rem;
+  }
+
+  .vanta-package h3 {
+    font-family: var(--font-sans);
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+  }
+
+  .vanta-package__desc {
+    margin-top: 0.4rem;
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .vanta-package__price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    margin-top: 1.4rem;
+    padding-block: 1.1rem;
+    border-block: 1px solid var(--vanta-line);
+    font-family: var(--font-sans);
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+
+  .vanta-package__price small {
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.42);
+  }
+
+  .vanta-package__price span {
+    font-size: 0.55em;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .vanta-package__features {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-block: 1.2rem 1.6rem;
+  }
+
+  .vanta-package__features li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.66);
+  }
+
+  .vanta-package__features span {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--k-white);
+  }
+
+  .vanta-package__cta {
+    margin-top: auto;
+    width: 100%;
+  }
+
+  .vanta-pricing__note {
+    margin-top: 1.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    line-height: 1.7;
+    letter-spacing: 0.03em;
+    color: rgba(255, 255, 255, 0.38);
+  }
+
+  /* Gallery ---------------------------------------------------------------- */
+
+  .vanta-gallery__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.2rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .vanta-gallery__head .vanta-eyebrow {
+    width: 100%;
+  }
+
+  .vanta-gallery__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25em;
+    font-size: clamp(2.8rem, 6.4vw, 6.4rem);
+  }
+
+  .vanta-gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(0.5rem, 1.1vw, 0.9rem);
+  }
+
+  .vanta-gallery__item {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--vanta-line);
+    background: #0c0c0c;
+    text-align: left;
+    color: var(--k-white);
+  }
+
+  .vanta-gallery__item :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(1.06) contrast(1.06) brightness(0.9);
+    transition:
+      transform 1.2s var(--ease),
+      filter 0.6s ease;
+  }
+
+  .vanta-gallery__item:hover :global(img) {
+    transform: scale(1.05);
+    filter: saturate(1.06) contrast(1.08) brightness(1);
+  }
+
+  .vanta-gallery__item--1 {
+    grid-column: span 6;
+    aspect-ratio: 4 / 3;
+  }
+
+  .vanta-gallery__item--2 {
+    grid-column: span 6;
+    aspect-ratio: 4 / 3;
+  }
+
+  .vanta-gallery__item--3 {
+    grid-column: span 4;
+    aspect-ratio: 3 / 4;
+  }
+
+  .vanta-gallery__item--4 {
+    grid-column: span 4;
+    aspect-ratio: 3 / 4;
+  }
+
+  .vanta-gallery__item--5 {
+    grid-column: span 4;
+    aspect-ratio: 3 / 4;
+  }
+
+  .vanta-gallery__plus {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    background: rgba(5, 5, 5, 0.35);
+    opacity: 0;
+    transform: rotate(-90deg);
+    transition:
+      opacity 0.35s ease,
+      transform 0.45s var(--ease);
+  }
+
+  .vanta-gallery__item:hover .vanta-gallery__plus,
+  .vanta-gallery__item:focus-visible .vanta-gallery__plus {
+    opacity: 1;
+    transform: none;
+  }
+
+  .vanta-gallery__cap {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 0.7rem;
+    padding: 0.28rem 0.5rem;
+    background: rgba(5, 5, 5, 0.66);
+    font-family: var(--font-mono);
+    font-size: 0.46rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.8);
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+    transition:
+      opacity 0.35s ease,
+      transform 0.45s var(--ease);
+  }
+
+  .vanta-gallery__item:hover .vanta-gallery__cap,
+  .vanta-gallery__item:focus-visible .vanta-gallery__cap {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Booking ---------------------------------------------------------------- */
+
+  .vanta-book {
+    background: var(--k-dark);
+    border-top: 1px solid var(--vanta-line);
+  }
+
+  .vanta-book__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2.5rem, 6vw, 6.5rem);
+    align-items: start;
+  }
+
+  .vanta-book__title {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1.3rem;
+    font-size: clamp(2.8rem, 6vw, 5.8rem);
+  }
+
+  .vanta-book__lead {
+    max-width: 42ch;
+    margin-top: 1.4rem;
+    font-size: 0.93rem;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.62);
+  }
+
+  .vanta-book__details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--vanta-line);
+  }
+
+  .vanta-book__details h3 {
+    margin-bottom: 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.42);
+  }
+
+  .vanta-book__hours li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.35rem;
+    border-bottom: 1px dotted rgba(255, 255, 255, 0.16);
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.68);
+  }
+
+  .vanta-book__contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    font-style: normal;
+    color: rgba(255, 255, 255, 0.68);
+  }
+
+  .vanta-book__contact a:hover {
+    color: var(--k-white);
+  }
+
+  .vanta-book__demo {
+    margin-top: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.47rem;
+    color: rgba(255, 255, 255, 0.32);
+  }
+
+  .vanta-form {
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border: 1px solid var(--vanta-line);
+    background: var(--k-black);
+  }
+
+  .vanta-form__legend {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--vanta-line);
+    font-family: var(--font-mono);
+    font-size: 0.53rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .vanta-form__legend span {
+    width: 5px;
+    height: 5px;
+    background: var(--k-white);
+    animation: vanta-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes vanta-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.25;
+    }
+  }
+
+  .vanta-form__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .vanta-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-bottom: 1rem;
+    min-width: 0;
+  }
+
+  .vanta-field label {
+    font-family: var(--font-mono);
+    font-size: 0.51rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .vanta-field label span {
+    letter-spacing: 0;
+    text-transform: none;
+    color: rgba(255, 255, 255, 0.32);
+  }
+
+  .vanta-field input,
+  .vanta-field select,
+  .vanta-field textarea {
+    width: 100%;
+    min-height: 2.85rem;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--vanta-line);
+    border-radius: 0;
+    background: transparent;
+    color: var(--k-white);
+    font-size: 0.88rem;
+    appearance: none;
+    transition:
+      border-color 0.3s ease,
+      background-color 0.3s ease;
+  }
+
+  .vanta-field textarea {
+    min-height: 5.4rem;
+    resize: vertical;
+  }
+
+  .vanta-field input::placeholder,
+  .vanta-field textarea::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+  }
+
+  .vanta-field input:focus,
+  .vanta-field select:focus,
+  .vanta-field textarea:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .vanta-field select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none'%3E%3Cpath d='m2 4 4 4 4-4' stroke='%23ffffff' stroke-width='1.2'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.8rem center;
+    padding-right: 2rem;
+  }
+
+  .vanta-field select option {
+    background: var(--k-dark);
+    color: var(--k-white);
+  }
+
+  .vanta-field.is-invalid input,
+  .vanta-field.is-invalid select {
+    border-color: var(--k-white);
+    box-shadow: inset 2px 0 0 var(--k-white);
+  }
+
+  .vanta-field__error {
+    font-size: 0.7rem;
+    line-height: 1.5;
+    color: var(--k-white);
+  }
+
+  .vanta-form__submit {
+    width: 100%;
+    margin-top: 0.4rem;
+  }
+
+  .vanta-form__status {
+    margin-top: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--k-white);
+    background: var(--k-white);
+    color: var(--k-black);
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+
+  .vanta-form__status strong {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+  }
+
+  .vanta-form__status p + p {
+    margin-top: 0.4rem;
+  }
+
+  .vanta-form__status small {
+    display: block;
+    margin-top: 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.51rem;
+    line-height: 1.6;
+    color: #4a4a4a;
+  }
+
+  /* Footer ----------------------------------------------------------------- */
+
+  .vanta-footer {
+    padding-top: clamp(3.5rem, 7vw, 6rem);
+    border-top: 1px solid var(--vanta-line);
+  }
+
+  .vanta-footer__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .vanta-footer__statement {
+    max-width: 22ch;
+    font-family: var(--font-sans);
+    font-size: clamp(1.8rem, 3.6vw, 3.3rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+  }
+
+  .vanta-footer__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 0.8fr));
+    gap: 2rem;
+    padding-block: clamp(2rem, 4vw, 3.2rem);
+    border-top: 1px solid var(--vanta-line);
+  }
+
+  .vanta-footer__brand p {
+    max-width: 38ch;
+    margin-top: 1rem;
+    font-size: 0.72rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  .vanta-footer__logo {
+    font-family: var(--font-sans);
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+  }
+
+  .vanta-footer__logo span {
+    margin-left: 0.12em;
+    font-family: var(--font-mono);
+    font-size: 0.36em;
+    vertical-align: top;
+  }
+
+  .vanta-footer__grid h3 {
+    margin-bottom: 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.49rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  .vanta-footer__grid li {
+    font-size: 0.8rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.64);
+  }
+
+  .vanta-footer__grid a:hover {
+    color: var(--k-white);
+  }
+
+  .vanta-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem 2rem;
+    padding-block: 1.2rem;
+    border-top: 1px solid var(--vanta-line);
+    font-family: var(--font-mono);
+    font-size: 0.49rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.38);
+  }
+
+  .vanta-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+  }
+
+  .vanta-footer__links a {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .vanta-footer__links a:hover {
+    color: var(--k-white);
+  }
+
+  /* Lightbox --------------------------------------------------------------- */
+
+  .vanta-lightbox {
+    width: min(94vw, 1180px);
+    max-height: 92vh;
+    margin: auto;
+    background: var(--k-black);
+    color: var(--k-white);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .vanta-lightbox__inner {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(0.8rem, 2vw, 1.4rem);
+  }
+
+  .vanta-lightbox__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.8rem;
+  }
+
+  .vanta-lightbox__counter {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .vanta-lightbox__close {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    font-size: 1.1rem;
+    line-height: 1;
+    color: var(--k-white);
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .vanta-lightbox__close:hover {
+    background: var(--k-white);
+    color: var(--k-black);
+  }
+
+  .vanta-lightbox__stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 0;
+  }
+
+  .vanta-lightbox__stage :global(img) {
+    width: 100%;
+    max-height: 72vh;
+    object-fit: contain;
+    filter: saturate(1.05) contrast(1.03);
+  }
+
+  .vanta-lightbox__nav {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 1rem;
+    color: var(--k-white);
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .vanta-lightbox__nav:hover {
+    background: var(--k-white);
+    color: var(--k-black);
+  }
+
+  .vanta-lightbox__caption {
+    padding-top: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  /* Responsive ------------------------------------------------------------- */
+
+  @media (max-width: 1000px) {
+    .vanta-nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      display: none;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      padding: 0.5rem var(--vanta-pad) 1.2rem;
+      background: rgba(5, 5, 5, 0.98);
+      border-bottom: 1px solid var(--vanta-line);
+    }
+
+    .vanta-nav.is-open {
+      display: flex;
+    }
+
+    .vanta-nav a {
+      width: 100%;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--vanta-line);
+    }
+
+    .vanta-burger {
+      display: grid;
+    }
+
+    .vanta-hero__side {
+      display: none;
+    }
+
+    .vanta-head,
+    .vanta-services__grid,
+    .vanta-book__grid {
+      grid-template-columns: 1fr;
+      gap: 1.8rem;
+    }
+
+    .vanta-services__figure {
+      max-width: 560px;
+    }
+
+    .vanta-services__figure :global(img) {
+      aspect-ratio: 4 / 3;
+    }
+
+    .vanta-pricing__grid {
+      grid-template-columns: 1fr;
+      max-width: 640px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .vanta-hero__title {
+      font-size: clamp(3.4rem, 15vw, 6.4rem);
+    }
+
+    .vanta-hero__bottom {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .vanta-hero__meta {
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+    }
+
+    .vanta-hero__meta div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px dotted rgba(255, 255, 255, 0.14);
+    }
+
+    .vanta-hero__meta dd {
+      margin-top: 0;
+      text-align: right;
+    }
+
+    .vanta-gallery__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .vanta-gallery__item--1,
+    .vanta-gallery__item--2,
+    .vanta-gallery__item--3,
+    .vanta-gallery__item--4,
+    .vanta-gallery__item--5 {
+      grid-column: span 1;
+      aspect-ratio: 1 / 1.1;
+    }
+
+    .vanta-gallery__item--1 {
+      grid-column: span 2;
+      aspect-ratio: 4 / 3;
+    }
+
+    .vanta-form__row,
+    .vanta-book__details {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .vanta-book__details {
+      gap: 1.6rem;
+    }
+
+    .vanta-footer__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .vanta-footer__brand {
+      grid-column: 1 / -1;
+    }
+
+    .vanta-lightbox__nav {
+      position: absolute;
+      z-index: 2;
+      background: rgba(5, 5, 5, 0.6);
+    }
+
+    .vanta-lightbox__nav:first-child {
+      left: 0.4rem;
+    }
+
+    .vanta-lightbox__nav:last-child {
+      right: 0.4rem;
+    }
+  }
+
+  @media (max-width: 440px) {
+    .vanta-header__cta {
+      display: none;
+    }
+
+    .vanta-footer__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .vanta-footer__top .vanta-btn {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vanta-strip__track,
+    .vanta-form__legend span {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-vanta-header]');
+  const burger = document.querySelector<HTMLButtonElement>('[data-vanta-menu]');
+  const nav = document.querySelector<HTMLElement>('#vanta-nav');
+
+  if (header && burger && nav) {
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const setOpen = (open: boolean) => {
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Zavřít menu / Close menu' : 'Otevřít menu / Open menu');
+      nav.classList.toggle('is-open', open);
+      header.classList.toggle('is-open', open);
+    };
+
+    burger.addEventListener('click', () => setOpen(burger.getAttribute('aria-expanded') !== 'true'));
+    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1000) setOpen(false);
+    });
+  }
+
+  /* Package → booking prefill ----------------------------------------------- */
+  const serviceSelect = document.querySelector<HTMLSelectElement>('[data-vanta-service]');
+  document.querySelectorAll<HTMLAnchorElement>('[data-vanta-package]').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (!serviceSelect) return;
+      const value = link.dataset.vantaPackage ?? '';
+      if (Array.from(serviceSelect.options).some((o) => o.value === value)) {
+        serviceSelect.value = value;
+        serviceSelect.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+  });
+
+  /* Gallery lightbox ------------------------------------------------------- */
+  const dialog = document.querySelector<HTMLDialogElement>('[data-vanta-lightbox]');
+  const items = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-vanta-gallery]'));
+
+  if (dialog && items.length) {
+    const img = dialog.querySelector<HTMLImageElement>('[data-vanta-lightbox-img]');
+    const caption = dialog.querySelector<HTMLElement>('[data-vanta-caption]');
+    const counter = dialog.querySelector<HTMLElement>('[data-vanta-counter]');
+    const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-vanta-close]');
+    const prevBtn = dialog.querySelector<HTMLButtonElement>('[data-vanta-prev]');
+    const nextBtn = dialog.querySelector<HTMLButtonElement>('[data-vanta-next]');
+    let index = 0;
+    let lastFocus: HTMLElement | null = null;
+
+    const render = () => {
+      const item = items[index];
+      if (!item || !img || !caption || !counter) return;
+      img.src = item.dataset.full ?? '';
+      img.alt = item.dataset.caption ?? '';
+      caption.textContent = item.dataset.caption ?? '';
+      counter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+    };
+
+    const open = (i: number) => {
+      index = i;
+      lastFocus = document.activeElement as HTMLElement;
+      render();
+      dialog.showModal();
+      closeBtn?.focus();
+    };
+
+    const step = (dir: number) => {
+      index = (index + dir + items.length) % items.length;
+      render();
+    };
+
+    items.forEach((item, i) => item.addEventListener('click', () => open(i)));
+    closeBtn?.addEventListener('click', () => dialog.close());
+    prevBtn?.addEventListener('click', () => step(-1));
+    nextBtn?.addEventListener('click', () => step(1));
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        step(1);
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        step(-1);
+      }
+    });
+
+    dialog.addEventListener('close', () => lastFocus?.focus());
+  }
+
+  /* Booking demo form ------------------------------------------------------ */
+  const form = document.querySelector<HTMLFormElement>('[data-vanta-form]');
+  if (form) {
+    const dateInput = form.querySelector<HTMLInputElement>('[data-vanta-date]');
+    if (dateInput) {
+      const now = new Date();
+      const iso = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      dateInput.min = iso;
+    }
+
+    const setError = (name: string, message: string | null) => {
+      const field = form.querySelector<HTMLElement>(`[name="${name}"]`)?.closest<HTMLElement>('.vanta-field');
+      const error = form.querySelector<HTMLElement>(`[data-error="${name}"]`);
+      if (field) field.classList.toggle('is-invalid', Boolean(message));
+      if (error) {
+        error.textContent = message ?? '';
+        error.hidden = !message;
+      }
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const value = (key: string) => String(data.get(key) ?? '').trim();
+      const name = value('name');
+      const email = value('email');
+      const service = value('service');
+      const vehicle = value('vehicle');
+      const date = value('date');
+      const time = value('time');
+
+      const messages = {
+        name: name.length >= 2 ? null : (form.dataset.errName ?? 'Zadejte prosím své jméno.'),
+        email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? null : (form.dataset.errEmail ?? 'Zadejte platnou e-mailovou adresu.'),
+        service: service ? null : (form.dataset.errService ?? 'Vyberte prosím službu.'),
+        vehicle: vehicle.length >= 2 ? null : (form.dataset.errVehicle ?? 'Zadejte prosím vůz.'),
+        date: date ? null : (form.dataset.errDate ?? 'Vyberte datum.'),
+        time: time ? null : (form.dataset.errTime ?? 'Vyberte čas.'),
+      };
+
+      (Object.keys(messages) as Array<keyof typeof messages>).forEach((key) => setError(key, messages[key]));
+      const status = form.querySelector<HTMLElement>('[data-vanta-status]');
+      if (!status) return;
+
+      const firstKey = (Object.keys(messages) as Array<keyof typeof messages>).find((key) => messages[key]);
+      if (firstKey) {
+        status.hidden = true;
+        form.querySelector<HTMLElement>(`[name="${firstKey}"]`)?.focus();
+        return;
+      }
+
+      const serviceLabel = serviceSelect?.selectedOptions[0]?.textContent ?? service;
+      const formattedDate = new Date(`${date}T12:00:00`).toLocaleDateString(
+        document.documentElement.lang === 'en' ? 'en-GB' : 'cs-CZ',
+        { day: 'numeric', month: 'long', year: 'numeric' },
+      );
+
+      status.innerHTML = '';
+      const strong = document.createElement('strong');
+      strong.textContent = form.dataset.demoTitle ?? 'Toto je ukázková objednávka.';
+      const p1 = document.createElement('p');
+      p1.textContent = form.dataset.demoText ?? 'Nic nebylo odesláno ani uloženo.';
+      const p2 = document.createElement('p');
+      p2.textContent = `${name} · ${serviceLabel} · ${vehicle} · ${formattedDate} ${form.dataset.at ?? 'v'} ${time}`;
+      const small = document.createElement('small');
+      small.textContent = form.dataset.demoHint ?? '';
+      status.append(strong, p1, p2, small);
+      status.hidden = false;
+      status.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+  }
+</script>

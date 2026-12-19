@@ -1,0 +1,907 @@
+---
+import { copy } from '@/data/i18n';
+import type { Lang } from '@/data/routes';
+
+interface Props {
+  lang: Lang;
+  idPrefix?: string;
+}
+
+const { lang, idPrefix = 'ai' } = Astro.props;
+const t = copy[lang];
+const d = t.ai.demo;
+const scenarios = t.ai.scenarios;
+
+// Deterministic waveform shape
+const wave = Array.from({ length: 36 }, (_, i) => {
+  const center = 1 - Math.abs(i - 17.5) / 18;
+  const raw = 0.2 + center * 0.46 + Math.abs(Math.sin(i * 1.21)) * 0.26 + Math.abs(Math.cos(i * 0.5)) * 0.12;
+  return {
+    h: Math.min(1, raw).toFixed(2),
+    d: ((i * 73) % 700) + 'ms',
+    s: (0.72 + ((i * 31) % 42) / 100).toFixed(2) + 's',
+  };
+});
+
+const totalFor = (lines: { at: number }[]) => Math.ceil(lines[lines.length - 1].at + 4.6);
+const fmt = (sec: number) => {
+  const s = Math.max(0, Math.floor(sec));
+  return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+};
+
+const payload = {
+  empty: d.transcriptEmpty,
+  labels: {
+    incoming: d.incoming,
+    inProgress: d.inProgress,
+    paused: d.paused,
+    ended: d.ended,
+    play: d.play,
+    playResume: d.playResume,
+    playReplay: d.playReplay,
+    callerLabel: d.callerLabel,
+    aiLabel: d.aiLabel,
+  },
+  scenarios: scenarios.map((sc) => ({
+    caller: sc.caller,
+    business: sc.business,
+    phone: sc.phone,
+    summary: sc.summary,
+    total: totalFor(sc.lines),
+    lines: sc.lines,
+  })),
+};
+const first = scenarios[0];
+const firstTotal = totalFor(first.lines);
+---
+
+<div class="ai-demo" data-ai-demo data-state="idle" data-lang={lang}>
+  <script type="application/json" data-ai-data set:html={JSON.stringify(payload)} />
+
+  <div class="ai-demo__top">
+    <div class="ai-demo__brand">
+      <span class="ai-demo__mark" aria-hidden="true"><i /><i /><i /><i /><i /></span>
+      <span class="ai-demo__brandname">KERN VOICE<sup>®</sup></span>
+    </div>
+    <span class="ai-demo__tag"><i aria-hidden="true" />{d.simTag}</span>
+  </div>
+
+  <div class="ai-demo__tabs" role="tablist" aria-label={d.scenariosLabel}>
+    {
+      scenarios.map((sc, i) => (
+        <button
+          type="button"
+          role="tab"
+          class:list={['ai-demo__tab', { 'is-active': i === 0 }]}
+          id={`${idPrefix}-tab-${i}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          aria-controls={`${idPrefix}-panel`}
+          tabindex={i === 0 ? 0 : -1}
+          data-ai-tab={i}
+        >
+          <span class="ai-demo__tabnum" aria-hidden="true">0{i + 1}</span>
+          <span class="ai-demo__tabtext">
+            <strong>{sc.tab}</strong>
+            <small>{sc.tabSub}</small>
+          </span>
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="ai-demo__panel" id={`${idPrefix}-panel`} role="tabpanel" aria-labelledby={`${idPrefix}-tab-0`} data-ai-panel>
+    <div class="ai-demo__call">
+      <div class="ai-demo__callstatus">
+        <span class="ai-demo__statusdot" aria-hidden="true" />
+        <span data-ai-status role="status">{d.incoming}</span>
+      </div>
+
+      <div class="ai-demo__phone" aria-hidden="true">
+        <span class="ai-demo__ring" />
+        <span class="ai-demo__ring" />
+        <span class="ai-demo__ring" />
+        <span class="ai-demo__avatar">KV</span>
+      </div>
+
+      <div class="ai-demo__caller">
+        <strong data-ai-business>{first.business}</strong>
+        <span data-ai-caller>{first.caller}</span>
+        <small data-ai-phone>{first.phone}</small>
+      </div>
+
+      <div class="ai-demo__wave" aria-hidden="true">
+        {wave.map((b) => <i style={`--h:${b.h};--d:${b.d};--s:${b.s}`} />)}
+      </div>
+
+      <div class="ai-demo__timer">
+        <span class="ai-demo__time" data-ai-time>00:00</span>
+        <div
+          class="ai-demo__progress"
+          role="progressbar"
+          aria-label={d.timerLabel}
+          aria-valuemin="0"
+          aria-valuemax={firstTotal}
+          aria-valuenow="0"
+          data-ai-progress
+        >
+          <span data-ai-progressbar />
+        </div>
+        <span class="ai-demo__time ai-demo__time--total" data-ai-total>{fmt(firstTotal)}</span>
+      </div>
+
+      <div class="ai-demo__controls">
+        <button type="button" class="ai-demo__btn ai-demo__btn--play" data-ai-play>
+          <svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.8v8.4L10 6 3 1.8Z" /></svg>
+          <span data-ai-playlabel>{d.play}</span>
+        </button>
+        <button type="button" class="ai-demo__btn ai-demo__btn--pause" data-ai-pause disabled>
+          <svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2.4" y="1.8" width="2.6" height="8.4" /><rect x="7" y="1.8" width="2.6" height="8.4" /></svg>
+          <span>{d.pause}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="ai-demo__transcript">
+      <div class="ai-demo__transcript-head">
+        <span>{d.transcriptLabel}</span>
+        <span class="ai-demo__summary" data-ai-summary>{first.summary}</span>
+      </div>
+      <div class="ai-demo__lines" data-ai-lines data-lenis-prevent aria-live="polite">
+        <p class="ai-demo__empty">{d.transcriptEmpty}</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="ai-demo__notice">
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.6" stroke="currentColor" stroke-width="1.1" /><path d="M8 7.2v4M8 4.8v.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" /></svg>
+    <span>{d.demoNotice}</span>
+  </p>
+</div>
+
+<style>
+  .ai-demo {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(180deg, #15130f 0%, #0c0b0a 46%, #0a0908 100%);
+    color: #f3efe8;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    box-shadow:
+      0 60px 110px -50px rgba(0, 0, 0, 0.85),
+      0 2px 0 rgba(255, 255, 255, 0.04) inset;
+    container-type: inline-size;
+  }
+
+  .ai-demo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(50% 42% at 16% 6%, rgba(201, 162, 102, 0.16), transparent 70%),
+      radial-gradient(42% 40% at 94% 96%, rgba(255, 255, 255, 0.06), transparent 70%);
+  }
+
+  .ai-demo__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: clamp(1rem, 2vw, 1.5rem) clamp(1.1rem, 2.3vw, 1.9rem) 0.9rem;
+  }
+
+  .ai-demo__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .ai-demo__mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 1rem;
+  }
+
+  .ai-demo__mark i {
+    display: block;
+    width: 2.5px;
+    height: 55%;
+    background: var(--accent);
+    border-radius: 2px;
+    animation: ai-mark 1.4s ease-in-out infinite alternate;
+  }
+
+  .ai-demo__mark i:nth-child(2) {
+    height: 100%;
+    animation-delay: 0.2s;
+  }
+
+  .ai-demo__mark i:nth-child(3) {
+    height: 70%;
+    animation-delay: 0.4s;
+  }
+
+  .ai-demo__mark i:nth-child(4) {
+    height: 90%;
+    animation-delay: 0.1s;
+  }
+
+  .ai-demo__mark i:nth-child(5) {
+    height: 45%;
+    animation-delay: 0.3s;
+  }
+
+  @keyframes ai-mark {
+    from {
+      transform: scaleY(0.45);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  .ai-demo__brandname {
+    font-family: var(--font-display);
+    font-size: 1.04rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    color: #ffffff;
+  }
+
+  .ai-demo__brandname sup {
+    font-family: var(--font-body);
+    font-size: 0.45em;
+    vertical-align: top;
+    margin-left: 0.15em;
+    color: var(--accent);
+  }
+
+  .ai-demo__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.46rem 0.78rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.05);
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.12em;
+    color: #dcd6cd;
+    white-space: nowrap;
+  }
+
+  .ai-demo__tag i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: ai-blink 1.6s ease-in-out infinite;
+  }
+
+  .ai-demo__tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.3rem;
+    margin: 0 clamp(0.85rem, 2vw, 1.6rem);
+    padding: 0.35rem;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 22px;
+    background: rgba(0, 0, 0, 0.42);
+  }
+
+  .ai-demo__tab {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-width: 0;
+    padding: 0.82rem clamp(0.7rem, 1.5vw, 1.15rem);
+    border: 0;
+    border-radius: 17px;
+    text-align: left;
+    color: #a8a299;
+    transition:
+      background-color 0.35s ease,
+      color 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+
+  .ai-demo__tab:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+  }
+
+  .ai-demo__tab.is-active {
+    background: #ffffff;
+    color: var(--ink);
+    box-shadow: 0 12px 24px -14px rgba(0, 0, 0, 0.7);
+  }
+
+  .ai-demo__tabnum {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.06em;
+    opacity: 0.75;
+  }
+
+  .ai-demo__tab.is-active .ai-demo__tabnum {
+    color: var(--accent-deep);
+    opacity: 1;
+  }
+
+  .ai-demo__tabtext {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+    min-width: 0;
+  }
+
+  .ai-demo__tabtext strong {
+    font-family: var(--font-display);
+    font-size: clamp(0.84rem, 1.65cqw, 1.04rem);
+    font-weight: 650;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ai-demo__tabtext small {
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.04em;
+    opacity: 0.66;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ai-demo__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+    margin-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Call column ------------------------------------------------------------ */
+
+  .ai-demo__call {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.95rem;
+    padding: clamp(1.15rem, 2.3vw, 1.9rem);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    background: radial-gradient(80% 55% at 50% 26%, rgba(201, 162, 102, 0.09), transparent 72%);
+  }
+
+  .ai-demo__callstatus {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #d6d0c7;
+    min-height: 1.1rem;
+  }
+
+  .ai-demo__statusdot {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: ai-blink 1.1s ease-in-out infinite;
+  }
+
+  .ai-demo[data-state='paused'] .ai-demo__statusdot {
+    animation: none;
+    opacity: 0.5;
+  }
+
+  .ai-demo[data-state='ended'] .ai-demo__statusdot {
+    animation: none;
+    opacity: 0.3;
+  }
+
+  .ai-demo__phone {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 8.5rem;
+    height: 8.5rem;
+    margin: 0.25rem auto 0.1rem;
+    flex: none;
+  }
+
+  .ai-demo__ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(201, 162, 102, 0.55);
+    opacity: 0;
+  }
+
+  .ai-demo[data-state='idle'] .ai-demo__ring {
+    animation: ai-ring 2.7s var(--ease) infinite;
+  }
+
+  .ai-demo[data-state='idle'] .ai-demo__ring:nth-child(2) {
+    animation-delay: 0.9s;
+  }
+
+  .ai-demo[data-state='idle'] .ai-demo__ring:nth-child(3) {
+    animation-delay: 1.8s;
+  }
+
+  .ai-demo[data-state='playing'] .ai-demo__ring,
+  .ai-demo[data-state='paused'] .ai-demo__ring {
+    opacity: 0.55;
+    inset: 0.55rem;
+    animation: ai-breathe 1.6s ease-in-out infinite alternate;
+  }
+
+  .ai-demo[data-state='paused'] .ai-demo__ring {
+    animation-play-state: paused;
+  }
+
+  .ai-demo[data-state='ended'] .ai-demo__ring {
+    opacity: 0.16;
+    inset: 0.55rem;
+  }
+
+  @keyframes ai-ring {
+    0% {
+      transform: scale(0.62);
+      opacity: 0.85;
+    }
+    80%,
+    100% {
+      transform: scale(1.18);
+      opacity: 0;
+    }
+  }
+
+  @keyframes ai-breathe {
+    from {
+      transform: scale(0.94);
+      opacity: 0.35;
+    }
+    to {
+      transform: scale(1.08);
+      opacity: 0.7;
+    }
+  }
+
+  .ai-demo__avatar {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 4.8rem;
+    height: 4.8rem;
+    border-radius: 50%;
+    border: 1px solid rgba(201, 162, 102, 0.55);
+    background: radial-gradient(circle at 34% 28%, rgba(201, 162, 102, 0.42), #1c1712 58%, #0a0908 100%);
+    box-shadow:
+      inset 0 0 24px rgba(201, 162, 102, 0.16),
+      0 0 46px rgba(201, 162, 102, 0.14);
+    font-family: var(--font-display);
+    font-size: 1.28rem;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+    transition: box-shadow 0.6s ease;
+  }
+
+  .ai-demo[data-state='playing'] .ai-demo__avatar {
+    box-shadow:
+      inset 0 0 28px rgba(201, 162, 102, 0.24),
+      0 0 64px rgba(201, 162, 102, 0.26);
+  }
+
+  .ai-demo__caller {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.18rem;
+    text-align: center;
+  }
+
+  .ai-demo__caller strong {
+    font-family: var(--font-display);
+    font-size: clamp(1.12rem, 2.4cqw, 1.42rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+  }
+
+  .ai-demo__caller span {
+    font-size: 0.82rem;
+    line-height: 1.4;
+    color: #b7b1a8;
+  }
+
+  .ai-demo__caller small {
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.06em;
+    color: #8d877e;
+  }
+
+  .ai-demo__wave {
+    display: flex;
+    align-items: center;
+    gap: 2.5px;
+    height: 3.25rem;
+    margin-top: 0.15rem;
+    padding-inline: 0.1rem;
+  }
+
+  .ai-demo__wave i {
+    flex: 1;
+    height: calc(var(--h) * 100%);
+    min-height: 3px;
+    border-radius: 99px;
+    background: linear-gradient(180deg, #ffffff 0%, var(--accent) 100%);
+    opacity: 0.92;
+    transform: scaleY(0.2);
+    transform-origin: center;
+    transition:
+      transform 0.6s var(--ease),
+      opacity 0.4s ease;
+  }
+
+  .ai-demo[data-state='playing'] .ai-demo__wave i,
+  .ai-demo[data-state='paused'] .ai-demo__wave i {
+    animation: ai-wave var(--s) ease-in-out infinite alternate;
+    animation-delay: var(--d);
+    transform: scaleY(1);
+  }
+
+  .ai-demo[data-state='paused'] .ai-demo__wave i {
+    animation-play-state: paused;
+  }
+
+  .ai-demo[data-state='ended'] .ai-demo__wave i {
+    transform: scaleY(0.18);
+    opacity: 0.4;
+  }
+
+  @keyframes ai-wave {
+    0% {
+      transform: scaleY(0.24);
+    }
+    100% {
+      transform: scaleY(1);
+    }
+  }
+
+  .ai-demo__timer {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.05em;
+    color: #8d877e;
+  }
+
+  .ai-demo__time {
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+    min-width: 2.3em;
+  }
+
+  .ai-demo__time--total {
+    color: #8d877e;
+    text-align: right;
+  }
+
+  .ai-demo__progress {
+    position: relative;
+    flex: 1;
+    height: 3px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+  }
+
+  .ai-demo__progress span {
+    position: absolute;
+    inset: 0;
+    border-radius: 99px;
+    background: var(--accent);
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 0.12s linear;
+  }
+
+  .ai-demo__controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+    margin-top: 0.1rem;
+  }
+
+  .ai-demo__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.9rem;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.04);
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease,
+      color 0.3s ease,
+      opacity 0.3s ease;
+  }
+
+  .ai-demo__btn svg {
+    flex: none;
+    width: 0.68rem;
+    height: 0.68rem;
+  }
+
+  .ai-demo__btn--play {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: var(--ink);
+  }
+
+  .ai-demo__btn--play:hover:not(:disabled) {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .ai-demo__btn--pause:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.32);
+  }
+
+  .ai-demo__btn:disabled {
+    opacity: 0.32;
+    cursor: not-allowed;
+  }
+
+  /* Transcript column ------------------------------------------------------ */
+
+  .ai-demo__transcript {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: clamp(1.15rem, 2.3vw, 1.9rem);
+  }
+
+  .ai-demo__transcript-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1rem;
+    padding-bottom: 0.95rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8d877e;
+  }
+
+  .ai-demo__summary {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #d6d0c7;
+    text-align: right;
+  }
+
+  .ai-demo__lines {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    height: clamp(250px, 28cqw, 330px);
+    padding-block: 1rem 0.25rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #3d3832 transparent;
+  }
+
+  .ai-demo__lines::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .ai-demo__lines::-webkit-scrollbar-thumb {
+    background: #3d3832;
+    border-radius: 99px;
+  }
+
+  .ai-demo__empty {
+    margin-block: auto;
+    padding: 1rem 0;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: #8d877e;
+  }
+
+  .ai-demo__line {
+    display: grid;
+    grid-template-columns: 4.45rem minmax(0, 1fr);
+    gap: 0.7rem;
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+    transition:
+      opacity 0.55s ease,
+      transform 0.65s var(--ease);
+  }
+
+  .ai-demo__line.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .ai-demo__speaker {
+    padding-top: 0.24rem;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #8d877e;
+  }
+
+  .ai-demo__line--ai .ai-demo__speaker {
+    color: var(--accent);
+  }
+
+  .ai-demo__linetext {
+    font-size: 0.86rem;
+    line-height: 1.68;
+    color: #c3bdb4;
+  }
+
+  .ai-demo__line--ai .ai-demo__linetext {
+    padding-left: 0.8rem;
+    border-left: 1px solid rgba(201, 162, 102, 0.6);
+    color: #ffffff;
+  }
+
+  /* Notice ----------------------------------------------------------------- */
+
+  .ai-demo__notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.9rem clamp(1.1rem, 2.3vw, 1.9rem);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(0, 0, 0, 0.32);
+    font-size: 0.7rem;
+    line-height: 1.55;
+    color: #8d877e;
+  }
+
+  .ai-demo__notice svg {
+    flex: none;
+    width: 0.95rem;
+    height: 0.95rem;
+    margin-top: 0.1rem;
+    color: var(--accent);
+  }
+
+  @keyframes ai-blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.25;
+    }
+  }
+
+  @container (max-width: 720px) {
+    .ai-demo__panel {
+      grid-template-columns: 1fr;
+    }
+
+    .ai-demo__call {
+      border-right: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .ai-demo__phone {
+      width: 6.6rem;
+      height: 6.6rem;
+    }
+
+    .ai-demo__avatar {
+      width: 3.8rem;
+      height: 3.8rem;
+      font-size: 1.05rem;
+    }
+
+    .ai-demo__lines {
+      height: 280px;
+    }
+
+    .ai-demo__summary {
+      text-align: left;
+    }
+  }
+
+  @container (max-width: 480px) {
+    .ai-demo__tabs {
+      grid-template-columns: 1fr;
+      border-radius: 20px;
+    }
+
+    .ai-demo__tab {
+      padding: 0.72rem 0.9rem;
+      border-radius: 15px;
+    }
+
+    .ai-demo__caller strong {
+      font-size: 1.15rem;
+    }
+
+    .ai-demo__line {
+      grid-template-columns: 3.8rem minmax(0, 1fr);
+      gap: 0.55rem;
+    }
+
+    .ai-demo__linetext {
+      font-size: 0.82rem;
+    }
+
+    .ai-demo__notice {
+      font-size: 0.66rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ai-demo__ring,
+    .ai-demo__mark i,
+    .ai-demo__tag i,
+    .ai-demo__statusdot,
+    .ai-demo__wave i {
+      animation: none !important;
+    }
+
+    .ai-demo[data-state='playing'] .ai-demo__wave i,
+    .ai-demo[data-state='paused'] .ai-demo__wave i {
+      transform: scaleY(0.72);
+    }
+  }
+</style>
+
+<script>
+  import { initAiDemos } from '@/scripts/ai-demo';
+  initAiDemos();
+</script>

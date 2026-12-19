@@ -1,0 +1,98 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { routes } from '@/data/routes';
+import type { Lang } from '@/data/routes';
+
+const lang: Lang = 'cs';
+---
+
+<BaseLayout
+  title="404 — Stránka nenalezena | KERN®"
+  description="Tato stránka neexistuje nebo byla přesunuta. Vraťte se na úvod studia KERN®."
+  lang={lang}
+  altPath="/en/"
+  currentPath="/"
+  page="not-found"
+  noindex
+>
+  <section class="notfound">
+    <div class="wrap notfound__inner">
+      <p class="eyebrow">CHYBA 404</p>
+      <p class="display notfound__code" aria-hidden="true">404</p>
+      <h1 class="display-light notfound__title">Tudy cesta nevede.</h1>
+      <p class="notfound__text">
+        Stránka, kterou hledáte, neexistuje nebo byla přesunuta. Zkuste to z úvodu nebo se nám rovnou ozvěte.
+      </p>
+      <div class="notfound__actions">
+        <a class="btn btn--dark" href={routes.home[lang]}>Zpět na úvod <span class="btn__icon" aria-hidden="true">↗</span></a>
+        <a class="btn btn--outline" href={`${routes.home[lang]}#contact`}>Napsat nám <span class="btn__icon" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+    padding-top: var(--header-h);
+    background: transparent;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .notfound::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    z-index: -1;
+    width: min(70vw, 780px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201, 162, 102, 0.34) 0%, rgba(201, 162, 102, 0) 68%);
+    pointer-events: none;
+  }
+
+  .notfound__inner {
+    padding-block: clamp(3rem, 8vw, 7rem);
+  }
+
+  .notfound__code {
+    margin-top: 1.4rem;
+    font-size: clamp(7rem, 30vw, 26rem);
+    font-weight: 800;
+    line-height: 0.74;
+    letter-spacing: -0.08em;
+    color: transparent;
+    background: linear-gradient(180deg, var(--ink) 8%, rgba(12, 11, 10, 0.1) 96%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    user-select: none;
+  }
+
+  .notfound__title {
+    margin-top: clamp(1.4rem, 3vw, 2.4rem);
+    font-size: clamp(2.4rem, 6vw, 5.6rem);
+    line-height: 0.98;
+    letter-spacing: -0.038em;
+    color: var(--ink);
+  }
+
+  .notfound__text {
+    max-width: 46ch;
+    margin-top: 1.2rem;
+    font-size: clamp(0.96rem, 1.1vw, 1.05rem);
+    line-height: 1.75;
+    color: var(--muted);
+  }
+
+  .notfound__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 2rem;
+  }
+</style>

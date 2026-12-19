@@ -1,0 +1,19 @@
+---
+interface Props {
+  items: readonly string[];
+  label?: string;
+}
+
+const { items, label = 'KERN services' } = Astro.props;
+---
+
+<div class="marquee" role="marquee" aria-label={label}>
+  <div class="marquee__track">
+    <div class="marquee__group">
+      {items.map((item) => <span class="marquee__item">{item}</span>)}
+    </div>
+    <div class="marquee__group" aria-hidden="true">
+      {items.map((item) => <span class="marquee__item">{item}</span>)}
+    </div>
+  </div>
+</div>

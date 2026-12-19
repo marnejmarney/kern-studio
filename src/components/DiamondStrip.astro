@@ -1,0 +1,169 @@
+---
+import { Image } from 'astro:assets';
+import type { Lang } from '@/data/routes';
+import restaurantAmbience from '@/assets/images/restaurant-ambience.jpg';
+import autoFront from '@/assets/images/auto-front.jpg';
+import estateHero from '@/assets/images/estate-hero.jpg';
+import restaurantDish from '@/assets/images/restaurant-dish-1.jpg';
+import autoGarage from '@/assets/images/auto-garage.jpg';
+import estateInterior from '@/assets/images/estate-interior-2.jpg';
+import restaurantPlating from '@/assets/images/restaurant-plating.jpg';
+import estateFront from '@/assets/images/estate-front.jpg';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+// Decorative photo lattice — two interlocking rows of rotated tiles that drift
+// in opposite directions. Purely visual, hidden from assistive tech.
+const rowA = [restaurantAmbience, autoFront, estateHero, restaurantDish];
+const rowB = [autoGarage, estateInterior, restaurantPlating, estateFront];
+const label = lang === 'cs' ? 'KERN® — vizuální mozaika prací' : 'KERN® — visual mosaic of our work';
+---
+
+<section class="diamonds" aria-label={label} role="img">
+  <div class="diamonds__rows">
+    {
+      [rowA, rowB].map((row, r) => (
+        <div class:list={['diamonds__row', `diamonds__row--${r === 0 ? 'a' : 'b'}`]}>
+          <div class="diamonds__track">
+            {[0, 1].map(() => (
+              <div class="diamonds__set" aria-hidden="true">
+                {row.map((src) => (
+                  <span class="diamond">
+                    <Image
+                      src={src}
+                      alt=""
+                      class="diamond__img"
+                      widths={[320, 520, 760]}
+                      sizes="(max-width: 760px) 170px, 280px"
+                      loading="lazy"
+                    />
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .diamonds {
+    --t: clamp(112px, 15.5vw, 236px);
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(2.6rem, 5vw, 4.6rem);
+    background: transparent;
+  }
+
+  .diamonds__rows {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .diamonds__row {
+    display: flex;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .diamonds__row--b {
+    margin-top: calc(var(--t) * -0.3);
+    margin-left: calc(var(--t) * 0.75);
+  }
+
+  .diamonds__track {
+    display: flex;
+    flex: none;
+    gap: calc(var(--t) * 0.5);
+    width: max-content;
+    animation: diamonds-drift 52s linear infinite;
+    will-change: transform;
+  }
+
+  .diamonds__row--b .diamonds__track {
+    animation-direction: reverse;
+    animation-duration: 60s;
+  }
+
+  .diamonds:hover .diamonds__track {
+    animation-play-state: paused;
+  }
+
+  .diamonds__set {
+    display: flex;
+    flex: none;
+    gap: calc(var(--t) * 0.5);
+  }
+
+  .diamond {
+    position: relative;
+    display: block;
+    flex: none;
+    width: var(--t);
+    height: var(--t);
+    border-radius: clamp(16px, 1.6vw, 26px);
+    background: #14110e;
+    box-shadow:
+      0 26px 46px -26px rgba(18, 14, 9, 0.6),
+      0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+    overflow: hidden;
+    transform: rotate(45deg);
+  }
+
+  .diamond::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.12) 0%, transparent 34%, rgba(8, 7, 6, 0.28) 100%);
+    pointer-events: none;
+  }
+
+  .diamond :global(.diamond__img) {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 142%;
+    height: 142%;
+    max-width: none;
+    object-fit: cover;
+    filter: saturate(1.06) contrast(1.03);
+    transform: translate(-50%, -50%) rotate(-45deg) scale(1.02);
+    transition: transform 1.2s var(--ease);
+  }
+
+  .diamond:hover :global(.diamond__img) {
+    transform: translate(-50%, -50%) rotate(-45deg) scale(1.1);
+  }
+
+  @keyframes diamonds-drift {
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .diamonds {
+      --t: clamp(104px, 27vw, 190px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .diamonds__track {
+      animation: none !important;
+      transform: translate3d(-12%, 0, 0);
+    }
+
+    .diamond :global(.diamond__img) {
+      transition: none;
+    }
+  }
+</style>

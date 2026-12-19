@@ -1,0 +1,99 @@
+---
+import '@fontsource-variable/inter-tight';
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/jetbrains-mono';
+import '@fontsource-variable/cormorant-garamond';
+import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '@/styles/concept.css';
+import { absoluteUrl, otherLang, routes, type Lang, type ProjectSlug } from '@/data/routes';
+
+interface Props {
+  lang: Lang;
+  slug: ProjectSlug;
+  title: string;
+  description: string;
+  theme?: 'dark' | 'light';
+  noindex?: boolean;
+}
+
+const { lang, slug, title, description, theme = 'dark', noindex = false } = Astro.props;
+const other = otherLang(lang);
+
+const currentPath = routes.concept(lang, slug);
+const altPath = routes.concept(other, slug);
+const csPath = lang === 'cs' ? currentPath : altPath;
+const enPath = lang === 'en' ? currentPath : altPath;
+
+const barText =
+  lang === 'cs'
+    ? {
+        badge: 'KONCEPT / DEMO',
+        note: 'Samostatná ukázka — nejde o klientovu zakázku',
+        case: 'Případová studie',
+        langLabel: 'Jazyk',
+      }
+    : {
+        badge: 'CONCEPT / DEMO',
+        note: 'Standalone demo — not commissioned client work',
+        case: 'Case study',
+        langLabel: 'Language',
+      };
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={absoluteUrl(currentPath)} />
+    <link rel="alternate" hreflang="cs" href={absoluteUrl(csPath)} />
+    <link rel="alternate" hreflang="en" href={absoluteUrl(enPath)} />
+    <link rel="alternate" hreflang="x-default" href={absoluteUrl(lang === 'cs' ? currentPath : altPath)} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    <meta name="theme-color" content={theme === 'light' ? '#f0ede8' : '#0b0a09'} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="KERN®" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={absoluteUrl(currentPath)} />
+    <meta property="og:image" content={absoluteUrl('/og-image.jpg')} />
+    <meta property="og:locale" content={lang === 'cs' ? 'cs_CZ' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteUrl('/og-image.jpg')} />
+  </head>
+  <body class:list={['concept', `concept--${theme}`]} data-concept={slug} data-lang={lang}>
+    <div class="concept-bar" role="region" aria-label={barText.badge}>
+      <div class="concept-bar__inner">
+        <div class="concept-bar__left">
+          <a class="concept-bar__brand" href={routes.home[lang]} aria-label={`KERN® — ${lang === 'cs' ? 'domovská stránka' : 'home'}`}>
+            KERN<sup>®</sup>
+          </a>
+          <span class="concept-bar__badge"><i aria-hidden="true"></i>{barText.badge}</span>
+          <span class="concept-bar__note">{barText.note}</span>
+        </div>
+
+        <div class="concept-bar__right">
+          <div class="concept-bar__lang" role="group" aria-label={barText.langLabel}>
+            <a href={csPath} hreflang="cs" lang="cs" class:list={{ 'is-active': lang === 'cs' }}>CZ</a>
+            <span aria-hidden="true">/</span>
+            <a href={enPath} hreflang="en" lang="en" class:list={{ 'is-active': lang === 'en' }}>EN</a>
+          </div>
+          <a class="concept-bar__case" href={routes.project(lang, slug)}>
+            <span>{barText.case}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <slot />
+  </body>
+</html>

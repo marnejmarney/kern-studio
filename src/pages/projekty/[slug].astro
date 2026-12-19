@@ -1,0 +1,53 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProjectDetail from '@/components/ProjectDetail.astro';
+import { getProject } from '@/data/projects';
+import { absoluteUrl, projectSlugs, routes, SITE_URL, type Lang, type ProjectSlug } from '@/data/routes';
+
+export function getStaticPaths() {
+  return projectSlugs.map((slug) => ({ params: { slug } }));
+}
+
+const lang: Lang = 'cs';
+const { slug } = Astro.params as { slug: ProjectSlug };
+const project = getProject(lang, slug);
+
+const title = `${project.name} — ${project.category} | Koncepční studie | KERN®`;
+const description = `${project.tagline} ${project.summary}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: `${project.name} — ${project.category}`,
+  headline: `${project.name} — ${project.tagline}`,
+  description: project.summary,
+  url: absoluteUrl(routes.project(lang, slug)),
+  inLanguage: 'cs',
+  creator: { '@type': 'Organization', name: 'KERN®', url: SITE_URL },
+  isFamilyFriendly: true,
+  genre: 'Web design concept',
+  abstract: project.overview.lead,
+  image: absoluteUrl(`/shots/${slug}-desktop.webp`),
+  workExample: {
+    '@type': 'WebPage',
+    name: `${project.name} — živý koncept`,
+    url: absoluteUrl(routes.concept(lang, slug)),
+  },
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  lang={lang}
+  altPath={routes.project('en', slug)}
+  currentPath={routes.project(lang, slug)}
+  page="project"
+  activeNav="work"
+  ogType="article"
+  jsonLd={jsonLd}
+  ogImage={`/shots/${slug}-desktop.webp`}
+  ogImageAlt={`${project.name} — ${project.category}`}
+>
+  <ProjectDetail lang={lang} project={project} />
+</BaseLayout>

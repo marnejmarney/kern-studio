@@ -1,0 +1,2503 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { Lang } from '@/data/routes';
+import restaurantHero from '@/assets/images/restaurant-hero.jpg';
+import restaurantInterior from '@/assets/images/restaurant-interior.jpg';
+import restaurantAmbience from '@/assets/images/restaurant-ambience.jpg';
+import restaurantDish1 from '@/assets/images/restaurant-dish-1.jpg';
+import restaurantDish2 from '@/assets/images/restaurant-dish-2.jpg';
+import restaurantDish3 from '@/assets/images/restaurant-dish-3.jpg';
+import restaurantPlating from '@/assets/images/restaurant-plating.jpg';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const content = {
+  cs: {
+    nav: { menu: 'Menu', story: 'Příběh', gallery: 'Galerie', contact: 'Kontakt', reserve: 'Rezervovat stůl', menuLabel: 'Hlavní navigace' },
+    hero: {
+      kicker: 'Sezónní kuchyně — Praha',
+      line1: 'Ochutnejte',
+      line2: 'noc.',
+      lead: 'Restaurace, kde se večer vaří z toho, co právě dozrálo. Pět chodů, svíčky a klid na to si je vychutnat.',
+      cta1: 'Rezervovat stůl',
+      cta2: 'Prohlédnout menu',
+      meta: [
+        ['Otevírací doba', 'Út — Ne · 18:00 — 00:00'],
+        ['Adresa', 'Pařížská 12, Praha 1'],
+        ['Rezervace', '+420 222 000 111'],
+      ],
+      imageAlt: 'Tmavý interiér fine dining restaurace s prostřenými stoly a svíčkami',
+    },
+    ticker: ['Sezónní menu', 'Lokální suroviny', 'Degustační menu', 'Vínové párování', 'Otevřená kuchyně', 'Večeře po setmění'],
+    story: {
+      eyebrow: '(01) — Příběh',
+      title1: 'Kuchyně',
+      title2: 'po setmění.',
+      lead: 'Vaříme to, co má v danou chvíli nejlepší chuť. Nic víc, nic méně.',
+      paragraphs: [
+        'NOIR vznikl z představy večera, který se nemusí nikam hnát. Menu se mění podle sezóny, suroviny vybíráme od malých pěstitelů a každý talíř má jen tolik prvků, kolik jich skutečně unese.',
+        'Světlo je u nás součástí servisu. Svíčky, tmavé dřevo a ticho mezi chody vytvářejí prostor, kde vynikne chuť — a kde se dobře mluví.',
+      ],
+      principles: [
+        { num: '01', title: 'Sezónnost', text: 'Menu se rodí z toho, co právě dozrálo. Každý týden jinak.' },
+        { num: '02', title: 'Řemeslo', text: 'Technika, která jde vidět jen v chuti. Nic navíc.' },
+        { num: '03', title: 'Atmosféra', text: 'Svíčky, tlumené světlo a čas, který si nikdo nebere.' },
+      ],
+      caption: 'Jídelna NOIR — večerní světlo',
+      imageAlt: 'Monochromatický snímek tmavé jídelny restaurace se stoly a svíčkami',
+    },
+    menu: {
+      eyebrow: '(02) — Menu',
+      title1: 'Večerní',
+      title2: 'menu.',
+      lead: 'Ukázkové menu sezóny. Ceny jsou ilustrativní, alergeny rádi upřesníme u stolu.',
+      note: 'Degustační menu podáváme pro celý stůl. Vínové párování doporučíme podle chodů.',
+      tabs: [
+        {
+          id: 'starters',
+          label: 'Předkrmy',
+          note: 'Lehké začátky, které otevřou chuť.',
+          items: [
+            { name: 'Ústřice & šampaňské máslo', desc: 'Šalotka, citron, mořská sůl', price: '18' },
+            { name: 'Kachní foie gras', desc: 'Hruška, bezinky, brioška', price: '21' },
+            { name: 'Tartar z hovězího', desc: 'Kapary, hořčičné semínko, topinka', price: '17' },
+            { name: 'Grilovaná cuketa', desc: 'Miso, bylinky, křupavá pohanka', price: '14' },
+          ],
+        },
+        {
+          id: 'mains',
+          label: 'Hlavní chody',
+          note: 'Srdce večera. Maso, ryby i něco zeleného.',
+          items: [
+            { name: 'Kachní prso', desc: 'Červená řepa, šalvěj, tmavá šťáva', price: '34' },
+            { name: 'Telecí líčka', desc: 'Bramborové pyré, lanýž, cibulka', price: '38' },
+            { name: 'Mořský okoun', desc: 'Šafrán, fenykl, máslová emulze', price: '36' },
+            { name: 'Houbové rizoto', desc: 'Parmazán, černý lanýž, bylinky', price: '28' },
+          ],
+        },
+        {
+          id: 'desserts',
+          label: 'Dezerty',
+          note: 'Sladká tečka, která nechce být poslední.',
+          items: [
+            { name: 'Čokoládový fondán', desc: 'Mořská sůl, karamel, smetana', price: '12' },
+            { name: 'Jablečný tarte tatin', desc: 'Crème fraîche, skořice', price: '11' },
+            { name: 'Crème brûlée', desc: 'Vanilka z Madagaskaru, karamelová krusta', price: '10' },
+            { name: 'Sýrový výběr', desc: 'Ořechy, med, křupavý chléb', price: '14' },
+          ],
+        },
+        {
+          id: 'tasting',
+          label: 'Degustace',
+          note: 'Pět chodů pro celý stůl. Vínové párování za +55.',
+          items: [
+            { name: 'Amuse-bouche', desc: 'Malá pozvánka od kuchyně', price: '—' },
+            { name: 'Zahradní předkrm', desc: 'Sezónní zelenina, bylinky, kvašené tóny', price: '—' },
+            { name: 'Mořský chod', desc: 'Podle denního úlovku', price: '—' },
+            { name: 'Hlavní chod', desc: 'Maso nebo zelenina podle sezóny', price: '—' },
+            { name: 'Dessert & mignardises', desc: 'Sladké zakončení', price: '95' },
+          ],
+        },
+      ],
+    },
+    gallery: {
+      eyebrow: '(03) — Galerie',
+      title1: 'Atmosféra',
+      title2: 'večera.',
+      captions: ['Jídelna po setmění', 'Prostřený stůl', 'Suroviny dne', 'Hlavní chod', 'Dezert', 'Otevřená kuchyně', 'Detail servírování'],
+      open: 'Otevřít fotografii',
+      close: 'Zavřít galerii',
+      prev: 'Předchozí fotografie',
+      next: 'Další fotografie',
+    },
+    reserve: {
+      eyebrow: '(04) — Rezervace',
+      title1: 'Rezervujte',
+      title2: 'si večer.',
+      lead: 'Vyberte datum, čas a počet hostů. Ukázkový formulář vám ukáže, jak by rezervace probíhala — nic se však neodesílá.',
+      hoursLabel: 'Otevírací doba',
+      hours: [
+        ['Pondělí', 'Zavřeno'],
+        ['Úterý — Čtvrtek', '18:00 — 23:00'],
+        ['Pátek — Sobota', '18:00 — 00:00'],
+        ['Neděle', '18:00 — 22:00'],
+      ],
+      contactLabel: 'Kontakt',
+      address: 'Pařížská 12, 110 00 Praha 1',
+      phone: '+420 222 000 111',
+      email: 'rezervace@noir.example',
+      form: {
+        legend: 'Ukázková rezervace',
+        name: 'Jméno a příjmení',
+        namePh: 'Jana Nováková',
+        email: 'E-mail',
+        emailPh: 'jana@example.com',
+        phone: 'Telefon',
+        phonePh: '+420 777 000 111',
+        date: 'Datum',
+        time: 'Čas',
+        guests: 'Počet hostů',
+        note: 'Poznámka',
+        notePh: 'Alergie, oslava, dětská židle…',
+        submit: 'Odeslat ukázkovou rezervaci',
+        errors: {
+          name: 'Zadejte prosím své jméno.',
+          email: 'Zadejte platnou e-mailovou adresu.',
+          date: 'Vyberte datum rezervace.',
+          time: 'Vyberte čas.',
+          guests: 'Vyberte počet hostů.',
+        },
+        demoTitle: 'Toto je ukázková rezervace.',
+        demoText: 'Nic nebylo odesláno ani uloženo. Takto by vypadalo potvrzení:',
+        demoHint: 'Pro skutečnou rezervaci byste v tomto konceptu zavolali na uvedené číslo.',
+        guestsValue: 'hostů',
+        at: 'v',
+      },
+    },
+    footer: {
+      statement: 'Sezónní kuchyně, svíčky a večery, které mají čas.',
+      navLabel: 'Navigace',
+      contactLabel: 'Kontakt',
+      hoursLabel: 'Otevírací doba',
+      note: 'NOIR je fiktivní koncept restaurace vytvořený studiem KERN pro ukázku designu a interakcí. Adresa, telefon, ceny i menu jsou ukázkové.',
+      back: 'Zpět na KERN®',
+      case: 'Případová studie',
+    },
+  },
+  en: {
+    nav: { menu: 'Menu', story: 'Story', gallery: 'Gallery', contact: 'Contact', reserve: 'Reserve a table', menuLabel: 'Main navigation' },
+    hero: {
+      kicker: 'Seasonal kitchen — Prague',
+      line1: 'Taste the',
+      line2: 'night.',
+      lead: 'A restaurant where the evening is cooked from whatever ripened that day. Five courses, candlelight and time to enjoy them.',
+      cta1: 'Reserve a table',
+      cta2: 'Explore the menu',
+      meta: [
+        ['Opening hours', 'Tue — Sun · 6 pm — midnight'],
+        ['Address', 'Pařížská 12, Prague 1'],
+        ['Reservations', '+420 222 000 111'],
+      ],
+      imageAlt: 'Dark fine-dining restaurant interior with set tables and candles',
+    },
+    ticker: ['Seasonal menu', 'Local produce', 'Tasting menu', 'Wine pairing', 'Open kitchen', 'Dinner after dark'],
+    story: {
+      eyebrow: '(01) — Story',
+      title1: 'A kitchen',
+      title2: 'after dark.',
+      lead: 'We cook whatever tastes best at that moment. Nothing more, nothing less.',
+      paragraphs: [
+        'NOIR began with the idea of an evening that has nowhere to rush. The menu changes with the season, produce comes from small growers, and every plate carries only as many elements as it can truly hold.',
+        'Light is part of the service. Candles, dark wood and the quiet between courses create room for flavour — and for conversation.',
+      ],
+      principles: [
+        { num: '01', title: 'Seasonality', text: 'The menu is born from what has just ripened. Different every week.' },
+        { num: '02', title: 'Craft', text: 'Technique you only notice in the taste. Nothing extra.' },
+        { num: '03', title: 'Atmosphere', text: 'Candles, low light and time nobody takes away.' },
+      ],
+      caption: 'The NOIR dining room — evening light',
+      imageAlt: 'Monochrome photograph of a dark restaurant dining room with tables and candles',
+    },
+    menu: {
+      eyebrow: '(02) — Menu',
+      title1: 'The evening',
+      title2: 'menu.',
+      lead: 'A sample seasonal menu. Prices are illustrative; please ask us about allergens at the table.',
+      note: 'The tasting menu is served for the whole table. We will recommend wine pairings course by course.',
+      tabs: [
+        {
+          id: 'starters',
+          label: 'Starters',
+          note: 'Light beginnings that open the appetite.',
+          items: [
+            { name: 'Oysters & champagne butter', desc: 'Shallot, lemon, sea salt', price: '18' },
+            { name: 'Duck foie gras', desc: 'Pear, elderflower, brioche', price: '21' },
+            { name: 'Beef tartare', desc: 'Capers, mustard seed, toast', price: '17' },
+            { name: 'Grilled courgette', desc: 'Miso, herbs, crispy buckwheat', price: '14' },
+          ],
+        },
+        {
+          id: 'mains',
+          label: 'Main courses',
+          note: 'The heart of the evening. Meat, fish and something green.',
+          items: [
+            { name: 'Duck breast', desc: 'Beetroot, sage, dark jus', price: '34' },
+            { name: 'Veal cheeks', desc: 'Potato purée, truffle, pearl onion', price: '38' },
+            { name: 'Sea bass', desc: 'Saffron, fennel, butter emulsion', price: '36' },
+            { name: 'Mushroom risotto', desc: 'Parmesan, black truffle, herbs', price: '28' },
+          ],
+        },
+        {
+          id: 'desserts',
+          label: 'Desserts',
+          note: 'A sweet ending that does not want to be the last.',
+          items: [
+            { name: 'Chocolate fondant', desc: 'Sea salt, caramel, cream', price: '12' },
+            { name: 'Apple tarte tatin', desc: 'Crème fraîche, cinnamon', price: '11' },
+            { name: 'Crème brûlée', desc: 'Madagascan vanilla, caramel crust', price: '10' },
+            { name: 'Cheese selection', desc: 'Walnuts, honey, crisp bread', price: '14' },
+          ],
+        },
+        {
+          id: 'tasting',
+          label: 'Tasting',
+          note: 'Five courses for the whole table. Wine pairing +55.',
+          items: [
+            { name: 'Amuse-bouche', desc: 'A small invitation from the kitchen', price: '—' },
+            { name: 'Garden starter', desc: 'Seasonal vegetables, herbs, fermented notes', price: '—' },
+            { name: 'From the sea', desc: 'According to the day’s catch', price: '—' },
+            { name: 'Main course', desc: 'Meat or vegetables, depending on the season', price: '—' },
+            { name: 'Dessert & mignardises', desc: 'A sweet finish', price: '95' },
+          ],
+        },
+      ],
+    },
+    gallery: {
+      eyebrow: '(03) — Gallery',
+      title1: 'The mood',
+      title2: 'of the evening.',
+      captions: ['Dining room after dark', 'A table set for the evening', 'Ingredients of the day', 'Main course', 'Dessert', 'The open kitchen', 'A detail of service'],
+      open: 'Open photograph',
+      close: 'Close gallery',
+      prev: 'Previous photograph',
+      next: 'Next photograph',
+    },
+    reserve: {
+      eyebrow: '(04) — Reservations',
+      title1: 'Reserve',
+      title2: 'your evening.',
+      lead: 'Choose a date, time and party size. This demo form shows how a reservation could work — nothing is actually sent.',
+      hoursLabel: 'Opening hours',
+      hours: [
+        ['Monday', 'Closed'],
+        ['Tuesday — Thursday', '6 pm — 11 pm'],
+        ['Friday — Saturday', '6 pm — midnight'],
+        ['Sunday', '6 pm — 10 pm'],
+      ],
+      contactLabel: 'Contact',
+      address: 'Pařížská 12, 110 00 Prague 1',
+      phone: '+420 222 000 111',
+      email: 'reservations@noir.example',
+      form: {
+        legend: 'Demo reservation',
+        name: 'Full name',
+        namePh: 'Claire Bennett',
+        email: 'Email',
+        emailPh: 'claire@example.com',
+        phone: 'Phone',
+        phonePh: '+44 7700 900111',
+        date: 'Date',
+        time: 'Time',
+        guests: 'Guests',
+        note: 'Note',
+        notePh: 'Allergies, a celebration, a high chair…',
+        submit: 'Send demo reservation',
+        errors: {
+          name: 'Please enter your name.',
+          email: 'Please enter a valid email address.',
+          date: 'Please choose a reservation date.',
+          time: 'Please choose a time.',
+          guests: 'Please choose the number of guests.',
+        },
+        demoTitle: 'This is a demo reservation.',
+        demoText: 'Nothing was sent or stored. This is what the confirmation would look like:',
+        demoHint: 'For a real reservation, this concept would invite you to call the number listed.',
+        guestsValue: 'guests',
+        at: 'at',
+      },
+    },
+    footer: {
+      statement: 'Seasonal cooking, candlelight and evenings with time to spare.',
+      navLabel: 'Navigation',
+      contactLabel: 'Contact',
+      hoursLabel: 'Opening hours',
+      note: 'NOIR is a fictional restaurant concept created by KERN to demonstrate design and interaction. The address, phone number, prices and menu are illustrative.',
+      back: 'Back to KERN®',
+      case: 'Case study',
+    },
+  },
+} as const;
+
+const t = content[lang];
+
+const galleryImages = [
+  { img: restaurantInterior, caption: t.gallery.captions[0], alt: lang === 'cs' ? 'Tmavá jídelna restaurace se svíčkami' : 'Dark restaurant dining room with candles' },
+  { img: restaurantAmbience, caption: t.gallery.captions[1], alt: lang === 'cs' ? 'Prostřený stůl v restauraci' : 'A set restaurant table' },
+  { img: restaurantDish1, caption: t.gallery.captions[2], alt: lang === 'cs' ? 'Detail sezónní suroviny na talíři' : 'A detail of a seasonal ingredient on a plate' },
+  { img: restaurantDish2, caption: t.gallery.captions[3], alt: lang === 'cs' ? 'Hlavní chod s masem a zeleninou' : 'A main course with meat and vegetables' },
+  { img: restaurantDish3, caption: t.gallery.captions[4], alt: lang === 'cs' ? 'Dezert servírovaný na tmavém talíři' : 'A dessert served on a dark plate' },
+  { img: restaurantPlating, caption: t.gallery.captions[5], alt: lang === 'cs' ? 'Kuchař aranžuje pokrm v otevřené kuchyni' : 'A chef plating a dish in the open kitchen' },
+  { img: restaurantHero, caption: t.gallery.captions[6], alt: lang === 'cs' ? 'Atmosféra restaurace při večerním světle' : 'The restaurant atmosphere in evening light' },
+];
+
+const fullImages = await Promise.all(
+  galleryImages.map((item) => getImage({ src: item.img, width: 1800, format: 'webp', quality: 82 })),
+);
+
+const gallery = galleryImages.map((item, i) => ({ ...item, full: fullImages[i].src }));
+
+const times = ['18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30', '22:00'];
+const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
+---
+
+<div class="noir">
+  <header class="noir-header" data-noir-header>
+    <div class="noir-wrap noir-header__inner">
+      <a class="noir-logo" href="#top" aria-label="NOIR — home">NOIR<span>®</span></a>
+
+      <nav class="noir-nav" id="noir-nav" aria-label={t.nav.menuLabel}>
+        <a href="#menu">{t.nav.menu}</a>
+        <a href="#story">{t.nav.story}</a>
+        <a href="#gallery">{t.nav.gallery}</a>
+        <a href="#reserve">{t.nav.contact}</a>
+      </nav>
+
+      <div class="noir-header__actions">
+        <a class="noir-header__cta" href="#reserve">{t.nav.reserve}</a>
+        <button
+          class="noir-burger"
+          type="button"
+          aria-expanded="false"
+          aria-controls="noir-nav"
+          aria-label={lang === 'cs' ? 'Otevřít menu' : 'Open menu'}
+          data-noir-menu
+        >
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="noir-hero">
+      <div class="noir-hero__bg">
+        <Image
+          src={restaurantHero}
+          alt={t.hero.imageAlt}
+          class="noir-hero__img"
+          widths={[800, 1200, 1600, 2000]}
+          sizes="100vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="noir-hero__shade" aria-hidden="true"></div>
+
+      <div class="noir-wrap noir-hero__inner">
+        <p class="noir-kicker">{t.hero.kicker}</p>
+
+        <h1 class="noir-hero__title">
+          <span>{t.hero.line1}</span>
+          <em>{t.hero.line2}</em>
+        </h1>
+
+        <div class="noir-hero__bottom">
+          <p class="noir-hero__lead">{t.hero.lead}</p>
+          <div class="noir-hero__actions">
+            <a class="noir-btn noir-btn--solid" href="#reserve">{t.hero.cta1} <span aria-hidden="true">↗</span></a>
+            <a class="noir-btn" href="#menu">{t.hero.cta2}</a>
+          </div>
+        </div>
+
+        <dl class="noir-hero__meta">
+          {t.hero.meta.map(([label, value]) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <a class="noir-hero__scroll" href="#story" aria-label={lang === 'cs' ? 'Přejít k příběhu' : 'Scroll to the story'}>
+        <span>{lang === 'cs' ? 'Příběh' : 'Story'}</span>
+        <i aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <div class="noir-ticker" aria-hidden="true">
+      <div class="noir-ticker__track">
+        {[...t.ticker, ...t.ticker].map((item) => (
+          <span>{item}<i>✦</i></span>
+        ))}
+      </div>
+    </div>
+
+    <section class="noir-section noir-story" id="story">
+      <div class="noir-wrap">
+        <div class="noir-story__head">
+          <p class="noir-eyebrow">{t.story.eyebrow}</p>
+          <h2 class="noir-display noir-story__title">
+            <span>{t.story.title1}</span>
+            <em>{t.story.title2}</em>
+          </h2>
+          <p class="noir-story__lead">{t.story.lead}</p>
+        </div>
+
+        <div class="noir-story__grid">
+          <figure class="noir-story__figure">
+            <div class="noir-story__frame">
+              <Image
+                src={restaurantInterior}
+                alt={t.story.imageAlt}
+                widths={[600, 900, 1200]}
+                sizes="(max-width: 900px) 92vw, 46vw"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>{t.story.caption}</figcaption>
+          </figure>
+
+          <div class="noir-story__body">
+            {t.story.paragraphs.map((p) => <p>{p}</p>)}
+
+            <ol class="noir-story__principles">
+              {t.story.principles.map((item) => (
+                <li>
+                  <span class="noir-story__num" aria-hidden="true">{item.num}</span>
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="noir-section noir-menu" id="menu">
+      <div class="noir-wrap">
+        <header class="noir-menu__head">
+          <div>
+            <p class="noir-eyebrow">{t.menu.eyebrow}</p>
+            <h2 class="noir-display noir-menu__title">
+              <span>{t.menu.title1}</span>
+              <em>{t.menu.title2}</em>
+            </h2>
+          </div>
+          <p class="noir-menu__lead">{t.menu.lead}</p>
+        </header>
+
+        <div class="noir-menu__widget" data-noir-menu-widget>
+          <div class="noir-menu__tabs" role="tablist" aria-label={lang === 'cs' ? 'Menu podle chodů' : 'Menu by course'}>
+            {t.menu.tabs.map((tab, i) => (
+              <button
+                type="button"
+                role="tab"
+                class:list={['noir-menu__tab', { 'is-active': i === 0 }]}
+                id={`noir-tab-${tab.id}`}
+                aria-controls={`noir-panel-${tab.id}`}
+                aria-selected={i === 0 ? 'true' : 'false'}
+                tabindex={i === 0 ? 0 : -1}
+                data-noir-tab={i}
+              >
+                <span class="noir-menu__tabnum" aria-hidden="true">0{i + 1}</span>
+                <span>{tab.label}</span>
+              </button>
+            ))}
+          </div>
+
+          <div class="noir-menu__panels">
+            {t.menu.tabs.map((tab, i) => (
+              <div
+                class="noir-menu__panel"
+                id={`noir-panel-${tab.id}`}
+                role="tabpanel"
+                aria-labelledby={`noir-tab-${tab.id}`}
+                hidden={i !== 0}
+                data-noir-panel={i}
+                tabindex="0"
+              >
+                <div class="noir-menu__panelhead">
+                  <span>{tab.label}</span>
+                  <span class="noir-menu__note">{tab.note}</span>
+                </div>
+                <ul class="noir-menu__list">
+                  {tab.items.map((item) => (
+                    <li class="noir-menu__item">
+                      <div class="noir-menu__itemtext">
+                        <h3>{item.name}</h3>
+                        <p>{item.desc}</p>
+                      </div>
+                      <span class="noir-menu__leader" aria-hidden="true"></span>
+                      <span class="noir-menu__price">{item.price}{item.price !== '—' && <small>€</small>}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p class="noir-menu__footnote">{t.menu.note}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="noir-section noir-gallery" id="gallery">
+      <div class="noir-wrap">
+        <header class="noir-gallery__head">
+          <p class="noir-eyebrow">{t.gallery.eyebrow}</p>
+          <h2 class="noir-display noir-gallery__title">
+            <span>{t.gallery.title1}</span>
+            <em>{t.gallery.title2}</em>
+          </h2>
+        </header>
+
+        <div class="noir-gallery__grid">
+          {gallery.map((item, i) => (
+            <button
+              type="button"
+              class:list={['noir-gallery__item', `noir-gallery__item--${i + 1}`]}
+              data-noir-gallery={i}
+              data-full={item.full}
+              data-caption={item.caption}
+              aria-label={`${t.gallery.open}: ${item.caption}`}
+            >
+              <Image
+                src={item.img}
+                alt={item.alt}
+                widths={[420, 640, 900, 1200]}
+                sizes="(max-width: 700px) 46vw, (max-width: 1100px) 40vw, 30vw"
+                loading="lazy"
+              />
+              <span class="noir-gallery__zoom" aria-hidden="true">+</span>
+              <span class="noir-gallery__cap">{item.caption}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="noir-section noir-reserve" id="reserve">
+      <div class="noir-wrap noir-reserve__grid">
+        <div class="noir-reserve__info">
+          <p class="noir-eyebrow">{t.reserve.eyebrow}</p>
+          <h2 class="noir-display noir-reserve__title">
+            <span>{t.reserve.title1}</span>
+            <em>{t.reserve.title2}</em>
+          </h2>
+          <p class="noir-reserve__lead">{t.reserve.lead}</p>
+
+          <div class="noir-reserve__details">
+            <div>
+              <h3>{t.reserve.hoursLabel}</h3>
+              <ul class="noir-reserve__hours">
+                {t.reserve.hours.map(([day, hours]) => (
+                  <li><span>{day}</span><span>{hours}</span></li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3>{t.reserve.contactLabel}</h3>
+              <address class="noir-reserve__contact">
+                <span>{t.reserve.address}</span>
+                <a href={`tel:${t.reserve.phone.replace(/\s/g, '')}`}>{t.reserve.phone}</a>
+                <a href={`mailto:${t.reserve.email}`}>{t.reserve.email}</a>
+              </address>
+              <p class="noir-reserve__demo">{lang === 'cs' ? 'Ukázkové kontaktní údaje.' : 'Illustrative contact details.'}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="noir-reserve__formwrap">
+          <form
+            class="noir-form"
+            data-noir-form
+            data-err-name={t.reserve.form.errors.name}
+            data-err-email={t.reserve.form.errors.email}
+            data-err-date={t.reserve.form.errors.date}
+            data-err-time={t.reserve.form.errors.time}
+            data-err-guests={t.reserve.form.errors.guests}
+            data-demo-title={t.reserve.form.demoTitle}
+            data-demo-text={t.reserve.form.demoText}
+            data-demo-hint={t.reserve.form.demoHint}
+            data-at={t.reserve.form.at}
+            data-guests-value={t.reserve.form.guestsValue}
+            novalidate
+          >
+            <p class="noir-form__legend">
+              <span aria-hidden="true"></span>
+              {t.reserve.form.legend}
+            </p>
+
+            <div class="noir-form__row">
+              <div class="noir-field">
+                <label for="noir-name">{t.reserve.form.name}</label>
+                <input id="noir-name" name="name" type="text" autocomplete="name" placeholder={t.reserve.form.namePh} required />
+                <p class="noir-field__error" data-error="name" hidden></p>
+              </div>
+              <div class="noir-field">
+                <label for="noir-email">{t.reserve.form.email}</label>
+                <input id="noir-email" name="email" type="email" autocomplete="email" placeholder={t.reserve.form.emailPh} required />
+                <p class="noir-field__error" data-error="email" hidden></p>
+              </div>
+            </div>
+
+            <div class="noir-form__row">
+              <div class="noir-field">
+                <label for="noir-phone">{t.reserve.form.phone} <span>({lang === 'cs' ? 'nepovinné' : 'optional'})</span></label>
+                <input id="noir-phone" name="phone" type="tel" autocomplete="tel" placeholder={t.reserve.form.phonePh} />
+              </div>
+              <div class="noir-field">
+                <label for="noir-guests">{t.reserve.form.guests}</label>
+                <select id="noir-guests" name="guests" required>
+                  <option value="" selected disabled>—</option>
+                  {guestOptions.map((g) => <option value={g}>{g}</option>)}
+                </select>
+                <p class="noir-field__error" data-error="guests" hidden></p>
+              </div>
+            </div>
+
+            <div class="noir-form__row">
+              <div class="noir-field">
+                <label for="noir-date">{t.reserve.form.date}</label>
+                <input id="noir-date" name="date" type="date" required data-noir-date />
+                <p class="noir-field__error" data-error="date" hidden></p>
+              </div>
+              <div class="noir-field">
+                <label for="noir-time">{t.reserve.form.time}</label>
+                <select id="noir-time" name="time" required>
+                  <option value="" selected disabled>—</option>
+                  {times.map((time) => <option value={time}>{time}</option>)}
+                </select>
+                <p class="noir-field__error" data-error="time" hidden></p>
+              </div>
+            </div>
+
+            <div class="noir-field">
+              <label for="noir-note">{t.reserve.form.note}</label>
+              <textarea id="noir-note" name="note" rows="3" placeholder={t.reserve.form.notePh}></textarea>
+            </div>
+
+            <button class="noir-btn noir-btn--solid noir-form__submit" type="submit">
+              {t.reserve.form.submit} <span aria-hidden="true">↗</span>
+            </button>
+
+            <div class="noir-form__status" data-noir-status role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="noir-footer">
+    <div class="noir-wrap">
+      <div class="noir-footer__top">
+        <p class="noir-footer__statement">{t.footer.statement}</p>
+        <a class="noir-btn" href="#reserve">{t.nav.reserve} <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="noir-footer__grid">
+        <div class="noir-footer__brand">
+          <span class="noir-footer__logo">NOIR<span>®</span></span>
+          <p>{t.footer.note}</p>
+        </div>
+
+        <div>
+          <h3>{t.footer.navLabel}</h3>
+          <ul>
+            <li><a href="#menu">{t.nav.menu}</a></li>
+            <li><a href="#story">{t.nav.story}</a></li>
+            <li><a href="#gallery">{t.nav.gallery}</a></li>
+            <li><a href="#reserve">{t.nav.contact}</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>{t.footer.contactLabel}</h3>
+          <ul>
+            <li>{t.reserve.address}</li>
+            <li><a href={`tel:${t.reserve.phone.replace(/\s/g, '')}`}>{t.reserve.phone}</a></li>
+            <li><a href={`mailto:${t.reserve.email}`}>{t.reserve.email}</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>{t.footer.hoursLabel}</h3>
+          <ul>
+            {t.reserve.hours.map(([day, hours]) => (
+              <li><span>{day}</span> <span>{hours}</span></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="noir-footer__bottom">
+        <span>© {new Date().getFullYear()} NOIR — {lang === 'cs' ? 'fiktivní koncept' : 'fictional concept'}</span>
+        <div class="noir-footer__links">
+          <a href={lang === 'cs' ? '/projekty/restaurant/' : '/en/projects/restaurant/'}>{t.footer.case} ↗</a>
+          <a href={lang === 'cs' ? '/' : '/en/'}>{t.footer.back} ↗</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="noir-lightbox" data-noir-lightbox aria-label={t.gallery.title1}>
+    <div class="noir-lightbox__inner">
+      <div class="noir-lightbox__bar">
+        <span class="noir-lightbox__counter" data-noir-counter>01 / {String(gallery.length).padStart(2, '0')}</span>
+        <button type="button" class="noir-lightbox__close" data-noir-close aria-label={t.gallery.close}>×</button>
+      </div>
+      <div class="noir-lightbox__stage">
+        <button type="button" class="noir-lightbox__nav noir-lightbox__nav--prev" data-noir-prev aria-label={t.gallery.prev}>←</button>
+        <img data-noir-lightbox-img alt="" />
+        <button type="button" class="noir-lightbox__nav noir-lightbox__nav--next" data-noir-next aria-label={t.gallery.next}>→</button>
+      </div>
+      <p class="noir-lightbox__caption" data-noir-caption></p>
+    </div>
+  </dialog>
+</div>
+
+<style>
+  .noir {
+    --noir-pad: clamp(1.15rem, 4.5vw, 4.5rem);
+    --noir-serif: var(--font-cormorant);
+    --noir-line: rgba(255, 255, 255, 0.16);
+    background: var(--k-black);
+    color: var(--k-white);
+  }
+
+  .noir-wrap {
+    width: 100%;
+    max-width: 1560px;
+    margin-inline: auto;
+    padding-inline: var(--noir-pad);
+  }
+
+  .noir-kicker,
+  .noir-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--k-light);
+  }
+
+  .noir-kicker::before,
+  .noir-eyebrow::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    background: currentColor;
+    transform: rotate(45deg);
+  }
+
+  .noir-display {
+    font-family: var(--noir-serif);
+    font-weight: 400;
+    line-height: 0.86;
+    letter-spacing: -0.02em;
+    color: var(--k-white);
+  }
+
+  .noir-display em {
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .noir-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3rem;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--k-white);
+    transition:
+      background-color 0.4s var(--ease),
+      color 0.4s var(--ease),
+      border-color 0.4s var(--ease);
+  }
+
+  .noir-btn:hover {
+    background: var(--k-white);
+    border-color: var(--k-white);
+    color: var(--k-black);
+  }
+
+  .noir-btn--solid {
+    background: var(--k-white);
+    border-color: var(--k-white);
+    color: var(--k-black);
+  }
+
+  .noir-btn--solid:hover {
+    background: transparent;
+    color: var(--k-white);
+  }
+
+  /* Header ----------------------------------------------------------------- */
+
+  .noir-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color 0.45s var(--ease),
+      border-color 0.45s var(--ease),
+      backdrop-filter 0.45s var(--ease);
+  }
+
+  .noir-header.is-scrolled,
+  .noir-header.is-open {
+    background: rgba(5, 5, 5, 0.9);
+    border-bottom-color: var(--noir-line);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+
+  .noir-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    min-height: 72px;
+  }
+
+  .noir-logo {
+    font-family: var(--noir-serif);
+    font-size: 1.55rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.3em;
+  }
+
+  .noir-logo span {
+    margin-left: 0.1em;
+    font-family: var(--font-mono);
+    font-size: 0.4em;
+    letter-spacing: 0;
+    vertical-align: top;
+  }
+
+  .noir-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.4rem, 2.8vw, 2.8rem);
+  }
+
+  .noir-nav a {
+    position: relative;
+    padding: 0.4rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.68);
+    transition: color 0.3s ease;
+  }
+
+  .noir-nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.45s var(--ease);
+  }
+
+  .noir-nav a:hover {
+    color: var(--k-white);
+  }
+
+  .noir-nav a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+
+  .noir-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .noir-header__cta {
+    padding: 0.55rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition:
+      background-color 0.35s ease,
+      color 0.35s ease;
+  }
+
+  .noir-header__cta:hover {
+    background: var(--k-white);
+    color: var(--k-black);
+  }
+
+  .noir-burger {
+    display: none;
+    width: 2.3rem;
+    height: 2.3rem;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+
+  .noir-burger span {
+    display: block;
+    width: 0.9rem;
+    height: 1px;
+    background: var(--k-white);
+    transition: transform 0.4s var(--ease);
+  }
+
+  .noir-burger span + span {
+    margin-top: 0.3rem;
+  }
+
+  .noir-burger[aria-expanded='true'] span:first-child {
+    transform: translateY(2.5px) rotate(45deg);
+  }
+
+  .noir-burger[aria-expanded='true'] span:last-child {
+    transform: translateY(-2.5px) rotate(-45deg);
+  }
+
+  /* Hero ------------------------------------------------------------------- */
+
+  .noir-hero {
+    position: relative;
+    display: flex;
+    min-height: calc(100svh - var(--bar-h));
+    margin-top: -72px;
+    padding-top: 72px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .noir-hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+
+  .noir-hero__bg :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+    filter: saturate(1.06) contrast(1.05) brightness(0.88);
+    transform: scale(1.03);
+    animation: noir-hero-in 2.2s var(--ease) both;
+  }
+
+  @keyframes noir-hero-in {
+    from {
+      transform: scale(1.09);
+      opacity: 0.6;
+    }
+    to {
+      transform: scale(1.03);
+      opacity: 1;
+    }
+  }
+
+  .noir-hero__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(180deg, rgba(5, 5, 5, 0.72) 0%, rgba(5, 5, 5, 0.18) 32%, rgba(5, 5, 5, 0.42) 65%, rgba(5, 5, 5, 0.96) 100%),
+      linear-gradient(90deg, rgba(5, 5, 5, 0.62) 0%, transparent 65%);
+  }
+
+  .noir-hero__inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    flex: 1;
+    padding-top: clamp(3rem, 8vh, 6rem);
+    padding-bottom: clamp(2rem, 5vh, 3.5rem);
+  }
+
+  .noir-hero__title {
+    display: flex;
+    flex-direction: column;
+    margin-top: clamp(1.6rem, 4vh, 3rem);
+    font-family: var(--noir-serif);
+    font-size: clamp(4.4rem, 13.2vw, 13rem);
+    font-weight: 400;
+    line-height: 0.8;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    text-wrap: nowrap;
+  }
+
+  .noir-hero__title em {
+    margin-left: auto;
+    padding-right: 0.08em;
+    font-weight: 300;
+    font-style: italic;
+    text-transform: lowercase;
+    letter-spacing: -0.01em;
+  }
+
+  .noir-hero__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    margin-top: clamp(1.6rem, 4vh, 3rem);
+    padding-top: clamp(1.2rem, 2.5vh, 2rem);
+    border-top: 1px solid rgba(255, 255, 255, 0.28);
+  }
+
+  .noir-hero__lead {
+    max-width: 40ch;
+    font-size: clamp(0.9rem, 1.05vw, 1rem);
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .noir-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .noir-hero__meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: clamp(1.6rem, 3.5vh, 2.6rem);
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .noir-hero__meta dt {
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.48);
+  }
+
+  .noir-hero__meta dd {
+    margin-top: 0.3rem;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .noir-hero__scroll {
+    position: absolute;
+    right: var(--noir-pad);
+    bottom: 50%;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    writing-mode: vertical-rl;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+    transform: translateY(50%);
+  }
+
+  .noir-hero__scroll i {
+    display: block;
+    width: 1px;
+    height: 46px;
+    background: rgba(255, 255, 255, 0.4);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .noir-hero__scroll i::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--k-white);
+    animation: noir-scroll 2.4s var(--ease) infinite;
+  }
+
+  @keyframes noir-scroll {
+    0% {
+      transform: translateY(-100%);
+    }
+    55%,
+    100% {
+      transform: translateY(100%);
+    }
+  }
+
+  /* Ticker ----------------------------------------------------------------- */
+
+  .noir-ticker {
+    overflow: hidden;
+    border-block: 1px solid var(--noir-line);
+    background: var(--k-dark);
+  }
+
+  .noir-ticker__track {
+    display: flex;
+    width: max-content;
+    animation: noir-ticker 42s linear infinite;
+  }
+
+  .noir-ticker__track span {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.6rem;
+    padding: 0.85rem 1.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+    white-space: nowrap;
+  }
+
+  .noir-ticker__track i {
+    font-style: normal;
+    font-size: 0.5rem;
+    color: rgba(255, 255, 255, 0.28);
+  }
+
+  @keyframes noir-ticker {
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  /* Sections --------------------------------------------------------------- */
+
+  .noir-section {
+    padding-block: clamp(4.5rem, 9vw, 9rem);
+  }
+
+  .noir-story {
+    border-bottom: 1px solid var(--noir-line);
+  }
+
+  .noir-story__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: end;
+    gap: 2rem 5rem;
+  }
+
+  .noir-story__head .noir-eyebrow {
+    grid-column: 1 / -1;
+  }
+
+  .noir-story__title {
+    display: flex;
+    flex-direction: column;
+    font-size: clamp(3.2rem, 7.4vw, 7.6rem);
+  }
+
+  .noir-story__lead {
+    max-width: 34ch;
+    padding-bottom: 0.5rem;
+    font-family: var(--noir-serif);
+    font-size: clamp(1.3rem, 1.9vw, 1.75rem);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .noir-story__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 6rem);
+    margin-top: clamp(2.5rem, 5vw, 5rem);
+  }
+
+  .noir-story__figure {
+    min-width: 0;
+  }
+
+  .noir-story__frame {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: 1px solid var(--noir-line);
+  }
+
+  .noir-story__frame :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(1.06) contrast(1.06) brightness(0.9);
+    transition: transform 1.4s var(--ease);
+  }
+
+  .noir-story__figure:hover :global(img) {
+    transform: scale(1.04);
+  }
+
+  .noir-story__figure figcaption {
+    padding-top: 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.42);
+  }
+
+  .noir-story__body {
+    display: flex;
+    flex-direction: column;
+    padding-top: clamp(0rem, 2vw, 2rem);
+  }
+
+  .noir-story__body > p {
+    max-width: 48ch;
+    font-size: clamp(0.95rem, 1.05vw, 1.02rem);
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .noir-story__body > p + p {
+    margin-top: 1.1rem;
+  }
+
+  .noir-story__principles {
+    margin-top: auto;
+    padding-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--noir-line);
+  }
+
+  .noir-story__principles li {
+    display: grid;
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+    gap: 0.8rem;
+    padding-block: 1.05rem;
+    border-bottom: 1px solid var(--noir-line);
+  }
+
+  .noir-story__num {
+    padding-top: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  .noir-story__principles h3 {
+    font-family: var(--noir-serif);
+    font-size: 1.4rem;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+  }
+
+  .noir-story__principles p {
+    margin-top: 0.2rem;
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  /* Menu ------------------------------------------------------------------- */
+
+  .noir-menu {
+    background: var(--k-dark);
+    border-bottom: 1px solid var(--noir-line);
+  }
+
+  .noir-menu__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: end;
+    gap: 2rem 5rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .noir-menu__title {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1.4rem;
+    font-size: clamp(3.2rem, 7.4vw, 7.6rem);
+  }
+
+  .noir-menu__lead {
+    max-width: 38ch;
+    padding-bottom: 0.4rem;
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.62);
+  }
+
+  .noir-menu__widget {
+    display: grid;
+    grid-template-columns: minmax(200px, 0.3fr) minmax(0, 0.7fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    border-top: 1px solid var(--noir-line);
+    padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .noir-menu__tabs {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--noir-line);
+  }
+
+  .noir-menu__tab {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1.15rem 0.3rem;
+    border-bottom: 1px solid var(--noir-line);
+    text-align: left;
+    font-family: var(--noir-serif);
+    font-size: clamp(1.4rem, 2.1vw, 2rem);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    color: rgba(255, 255, 255, 0.48);
+    transition:
+      color 0.35s ease,
+      padding-left 0.5s var(--ease);
+  }
+
+  .noir-menu__tab:hover {
+    color: var(--k-white);
+    padding-left: 0.55rem;
+  }
+
+  .noir-menu__tab.is-active {
+    color: var(--k-white);
+    padding-left: 0.55rem;
+  }
+
+  .noir-menu__tabnum {
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.36);
+  }
+
+  .noir-menu__tab.is-active .noir-menu__tabnum {
+    color: var(--k-white);
+  }
+
+  .noir-menu__panel {
+    animation: noir-panel 0.55s var(--ease) both;
+    min-width: 0;
+  }
+
+  .noir-menu__panel:focus-visible {
+    outline-offset: 8px;
+  }
+
+  @keyframes noir-panel {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .noir-menu__panelhead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--noir-line);
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.46);
+  }
+
+  .noir-menu__note {
+    font-family: var(--noir-serif);
+    font-size: 0.95rem;
+    font-style: italic;
+    letter-spacing: 0;
+    text-transform: none;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .noir-menu__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .noir-menu__item {
+    display: grid;
+    grid-template-columns: minmax(0, auto) minmax(2rem, 1fr) auto;
+    align-items: baseline;
+    gap: 0.9rem;
+    padding-block: clamp(1rem, 1.8vw, 1.45rem);
+    border-bottom: 1px solid var(--noir-line);
+  }
+
+  .noir-menu__itemtext h3 {
+    font-family: var(--noir-serif);
+    font-size: clamp(1.3rem, 1.8vw, 1.6rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+  }
+
+  .noir-menu__itemtext p {
+    margin-top: 0.2rem;
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .noir-menu__leader {
+    align-self: center;
+    height: 1px;
+    background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.26) 25%, transparent 25%);
+    background-size: 6px 1px;
+  }
+
+  .noir-menu__price {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    color: var(--k-white);
+    white-space: nowrap;
+  }
+
+  .noir-menu__price small {
+    margin-left: 0.15em;
+    font-size: 0.68em;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .noir-menu__footnote {
+    margin-top: 1.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    line-height: 1.7;
+    letter-spacing: 0.03em;
+    color: rgba(255, 255, 255, 0.38);
+  }
+
+  /* Gallery ---------------------------------------------------------------- */
+
+  .noir-gallery__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .noir-gallery__head .noir-eyebrow {
+    width: 100%;
+  }
+
+  .noir-gallery__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25em;
+    font-size: clamp(3rem, 6.6vw, 6.8rem);
+  }
+
+  .noir-gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(0.5rem, 1.2vw, 1rem);
+  }
+
+  .noir-gallery__item {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--noir-line);
+    background: #0c0c0c;
+    text-align: left;
+    color: var(--k-white);
+  }
+
+  .noir-gallery__item :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(1.06) contrast(1.05) brightness(0.92);
+    transition:
+      transform 1.2s var(--ease),
+      filter 0.7s ease;
+  }
+
+  .noir-gallery__item:hover :global(img) {
+    transform: scale(1.05);
+    filter: saturate(1.06) contrast(1.06) brightness(1);
+  }
+
+  .noir-gallery__item--1 {
+    grid-column: span 7;
+    aspect-ratio: 4 / 3;
+  }
+
+  .noir-gallery__item--2 {
+    grid-column: span 5;
+    aspect-ratio: 4 / 3;
+  }
+
+  .noir-gallery__item--3 {
+    grid-column: span 4;
+    aspect-ratio: 3 / 4;
+  }
+
+  .noir-gallery__item--4 {
+    grid-column: span 4;
+    aspect-ratio: 3 / 4;
+  }
+
+  .noir-gallery__item--5 {
+    grid-column: span 4;
+    aspect-ratio: 3 / 4;
+  }
+
+  .noir-gallery__item--6 {
+    grid-column: span 5;
+    aspect-ratio: 16 / 11;
+  }
+
+  .noir-gallery__item--7 {
+    grid-column: span 7;
+    aspect-ratio: 16 / 11;
+  }
+
+  .noir-gallery__zoom {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--k-white);
+    background: rgba(5, 5, 5, 0.35);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transform: rotate(-90deg);
+    transition:
+      opacity 0.4s ease,
+      transform 0.5s var(--ease);
+  }
+
+  .noir-gallery__item:hover .noir-gallery__zoom,
+  .noir-gallery__item:focus-visible .noir-gallery__zoom {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+
+  .noir-gallery__cap {
+    position: absolute;
+    left: 0.8rem;
+    bottom: 0.75rem;
+    padding: 0.3rem 0.5rem;
+    background: rgba(5, 5, 5, 0.66);
+    font-family: var(--font-mono);
+    font-size: 0.48rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.8);
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+    transition:
+      opacity 0.4s ease,
+      transform 0.5s var(--ease);
+  }
+
+  .noir-gallery__item:hover .noir-gallery__cap,
+  .noir-gallery__item:focus-visible .noir-gallery__cap {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Reservation ------------------------------------------------------------ */
+
+  .noir-reserve {
+    background: var(--k-dark);
+    border-top: 1px solid var(--noir-line);
+  }
+
+  .noir-reserve__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2.5rem, 6vw, 7rem);
+    align-items: start;
+  }
+
+  .noir-reserve__title {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1.4rem;
+    font-size: clamp(3rem, 6.6vw, 6.6rem);
+  }
+
+  .noir-reserve__lead {
+    max-width: 42ch;
+    margin-top: 1.5rem;
+    font-size: 0.94rem;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .noir-reserve__details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--noir-line);
+  }
+
+  .noir-reserve__details h3 {
+    margin-bottom: 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .noir-reserve__hours li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.35rem;
+    border-bottom: 1px dotted rgba(255, 255, 255, 0.16);
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .noir-reserve__contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    font-style: normal;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .noir-reserve__contact a:hover {
+    color: var(--k-white);
+  }
+
+  .noir-reserve__demo {
+    margin-top: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.48rem;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.32);
+  }
+
+  .noir-form {
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border: 1px solid var(--noir-line);
+    background: rgba(5, 5, 5, 0.55);
+  }
+
+  .noir-form__legend {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--noir-line);
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .noir-form__legend span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--k-white);
+    animation: noir-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes noir-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.25;
+    }
+  }
+
+  .noir-form__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .noir-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-bottom: 1rem;
+    min-width: 0;
+  }
+
+  .noir-field label {
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .noir-field label span {
+    letter-spacing: 0;
+    text-transform: none;
+    color: rgba(255, 255, 255, 0.32);
+  }
+
+  .noir-field input,
+  .noir-field select,
+  .noir-field textarea {
+    width: 100%;
+    min-height: 2.8rem;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--noir-line);
+    border-radius: 0;
+    background: transparent;
+    color: var(--k-white);
+    font-size: 0.88rem;
+    appearance: none;
+    transition:
+      border-color 0.3s ease,
+      background-color 0.3s ease;
+  }
+
+  .noir-field textarea {
+    min-height: 5.4rem;
+    resize: vertical;
+  }
+
+  .noir-field input::placeholder,
+  .noir-field textarea::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+  }
+
+  .noir-field input:focus,
+  .noir-field select:focus,
+  .noir-field textarea:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .noir-field select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none'%3E%3Cpath d='m2 4 4 4 4-4' stroke='%23ffffff' stroke-width='1.2'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.8rem center;
+    padding-right: 2rem;
+  }
+
+  .noir-field select option {
+    background: var(--k-dark);
+    color: var(--k-white);
+  }
+
+  .noir-field.is-invalid input,
+  .noir-field.is-invalid select {
+    border-color: var(--k-white);
+    box-shadow: inset 2px 0 0 var(--k-white);
+  }
+
+  .noir-field__error {
+    font-size: 0.7rem;
+    line-height: 1.5;
+    color: var(--k-white);
+  }
+
+  .noir-form__submit {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  .noir-form__status {
+    margin-top: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--k-white);
+    background: var(--k-white);
+    color: var(--k-black);
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+
+  .noir-form__status strong {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-family: var(--noir-serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .noir-form__status p + p {
+    margin-top: 0.4rem;
+  }
+
+  .noir-form__status small {
+    display: block;
+    margin-top: 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    line-height: 1.6;
+    color: #4a4a4a;
+  }
+
+  /* Footer ----------------------------------------------------------------- */
+
+  .noir-footer {
+    padding-top: clamp(3.5rem, 7vw, 6.5rem);
+    border-top: 1px solid var(--noir-line);
+  }
+
+  .noir-footer__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .noir-footer__statement {
+    max-width: 24ch;
+    font-family: var(--noir-serif);
+    font-size: clamp(1.8rem, 3.4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--k-white);
+  }
+
+  .noir-footer__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 0.8fr));
+    gap: 2rem;
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+    border-top: 1px solid var(--noir-line);
+  }
+
+  .noir-footer__brand p {
+    max-width: 38ch;
+    margin-top: 1rem;
+    font-size: 0.72rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  .noir-footer__logo {
+    font-family: var(--noir-serif);
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+  }
+
+  .noir-footer__logo span {
+    margin-left: 0.1em;
+    font-family: var(--font-mono);
+    font-size: 0.4em;
+    vertical-align: top;
+  }
+
+  .noir-footer__grid h3 {
+    margin-bottom: 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  .noir-footer__grid li {
+    font-size: 0.8rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.66);
+  }
+
+  .noir-footer__grid a:hover {
+    color: var(--k-white);
+  }
+
+  .noir-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem 2rem;
+    padding-block: 1.2rem;
+    border-top: 1px solid var(--noir-line);
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.38);
+  }
+
+  .noir-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+  }
+
+  .noir-footer__links a {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .noir-footer__links a:hover {
+    color: var(--k-white);
+  }
+
+  /* Lightbox --------------------------------------------------------------- */
+
+  .noir-lightbox {
+    width: min(94vw, 1180px);
+    max-height: 92vh;
+    margin: auto;
+    background: var(--k-black);
+    color: var(--k-white);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .noir-lightbox::backdrop {
+    background: rgba(5, 5, 5, 0.9);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .noir-lightbox__inner {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(0.8rem, 2vw, 1.4rem);
+  }
+
+  .noir-lightbox__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.8rem;
+  }
+
+  .noir-lightbox__counter {
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .noir-lightbox__close {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    font-size: 1.1rem;
+    line-height: 1;
+    color: var(--k-white);
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .noir-lightbox__close:hover {
+    background: var(--k-white);
+    color: var(--k-black);
+  }
+
+  .noir-lightbox__stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 0;
+  }
+
+  .noir-lightbox__stage :global(img) {
+    width: 100%;
+    max-height: 72vh;
+    object-fit: contain;
+    filter: saturate(1.05) contrast(1.03);
+  }
+
+  .noir-lightbox__nav {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 1rem;
+    color: var(--k-white);
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .noir-lightbox__nav:hover {
+    background: var(--k-white);
+    color: var(--k-black);
+  }
+
+  .noir-lightbox__caption {
+    padding-top: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  /* Responsive ------------------------------------------------------------- */
+
+  @media (max-width: 1000px) {
+    .noir-nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      display: none;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      padding: 0.5rem var(--noir-pad) 1.2rem;
+      background: rgba(5, 5, 5, 0.97);
+      border-bottom: 1px solid var(--noir-line);
+    }
+
+    .noir-nav.is-open {
+      display: flex;
+    }
+
+    .noir-nav a {
+      width: 100%;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--noir-line);
+    }
+
+    .noir-burger {
+      display: grid;
+    }
+
+    .noir-header {
+      position: sticky;
+    }
+
+    .noir-hero {
+      margin-top: -72px;
+    }
+
+    .noir-hero__scroll {
+      display: none;
+    }
+
+    .noir-story__head,
+    .noir-menu__head {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .noir-story__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .noir-story__frame {
+      aspect-ratio: 4 / 3.2;
+    }
+
+    .noir-menu__widget {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .noir-menu__tabs {
+      flex-direction: row;
+      overflow-x: auto;
+      border-top: 0;
+      border-bottom: 1px solid var(--noir-line);
+      scrollbar-width: none;
+    }
+
+    .noir-menu__tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .noir-menu__tab {
+      flex: none;
+      border-bottom: 0;
+      padding: 0.9rem 1rem;
+      font-size: 1.15rem;
+    }
+
+    .noir-menu__tab:first-child {
+      padding-left: 0;
+    }
+
+    .noir-reserve__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .noir-hero {
+      min-height: calc(100svh - var(--bar-h));
+    }
+
+    .noir-hero__title {
+      font-size: clamp(3.8rem, 15.5vw, 7rem);
+    }
+
+    .noir-hero__title em {
+      margin-left: 0;
+      padding-left: 0.08em;
+    }
+
+    .noir-hero__bottom {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .noir-hero__meta {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+
+    .noir-hero__meta div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px dotted rgba(255, 255, 255, 0.14);
+    }
+
+    .noir-hero__meta dd {
+      margin-top: 0;
+      text-align: right;
+    }
+
+    .noir-gallery__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .noir-gallery__item--1,
+    .noir-gallery__item--2,
+    .noir-gallery__item--3,
+    .noir-gallery__item--4,
+    .noir-gallery__item--5,
+    .noir-gallery__item--6,
+    .noir-gallery__item--7 {
+      grid-column: span 1;
+      aspect-ratio: 1 / 1.15;
+    }
+
+    .noir-gallery__item--1 {
+      grid-column: span 2;
+      aspect-ratio: 4 / 3;
+    }
+
+    .noir-reserve__details {
+      grid-template-columns: 1fr;
+    }
+
+    .noir-form__row {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .noir-footer__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .noir-footer__brand {
+      grid-column: 1 / -1;
+    }
+
+    .noir-lightbox__nav {
+      position: absolute;
+      z-index: 2;
+      background: rgba(5, 5, 5, 0.6);
+    }
+
+    .noir-lightbox__nav--prev {
+      left: 0.4rem;
+    }
+
+    .noir-lightbox__nav--next {
+      right: 0.4rem;
+    }
+  }
+
+  @media (max-width: 440px) {
+    .noir-header__cta {
+      display: none;
+    }
+
+    .noir-menu__item {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .noir-menu__leader {
+      display: none;
+    }
+
+    .noir-footer__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .noir-footer__top .noir-btn {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .noir-hero__bg :global(img),
+    .noir-ticker__track,
+    .noir-hero__scroll i::after,
+    .noir-form__legend span {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-noir-header]');
+  const burger = document.querySelector<HTMLButtonElement>('[data-noir-menu]');
+  const nav = document.querySelector<HTMLElement>('#noir-nav');
+
+  if (header && burger && nav) {
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const setOpen = (open: boolean) => {
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Zavřít menu / Close menu' : 'Otevřít menu / Open menu');
+      nav.classList.toggle('is-open', open);
+      header.classList.toggle('is-open', open);
+    };
+
+    burger.addEventListener('click', () => setOpen(burger.getAttribute('aria-expanded') !== 'true'));
+    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1000) setOpen(false);
+    });
+  }
+
+  /* Menu tabs -------------------------------------------------------------- */
+  document.querySelectorAll<HTMLElement>('[data-noir-menu-widget]').forEach((widget) => {
+    const tabs = Array.from(widget.querySelectorAll<HTMLButtonElement>('[data-noir-tab]'));
+    const panels = Array.from(widget.querySelectorAll<HTMLElement>('[data-noir-panel]'));
+
+    const select = (index: number, focus = false) => {
+      tabs.forEach((tab, i) => {
+        const active = i === index;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach((panel, i) => {
+        panel.hidden = i !== index;
+        if (i === index) {
+          panel.style.animation = 'none';
+          void panel.offsetWidth;
+          panel.style.animation = '';
+        }
+      });
+      if (focus) tabs[index]?.focus();
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (event) => {
+        let next = i;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (i + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (i - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        select(next, true);
+      });
+    });
+
+    select(0);
+  });
+
+  /* Gallery lightbox ------------------------------------------------------- */
+  const dialog = document.querySelector<HTMLDialogElement>('[data-noir-lightbox]');
+  const items = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-noir-gallery]'));
+
+  if (dialog && items.length) {
+    const img = dialog.querySelector<HTMLImageElement>('[data-noir-lightbox-img]');
+    const caption = dialog.querySelector<HTMLElement>('[data-noir-caption]');
+    const counter = dialog.querySelector<HTMLElement>('[data-noir-counter]');
+    const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-noir-close]');
+    const prevBtn = dialog.querySelector<HTMLButtonElement>('[data-noir-prev]');
+    const nextBtn = dialog.querySelector<HTMLButtonElement>('[data-noir-next]');
+    let index = 0;
+    let lastFocus: HTMLElement | null = null;
+
+    const render = () => {
+      const item = items[index];
+      if (!item || !img || !caption || !counter) return;
+      img.src = item.dataset.full ?? '';
+      img.alt = item.dataset.caption ?? '';
+      caption.textContent = item.dataset.caption ?? '';
+      counter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+    };
+
+    const open = (i: number) => {
+      index = i;
+      lastFocus = document.activeElement as HTMLElement;
+      render();
+      dialog.showModal();
+      closeBtn?.focus();
+    };
+
+    const step = (dir: number) => {
+      index = (index + dir + items.length) % items.length;
+      render();
+    };
+
+    items.forEach((item, i) => item.addEventListener('click', () => open(i)));
+    closeBtn?.addEventListener('click', () => dialog.close());
+    prevBtn?.addEventListener('click', () => step(-1));
+    nextBtn?.addEventListener('click', () => step(1));
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        step(1);
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        step(-1);
+      }
+    });
+
+    dialog.addEventListener('close', () => {
+      lastFocus?.focus();
+    });
+  }
+
+  /* Reservation demo form -------------------------------------------------- */
+  const form = document.querySelector<HTMLFormElement>('[data-noir-form]');
+  if (form) {
+    const dateInput = form.querySelector<HTMLInputElement>('[data-noir-date]');
+    if (dateInput) {
+      const today = new Date();
+      const iso = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      dateInput.min = iso;
+    }
+
+    const fieldError = (name: string, message: string | null) => {
+      const field = form.querySelector<HTMLElement>(`[name="${name}"]`)?.closest<HTMLElement>('.noir-field');
+      const error = form.querySelector<HTMLElement>(`[data-error="${name}"]`);
+      if (field) field.classList.toggle('is-invalid', Boolean(message));
+      if (error) {
+        error.textContent = message ?? '';
+        error.hidden = !message;
+      }
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('name') ?? '').trim();
+      const email = String(data.get('email') ?? '').trim();
+      const date = String(data.get('date') ?? '').trim();
+      const time = String(data.get('time') ?? '').trim();
+      const guests = String(data.get('guests') ?? '').trim();
+      const note = String(data.get('note') ?? '').trim();
+
+      const messages = {
+        name: name.length >= 2 ? null : (form.dataset.errName ?? 'Zadejte prosím své jméno.'),
+        email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? null : (form.dataset.errEmail ?? 'Zadejte platnou e-mailovou adresu.'),
+        date: date ? null : (form.dataset.errDate ?? 'Vyberte datum rezervace.'),
+        time: time ? null : (form.dataset.errTime ?? 'Vyberte čas.'),
+        guests: guests ? null : (form.dataset.errGuests ?? 'Vyberte počet hostů.'),
+      };
+
+      (Object.keys(messages) as Array<keyof typeof messages>).forEach((key) => fieldError(key, messages[key]));
+      const firstInvalid = Object.values(messages).find(Boolean);
+      const status = form.querySelector<HTMLElement>('[data-noir-status]');
+      if (!status) return;
+
+      if (firstInvalid) {
+        status.hidden = true;
+        const firstKey = (Object.keys(messages) as Array<keyof typeof messages>).find((key) => messages[key]);
+        if (firstKey) form.querySelector<HTMLElement>(`[name="${firstKey}"]`)?.focus();
+        return;
+      }
+
+      const formattedDate = date
+        ? new Date(`${date}T12:00:00`).toLocaleDateString(document.documentElement.lang === 'en' ? 'en-GB' : 'cs-CZ', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+          })
+        : date;
+
+      const title = form.dataset.demoTitle ?? 'Toto je ukázková rezervace.';
+      const text = form.dataset.demoText ?? 'Nic nebylo odesláno ani uloženo.';
+      const hint = form.dataset.demoHint ?? '';
+      const at = form.dataset.at ?? 'v';
+      const guestsWord = form.dataset.guestsValue ?? 'hostů';
+
+      status.innerHTML = '';
+      const strong = document.createElement('strong');
+      strong.textContent = title;
+      const p1 = document.createElement('p');
+      p1.textContent = text;
+      const p2 = document.createElement('p');
+      p2.textContent = `${name} · ${guests} ${guestsWord} · ${formattedDate} ${at} ${time}${note ? ` · ${note}` : ''}`;
+      const small = document.createElement('small');
+      small.textContent = hint;
+      status.append(strong, p1, p2, small);
+      status.hidden = false;
+      status.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+  }
+</script>

@@ -1,0 +1,77 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/Hero.astro';
+import Marquee from '@/components/Marquee.astro';
+import Services from '@/components/Services.astro';
+import Work from '@/components/Work.astro';
+import DiamondStrip from '@/components/DiamondStrip.astro';
+import AiSection from '@/components/AiSection.astro';
+import WhyKern from '@/components/WhyKern.astro';
+import Process from '@/components/Process.astro';
+import About from '@/components/About.astro';
+import Contact from '@/components/Contact.astro';
+import { copy } from '@/data/i18n';
+import { absoluteUrl, routes, SITE_URL } from '@/data/routes';
+
+const lang = 'en' as const;
+const t = copy[lang];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}/en/#website`,
+    name: 'KERN®',
+    url: absoluteUrl(routes.home.en),
+    description: t.meta.homeDescription,
+    inLanguage: ['en', 'cs'],
+    publisher: { '@id': `${SITE_URL}/#organization` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': `${SITE_URL}/#organization`,
+    name: 'KERN®',
+    alternateName: 'KERN Digital Studio',
+    url: absoluteUrl(routes.home.en),
+    description: t.meta.homeDescription,
+    slogan: "We build what's next.",
+    knowsLanguage: ['en', 'cs'],
+    areaServed: 'Online',
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: t.services.title,
+      itemListElement: t.services.items.map((item) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: item.name,
+          description: item.desc,
+        },
+      })),
+    },
+  },
+];
+---
+
+<BaseLayout
+  title={t.meta.homeTitle}
+  description={t.meta.homeDescription}
+  lang={lang}
+  altPath={routes.home.cs}
+  currentPath={routes.home.en}
+  activeNav="home"
+  isHome
+  jsonLd={jsonLd}
+>
+  <Hero lang={lang} />
+  <Marquee items={t.ticker} label="KERN® — services" />
+  <Services lang={lang} />
+  <Work lang={lang} />
+  <DiamondStrip lang={lang} />
+  <AiSection lang={lang} />
+  <WhyKern lang={lang} />
+  <Process lang={lang} />
+  <About lang={lang} />
+  <Contact lang={lang} />
+</BaseLayout>

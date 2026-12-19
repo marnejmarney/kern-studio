@@ -1,0 +1,669 @@
+---
+import { copy } from '@/data/i18n';
+import { contactHref, routes, sectionHref, type Lang } from '@/data/routes';
+
+interface Props {
+  lang: Lang;
+  altPath: string;
+  currentPath: string;
+  activeNav?: 'home' | 'services' | 'work' | 'about' | 'contact';
+  isHome?: boolean;
+}
+
+const { lang, altPath, currentPath, activeNav, isHome = false } = Astro.props;
+const t = copy[lang];
+const home = routes.home[lang];
+
+const csPath = lang === 'cs' ? currentPath : altPath;
+const enPath = lang === 'en' ? currentPath : altPath;
+
+const navItems = [
+  { key: 'home', label: t.nav.home, href: sectionHref(lang, 'home'), section: 'home' },
+  { key: 'services', label: t.nav.services, href: sectionHref(lang, 'services'), section: 'services' },
+  { key: 'work', label: t.nav.work, href: sectionHref(lang, 'work'), section: 'work' },
+  { key: 'about', label: t.nav.about, href: sectionHref(lang, 'about'), section: 'about' },
+  { key: 'contact', label: t.nav.contact, href: sectionHref(lang, 'contact'), section: 'contact' },
+] as const;
+
+const talkHref = contactHref(lang);
+const logoTarget = isHome ? '#home' : home;
+---
+
+<header class="site-header" data-header>
+  <div class="wrap site-header__inner">
+    <a class="logo" href={logoTarget} aria-label={`KERN® — ${t.nav.home}`}>
+      <span>KERN</span><sup>®</sup>
+    </a>
+
+    <nav class="nav-desktop" aria-label={t.nav.mainLabel}>
+      <ul>
+        {
+          navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                data-nav={item.key}
+                class:list={{ 'is-active': activeNav === item.key }}
+                aria-current={activeNav === item.key ? 'location' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <div class="lang-switch" role="group" aria-label={t.nav.langLabel}>
+        <a
+          href={csPath}
+          hreflang="cs"
+          lang="cs"
+          class:list={{ 'is-active': lang === 'cs' }}
+          aria-current={lang === 'cs' ? 'true' : undefined}>CZ</a
+        >
+        <span aria-hidden="true">/</span>
+        <a
+          href={enPath}
+          hreflang="en"
+          lang="en"
+          class:list={{ 'is-active': lang === 'en' }}
+          aria-current={lang === 'en' ? 'true' : undefined}>EN</a
+        >
+      </div>
+
+      <a class="btn btn--solid btn--sm header-cta" href={talkHref} data-magnetic>
+        <span>{t.nav.letsTalk}</span>
+        <span class="btn__icon" aria-hidden="true">
+          <svg viewBox="0 0 12 12" fill="none"><path d="M2.2 9.8 9.8 2.2M3.6 2.2h6.2v6.2" stroke="currentColor" stroke-width="1.3" /></svg>
+        </span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label={t.nav.menuOpen}
+        data-menu-toggle
+        data-label-open={t.nav.menuOpen}
+        data-label-close={t.nav.menuClose}
+      >
+        <span class="menu-toggle__lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+  <span class="scroll-progress" data-scroll-progress aria-hidden="true"></span>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" data-mobile-menu aria-hidden="true" inert>
+  <div class="mobile-menu__inner wrap">
+    <p class="eyebrow mobile-menu__eyebrow">KERN® — {t.nav.menuEyebrow}</p>
+
+    <nav class="mobile-menu__nav" aria-label={t.nav.mobileLabel}>
+      <ul>
+        {
+          navItems.map((item, i) => (
+            <li class="mobile-menu__item" style={`--i:${i}`}>
+              <a
+                href={item.href}
+                data-nav={item.key}
+                class:list={{ 'is-active': activeNav === item.key }}
+              >
+                <span class="mobile-menu__num">0{i + 1}</span>
+                <span class="mobile-menu__label">{item.label}</span>
+                <svg class="mobile-menu__arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4 16 16 4M6.5 4H16v9.5" stroke="currentColor" stroke-width="1.4" />
+                </svg>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="mobile-menu__foot">
+      <div class="mobile-menu__contact">
+        <span class="mobile-menu__micro">{t.nav.menuContactLabel}</span>
+        <a href="mailto:hello@kern.studio" class="mobile-menu__mail" data-config-email-link>
+          <span data-config-email>hello@kern.studio</span>
+          <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 9.8 9.8 2.2M3.6 2.2h6.2v6.2" stroke="currentColor" stroke-width="1.3" /></svg>
+        </a>
+      </div>
+      <div class="mobile-menu__meta">
+        <div class="lang-switch lang-switch--menu" role="group" aria-label={t.nav.langLabel}>
+          <a href={csPath} hreflang="cs" lang="cs" class:list={{ 'is-active': lang === 'cs' }}>CZ</a>
+          <span aria-hidden="true">/</span>
+          <a href={enPath} hreflang="en" lang="en" class:list={{ 'is-active': lang === 'en' }}>EN</a>
+        </div>
+        <div class="mobile-menu__socials">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" data-config-social="instagram">Instagram ↗</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" data-config-social="linkedin">LinkedIn ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding-top: clamp(0.8rem, 1.6vw, 1.15rem);
+    pointer-events: none;
+    transition: padding 0.45s var(--ease);
+  }
+
+  .site-header.is-scrolled {
+    padding-top: clamp(0.55rem, 1.1vw, 0.8rem);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    pointer-events: auto;
+  }
+
+  .logo {
+    display: inline-flex;
+    align-items: flex-start;
+    flex: none;
+    padding: 0.68rem 1.05rem 0.62rem;
+    border: 1px solid rgba(255, 244, 226, 0.14);
+    border-radius: 16px;
+    background: rgba(14, 13, 12, 0.86);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
+    backdrop-filter: blur(18px) saturate(130%);
+    box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.6);
+    font-family: var(--font-display);
+    font-size: 1.18rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    color: #ffffff;
+    transition:
+      background-color 0.35s ease,
+      border-color 0.35s ease,
+      transform 0.4s var(--ease);
+  }
+
+  .logo:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    transform: translateY(-1px);
+  }
+
+  .logo sup {
+    margin-left: 0.12em;
+    margin-top: -0.08em;
+    font-family: var(--font-body);
+    font-size: 0.44em;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--accent);
+    transition: color 0.35s ease;
+  }
+
+  .logo:hover sup {
+    color: inherit;
+  }
+
+  .nav-desktop ul {
+    display: flex;
+    align-items: center;
+    gap: 0.42rem;
+  }
+
+  .nav-desktop a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.7rem 1.08rem;
+    border: 1px solid rgba(255, 244, 226, 0.1);
+    border-radius: var(--r-pill);
+    background: rgba(14, 13, 12, 0.8);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
+    backdrop-filter: blur(18px) saturate(130%);
+    box-shadow: 0 12px 26px -16px rgba(0, 0, 0, 0.55);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.005em;
+    color: #e9e3da;
+    transition:
+      background-color 0.35s ease,
+      border-color 0.35s ease,
+      color 0.35s ease,
+      transform 0.4s var(--ease);
+  }
+
+  .nav-desktop a:hover,
+  .nav-desktop a:focus-visible {
+    background: rgba(255, 255, 255, 0.94);
+    border-color: transparent;
+    color: var(--ink);
+    transform: translateY(-1px);
+  }
+
+  .nav-desktop a.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex: none;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    padding: 0.62rem 0.85rem;
+    border: 1px solid rgba(255, 244, 226, 0.1);
+    border-radius: var(--r-pill);
+    background: rgba(14, 13, 12, 0.8);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
+    backdrop-filter: blur(18px) saturate(130%);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    color: #8f887e;
+  }
+
+  .lang-switch span {
+    color: #55504a;
+  }
+
+  .lang-switch a {
+    position: relative;
+    padding: 0.12rem 0.05rem;
+    color: #b7b0a6;
+    transition: color 0.3s ease;
+  }
+
+  .lang-switch a:hover {
+    color: #ffffff;
+  }
+
+  .lang-switch a.is-active {
+    color: var(--accent-2);
+  }
+
+  .lang-switch a.is-active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.3rem;
+    height: 1.5px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+
+  .header-cta {
+    min-height: 2.55rem;
+    margin-left: 0.25rem;
+    padding-left: 1.05rem;
+    background: #ffffff;
+    color: var(--ink);
+    box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.55);
+  }
+
+  .header-cta .btn__icon {
+    width: 1.95rem;
+    height: 1.95rem;
+  }
+
+  .header-cta:hover,
+  .header-cta:focus-visible {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .menu-toggle {
+    display: none;
+    position: relative;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    flex: none;
+    border: 1px solid rgba(255, 244, 226, 0.12);
+    border-radius: 50%;
+    background: rgba(14, 13, 12, 0.84);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
+    backdrop-filter: blur(18px) saturate(130%);
+    transition:
+      border-color 0.3s ease,
+      background-color 0.3s ease;
+  }
+
+  .menu-toggle:hover {
+    border-color: var(--accent);
+  }
+
+  .menu-toggle__lines {
+    position: relative;
+    display: block;
+    width: 1.05rem;
+    height: 0.6rem;
+  }
+
+  .menu-toggle__lines span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    border-radius: 2px;
+    background: #ffffff;
+    transition:
+      transform 0.45s var(--ease),
+      top 0.45s var(--ease);
+  }
+
+  .menu-toggle__lines span:first-child {
+    top: 0;
+  }
+
+  .menu-toggle__lines span:last-child {
+    top: calc(100% - 1.5px);
+  }
+
+  .menu-toggle.is-active .menu-toggle__lines span:first-child {
+    top: calc(50% - 0.75px);
+    transform: rotate(45deg);
+  }
+
+  .menu-toggle.is-active .menu-toggle__lines span:last-child {
+    top: calc(50% - 0.75px);
+    transform: rotate(-45deg);
+  }
+
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-deep), var(--accent), var(--accent-2));
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 1001;
+  }
+
+  .is-scrolled .scroll-progress {
+    opacity: 1;
+  }
+
+  /* Mobile fullscreen menu ------------------------------------------------ */
+
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    display: none;
+    height: 100dvh;
+    background: #0b0a09;
+    overflow: hidden;
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path 0.85s var(--ease),
+      visibility 0s linear 0.85s;
+  }
+
+  .mobile-menu::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(60% 48% at 88% 6%, rgba(201, 162, 102, 0.2), transparent 70%),
+      radial-gradient(50% 40% at 0% 100%, rgba(255, 255, 255, 0.06), transparent 70%);
+    pointer-events: none;
+  }
+
+  .mobile-menu.is-open {
+    visibility: visible;
+    clip-path: inset(0 0 0 0);
+    transition:
+      clip-path 0.85s var(--ease),
+      visibility 0s linear 0s;
+  }
+
+  .mobile-menu__inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding-top: calc(var(--header-h) + 0.5rem);
+    padding-bottom: 1.5rem;
+    overflow-y: auto;
+  }
+
+  .mobile-menu__eyebrow {
+    margin-bottom: 1.5rem;
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: #efe9df;
+    opacity: 0;
+    transition: opacity 0.5s ease 0.15s;
+  }
+
+  .mobile-menu.is-open .mobile-menu__eyebrow {
+    opacity: 1;
+  }
+
+  .mobile-menu__nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .mobile-menu__item {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+    transition:
+      opacity 0.7s var(--ease),
+      transform 0.8s var(--ease);
+    transition-delay: calc(var(--i) * 55ms + 180ms);
+  }
+
+  .mobile-menu.is-open .mobile-menu__item {
+    opacity: 1;
+    transform: none;
+  }
+
+  .mobile-menu__item a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    padding: clamp(0.55rem, 1.5vh, 0.95rem) clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid rgba(255, 244, 226, 0.09);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.035);
+    color: #e9e3da;
+    transition:
+      color 0.35s ease,
+      background-color 0.4s ease,
+      border-color 0.4s ease,
+      padding-left 0.5s var(--ease);
+  }
+
+  .mobile-menu__item a:hover,
+  .mobile-menu__item a.is-active {
+    border-color: rgba(201, 162, 102, 0.5);
+    background: rgba(201, 162, 102, 0.12);
+    color: #ffffff;
+    padding-left: clamp(1.2rem, 3.4vw, 1.8rem);
+  }
+
+  .mobile-menu__num {
+    flex: none;
+    width: 1.7rem;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+
+  .mobile-menu__label {
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 8.4vh, 3.5rem);
+    font-weight: 300;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+
+  .mobile-menu__arrow {
+    width: 1.3rem;
+    height: 1.3rem;
+    margin-left: auto;
+    align-self: center;
+    color: var(--accent);
+    opacity: 0;
+    transform: translate3d(-8px, 8px, 0);
+    transition:
+      opacity 0.4s ease,
+      transform 0.5s var(--ease);
+  }
+
+  .mobile-menu__item a:hover .mobile-menu__arrow,
+  .mobile-menu__item a.is-active .mobile-menu__arrow {
+    opacity: 1;
+    transform: none;
+  }
+
+  .mobile-menu__foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.25rem 2rem;
+    margin-top: auto;
+    padding-top: 2rem;
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    transition:
+      opacity 0.7s var(--ease) 0.5s,
+      transform 0.8s var(--ease) 0.5s;
+  }
+
+  .mobile-menu.is-open .mobile-menu__foot {
+    opacity: 1;
+    transform: none;
+  }
+
+  .mobile-menu__contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .mobile-menu__micro {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .mobile-menu__mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  .mobile-menu__mail svg {
+    width: 0.7rem;
+    height: 0.7rem;
+    color: var(--accent);
+  }
+
+  .mobile-menu__meta {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .mobile-menu__socials {
+    display: flex;
+    gap: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #cfc9c0;
+  }
+
+  .mobile-menu__socials a:hover {
+    color: var(--accent-2);
+  }
+
+  :global(body.menu-open) {
+    overflow: hidden;
+  }
+
+  :global(body.menu-open) .site-header {
+    z-index: 1000;
+  }
+
+  @media (max-width: 1080px) {
+    .nav-desktop a {
+      padding: 0.66rem 0.9rem;
+      font-size: 0.76rem;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .nav-desktop {
+      display: none;
+    }
+
+    .mobile-menu {
+      display: block;
+    }
+
+    .menu-toggle {
+      display: grid;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .header-cta {
+      display: none;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .site-header__actions {
+      gap: 0.4rem;
+    }
+
+    .lang-switch {
+      padding: 0.6rem 0.7rem;
+    }
+
+    .mobile-menu__meta {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+</style>

@@ -1,0 +1,327 @@
+---
+import { copy } from '@/data/i18n';
+import { routes, type Lang } from '@/data/routes';
+import ProjectPreview from './ProjectPreview.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const w = t.work;
+
+const cards = w.cards;
+const leftCards = [cards[0], cards[2]];
+const rightCards = [cards[1], cards[3]];
+const orderMap: Record<string, number> = { restaurant: 1, automotive: 2, 'real-estate': 3, 'ai-voice': 4 };
+---
+
+<section class="section work" id="work" data-spy="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <header class="section-head work__head" data-reveal-lines>
+      <p class="eyebrow section-head__eyebrow">{w.eyebrow}</p>
+      <div class="section-head__row">
+        <h2 class="display-light section-head__title" id="work-title">
+          <span class="section-head__origin" aria-hidden="true">{w.origin}</span>
+          <span class="line-mask"><span>{w.title}</span></span>
+        </h2>
+        <div class="work__aside" data-reveal style="--reveal-delay: 180ms">
+          <p class="section-head__lead">{w.lead}</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="work__columns">
+      {[leftCards, rightCards].map((column, colIndex) => (
+        <div class:list={['work__col', `work__col--${colIndex === 0 ? 'left' : 'right'}`]}>
+          {column.map((card) => {
+            const href = routes.project(lang, card.slug as any);
+            return (
+              <article
+                class:list={['work-card', `work-card--${card.slug}`]}
+                data-reveal="fade"
+                style={`order:${orderMap[card.slug] ?? 1}`}
+              >
+                <a
+                  class="work-card__link"
+                  href={href}
+                  data-cursor="view"
+                  data-cursor-label={t.work.view}
+                  aria-label={`${card.title} — ${card.category}. ${t.work.detail}`}
+                >
+                  <div class="work-card__head">
+                    <span class="work-card__index">({cards.indexOf(card) + 1 < 10 ? '0' : ''}{cards.indexOf(card) + 1})</span>
+                    <span class="work-card__badge"><i aria-hidden="true" />{w.notice}</span>
+                    <span class="work-card__cat">{card.category}</span>
+                  </div>
+
+                  <div class="work-card__media" data-tilt="1.7">
+                    <ProjectPreview slug={card.slug as any} />
+                  </div>
+
+                  <div class="work-card__meta">
+                    <div class="work-card__text">
+                      <h3 class="work-card__title display">{card.title}</h3>
+                      <p class="work-card__desc">{card.desc}</p>
+                    </div>
+                    <span class="work-card__more">
+                      <span>{w.detail}</span>
+                      <span class="work-card__more-icon" aria-hidden="true">
+                        <svg viewBox="0 0 12 12" fill="none"><path d="M2.2 9.8 9.8 2.2M3.6 2.2h6.2v6.2" stroke="currentColor" stroke-width="1.3" /></svg>
+                      </span>
+                    </span>
+                  </div>
+                </a>
+              </article>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+
+    <div class="work__foot" data-reveal="fade">
+      <span class="work__foot-label">* NOTE</span>
+      <p class="work__footnote">{w.footnote}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .work {
+    padding-top: clamp(3rem, 6vw, 5.5rem);
+    background: transparent;
+  }
+
+  .work__head .section-head__title {
+    max-width: 20ch;
+    font-size: clamp(2.7rem, 7.4vw, 7.6rem);
+    color: var(--ink);
+  }
+
+  .work__head .section-head__origin {
+    margin-bottom: clamp(0.8rem, 1.4vw, 1.1rem);
+  }
+
+  .work__aside {
+    max-width: 62ch;
+  }
+
+  .work__columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(1.1rem, 2.4vw, 2.4rem);
+  }
+
+  .work__col {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.1rem, 2.4vw, 2.4rem);
+    min-width: 0;
+  }
+
+  .work__col--right {
+    margin-top: clamp(2.6rem, 7vw, 7.4rem);
+  }
+
+  .work-card {
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--r-xl);
+    background: var(--card);
+    color: #f3efe8;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    transition:
+      transform 0.7s var(--ease),
+      box-shadow 0.7s var(--ease);
+  }
+
+  .work-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 46px 90px -40px rgba(18, 14, 9, 0.62), 0 2px 6px rgba(18, 14, 9, 0.08);
+  }
+
+  .work-card__link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: clamp(0.8rem, 1.3vw, 1.1rem);
+  }
+
+  .work-card__head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.7rem;
+    padding: 0.2rem 0.35rem 0.95rem;
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #938d84;
+  }
+
+  .work-card__index {
+    color: var(--accent);
+  }
+
+  .work-card__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.34rem 0.62rem;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 0.5rem;
+    line-height: 1;
+    color: #dcd6cd;
+  }
+
+  .work-card__badge i {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .work-card__cat {
+    margin-left: auto;
+    color: #938d84;
+  }
+
+  .work-card__media {
+    position: relative;
+    aspect-ratio: 16 / 11;
+    border-radius: calc(var(--r-xl) - 12px);
+    overflow: hidden;
+    background: #141210;
+    isolation: isolate;
+    transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.5s var(--ease);
+  }
+
+  .work-card--automotive .work-card__media,
+  .work-card--ai-voice .work-card__media {
+    aspect-ratio: 4 / 4.7;
+  }
+
+  .work-card__meta {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: clamp(1rem, 1.6vw, 1.35rem) 0.45rem 0.45rem;
+  }
+
+  .work-card__text {
+    min-width: 0;
+  }
+
+  .work-card__title {
+    font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+  }
+
+  .work-card__desc {
+    max-width: 40ch;
+    margin-top: 0.55rem;
+    font-size: 0.87rem;
+    line-height: 1.56;
+    color: #a8a299;
+  }
+
+  .work-card__more {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding-bottom: 0.1rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+
+  .work-card__more-icon {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    transition:
+      background-color 0.4s ease,
+      border-color 0.4s ease,
+      color 0.4s ease,
+      transform 0.5s var(--ease);
+  }
+
+  .work-card__more-icon svg {
+    width: 0.64rem;
+    height: 0.64rem;
+  }
+
+  .work-card__link:hover .work-card__more-icon,
+  .work-card__link:focus-visible .work-card__more-icon {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    transform: translate3d(2px, -2px, 0);
+  }
+
+  .work__foot {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-top: clamp(2.4rem, 4vw, 3.8rem);
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .work__foot-label {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    color: var(--accent-deep);
+  }
+
+  .work__footnote {
+    max-width: 78ch;
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  @media (max-width: 960px) {
+    .work__columns {
+      grid-template-columns: 1fr;
+    }
+
+    .work__col--right {
+      margin-top: 0;
+    }
+
+    .work-card--automotive .work-card__media,
+    .work-card--ai-voice .work-card__media {
+      aspect-ratio: 16 / 11;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .work-card__meta {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.9rem;
+    }
+  }
+</style>
