@@ -26,7 +26,11 @@ interface ContactI18n {
 interface KernConfigShape {
   contactEndpoint?: string;
   contactEmail?: string;
+  /** Web3Forms access key — when set, inquiries are e-mailed via Web3Forms. */
+  web3formsKey?: string;
 }
+
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
 type FieldName = 'name' | 'company' | 'email' | 'phone' | 'projectType' | 'budget' | 'message' | 'consent';
 
@@ -201,13 +205,42 @@ function setupContactForm(form: HTMLFormElement): void {
     };
   };
 
-  const buildMailto = (): string => {
+  const cs = i18n.lang === 'cs';
+
+  const readable = () => {
     const v = currentValues();
-    const email = (getRuntimeConfig().contactEmail ?? 'contact@mdkern.com').trim();
-    const projectText = projectSelect?.selectedOptions[0]?.textContent ?? v.projectType;
     const budgetSelect = fieldEl('budget') as HTMLSelectElement | null;
-    const budgetText = budgetSelect?.selectedOptions[0]?.textContent ?? v.budget;
-    const subject = `MD KERN® — ${i18n.lang === 'cs' ? 'Poptávka projektu' : 'Project inquiry'}: ${v.name}${v.company ? ` (${v.company})` : ''}`;
+    return {
+      v,
+      projectText: (projectSelect?.selectedOptions[0]?.textContent ?? v.projectType).trim(),
+      budgetText: (budgetSelect?.selectedOptions[0]?.textContent ?? v.budget).trim(),
+      subject: `MD KERN® — ${cs ? 'Poptávka projektu' : 'Project inquiry'}: ${v.name}${v.company ? ` (${v.company})` : ''}`,
+    };
+  };
+
+  // Payload for Web3Forms: the labelled fields appear as-is in the e-mail.
+  const buildWeb3FormsPayload = (accessKey: string): Record<string, string> => {
+    const { v, projectText, budgetText, subject } = readable();
+    return {
+      access_key: accessKey,
+      subject,
+      from_name: 'Web MD KERN',
+      replyto: v.email,
+      botcheck: '',
+      [cs ? 'Jméno' : 'Name']: v.name,
+      [cs ? 'Firma' : 'Company']: v.company,
+      'E-mail': v.email,
+      [cs ? 'Telefon' : 'Phone']: v.phone || '—',
+      [cs ? 'Typ projektu' : 'Project type']: projectText,
+      [cs ? 'Rozpočet' : 'Budget']: budgetText,
+      [cs ? 'Popis projektu' : 'Project description']: v.message,
+      [cs ? 'Jazyk webu' : 'Site language']: i18n.lang.toUpperCase(),
+    };
+  };
+
+  const buildMailto = (): string => {
+    const { v, projectText, budgetText, subject } = readable();
+    const email = (getRuntimeConfig().contactEmail ?? 'contact@mdkern.com').trim();
     const lines = [
       `${i18n.lang === 'cs' ? 'Jméno' : 'Name'}: ${v.name}`,
       `${i18n.lang === 'cs' ? 'Firma' : 'Company'}: ${v.company}`,
@@ -277,7 +310,9 @@ function setupContactForm(form: HTMLFormElement): void {
 
     const v = currentValues();
     const config = getRuntimeConfig();
-    const endpoint = (config.contactEndpoint ?? '').trim();
+    const web3formsKey = (config.web3formsKey ?? '').trim();
+    const useWeb3Forms = web3formsKey !== '';
+    const endpoint = useWeb3Forms ? WEB3FORMS_ENDPOINT : (config.contactEndpoint ?? '').trim();
 
     if (!endpoint) {
       showStatus('error', i18n.status.errorTitle, i18n.status.notConfigured, {
@@ -287,12 +322,14 @@ function setupContactForm(form: HTMLFormElement): void {
       return;
     }
 
-    const payload = {
-      ...v,
-      consent: true,
-      website: '',
-      lang: i18n.lang,
-    };
+    const payload = useWeb3Forms
+      ? buildWeb3FormsPayload(web3formsKey)
+      : {
+          ...v,
+          consent: true,
+          website: '',
+          lang: i18n.lang,
+        };
 
     sending = true;
     submitBtn.disabled = true;
@@ -312,14 +349,15 @@ function setupContactForm(form: HTMLFormElement): void {
       });
       window.clearTimeout(timeout);
 
-      let data: { ok?: boolean; code?: string } | null = null;
+      // server.mjs answers { ok: true }, Web3Forms answers { success: true }.
+      let data: { ok?: boolean; success?: boolean; code?: string } | null = null;
       try {
-        data = (await response.json()) as { ok?: boolean; code?: string };
+        data = (await response.json()) as { ok?: boolean; success?: boolean; code?: string };
       } catch {
         data = null;
       }
 
-      if (response.ok && data?.ok === true) {
+      if (response.ok && (data?.ok === true || data?.success === true)) {
         showStatus('success', i18n.status.successTitle, i18n.status.successText);
         form.reset();
         FIELD_ORDER.forEach((name) => setError(name, null));

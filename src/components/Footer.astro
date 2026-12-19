@@ -1,6 +1,7 @@
 ---
 import { copy } from '@/data/i18n';
 import { contactHref, routes, sectionHref, type Lang } from '@/data/routes';
+import BrandLogo from './BrandLogo.astro';
 
 interface Props {
   lang: Lang;
@@ -34,7 +35,7 @@ const serviceLinks = [
     <div class="site-footer__lead">
       <div class="site-footer__brand">
         <a class="site-footer__logo" href={logoTarget} aria-label={`MD KERN® — ${t.nav.home}`}>
-          MD KERN<sup>®</sup>
+          <BrandLogo class="site-footer__logo-mark" />
         </a>
         <p class="site-footer__statement">{t.footer.statement}</p>
       </div>
@@ -77,12 +78,6 @@ const serviceLinks = [
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21.5 16.9v2.6a1.8 1.8 0 0 1-2 1.8 18 18 0 0 1-7.8-2.8 17.6 17.6 0 0 1-5.4-5.4A18 18 0 0 1 3.5 5.4a1.8 1.8 0 0 1 1.8-2h2.6a1.8 1.8 0 0 1 1.8 1.5c.1.9.4 1.7.7 2.5a1.8 1.8 0 0 1-.4 1.9l-1.1 1.1a14.4 14.4 0 0 0 5.4 5.4l1.1-1.1a1.8 1.8 0 0 1 1.9-.4c.8.3 1.6.6 2.5.7a1.8 1.8 0 0 1 1.7 1.9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /></svg>
           <span data-config-phone>+420 721 333 175</span>
         </a>
-
-        <h2 class="site-footer__heading site-footer__heading--social">{t.footer.socialLabel}</h2>
-        <div class="site-footer__socials">
-          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" data-config-social="instagram">Instagram <span aria-hidden="true">↗</span></a>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" data-config-social="linkedin">LinkedIn <span aria-hidden="true">↗</span></a>
-        </div>
       </div>
     </div>
 
@@ -91,7 +86,9 @@ const serviceLinks = [
       <p class="site-footer__note">{t.footer.conceptNote}</p>
       <div class="site-footer__legal">
         <a href={routes.privacy[lang]}>{t.footer.privacy}</a>
-        <a href={routes.terms[lang]}>{t.footer.terms}</a>
+        {/* Terms & Conditions hidden until there is a trade licence (IČO) to put in them.
+            To restore: <a href={routes.terms[lang]}>{t.footer.terms}</a>, drop `noindex` on
+            both terms pages and the terms filter in astro.config.mjs. */}
         <button type="button" class="site-footer__top" data-back-to-top>
           <span>{t.footer.backToTop}</span>
           <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 10V2M2.2 5.8 6 2l3.8 3.8" stroke="currentColor" stroke-width="1.3" /></svg>
@@ -102,7 +99,7 @@ const serviceLinks = [
 
   <div class="site-footer__mega" aria-hidden="true">
     <div class="wrap">
-      <span class="site-footer__wordmark">MD KERN<sup>®</sup></span>
+      <BrandLogo class="site-footer__wordmark" />
     </div>
   </div>
 </footer>
@@ -149,43 +146,30 @@ const serviceLinks = [
 
   .site-footer__logo {
     display: inline-flex;
-    align-items: flex-start;
+    align-items: center;
     margin-bottom: clamp(1.4rem, 2.6vw, 2.1rem);
-    padding: 0.62rem 1.05rem 0.58rem;
+    padding: 0.62rem 1.05rem;
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: var(--r-pill);
-    background: rgba(255, 255, 255, 0.06);
-    font-family: var(--font-display);
-    font-size: 1.12rem;
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.045em;
-    color: #ffffff;
-    transition:
-      background-color 0.35s ease,
-      border-color 0.35s ease,
-      color 0.35s ease;
+    background: rgba(255, 255, 255, 0.04);
+    transition: border-color 0.35s ease;
   }
 
-  .site-footer__logo:hover {
-    border-color: var(--accent);
-    background: var(--accent);
-    color: var(--accent-ink);
+  .site-footer__logo :global(.site-footer__logo-mark) {
+    font-size: 1.5rem;
+    margin: -0.2rem -0.15rem;
   }
 
-  .site-footer__logo sup {
-    margin-left: 0.14em;
-    margin-top: -0.06em;
-    font-family: var(--font-body);
-    font-size: 0.42em;
-    font-weight: 700;
-    color: var(--accent);
-    transition: color 0.35s ease;
+  .site-footer__logo:hover,
+  .site-footer__logo:focus-visible {
+    border-color: rgba(255, 255, 255, 0.34);
   }
 
-  .site-footer__logo:hover sup {
-    color: inherit;
+  .site-footer__logo:hover :global(.site-footer__logo-mark),
+  .site-footer__logo:focus-visible :global(.site-footer__logo-mark) {
+    filter: brightness(1.15) drop-shadow(0 0 4px rgba(255, 255, 255, 0.45));
   }
+
 
   .site-footer__statement {
     max-width: 26ch;
@@ -274,6 +258,13 @@ const serviceLinks = [
   .site-footer__link:hover::before,
   .site-footer__link:focus-visible::before {
     opacity: 1;
+  }
+
+  /* Stack e-mail and phone on their own lines. */
+  .site-footer__col--contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .site-footer__email {
@@ -452,32 +443,18 @@ const serviceLinks = [
     user-select: none;
   }
 
-  .site-footer__wordmark {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 38.5vw;
-    font-weight: 800;
-    line-height: 0.72;
-    letter-spacing: -0.075em;
-    color: transparent;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.018) 88%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    white-space: nowrap;
-    transform: translate3d(-0.025em, 0.015em, 0);
+  /* Giant faded brand logo across the full width at the very bottom. */
+  .site-footer__mega :global(.site-footer__wordmark) {
+    height: auto;
+    padding-bottom: clamp(1.2rem, 3vw, 2.6rem);
+    opacity: 0.22;
+    -webkit-mask-image: linear-gradient(180deg, #000 10%, rgba(0, 0, 0, 0.25) 95%);
+    mask-image: linear-gradient(180deg, #000 10%, rgba(0, 0, 0, 0.25) 95%);
   }
 
-  .site-footer__wordmark sup {
-    position: relative;
-    top: -1.85em;
-    margin-left: 0.06em;
-    font-family: var(--font-body);
-    font-size: 0.085em;
-    font-weight: 700;
-    letter-spacing: 0;
-    vertical-align: baseline;
-    color: rgba(201, 162, 102, 0.55);
-    -webkit-text-fill-color: rgba(201, 162, 102, 0.55);
+  .site-footer__mega :global(.site-footer__wordmark img) {
+    width: 100%;
+    height: auto;
   }
 
   @media (max-width: 1000px) {
@@ -505,10 +482,6 @@ const serviceLinks = [
 
     .site-footer__legal {
       gap: 0.8rem 1.25rem;
-    }
-
-    .site-footer__wordmark {
-      font-size: 39vw;
     }
   }
 </style>

@@ -17,7 +17,9 @@ export default defineConfig({
   site,
   base,
   output: 'static',
-  integrations: [sitemap({ filter: (page) => !/\/404\/?$/.test(page) })],
+  // Terms & Conditions are kept out of the sitemap until they can be completed
+  // (no trade licence / IČO yet); the pages are also marked noindex.
+  integrations: [sitemap({ filter: (page) => !/\/404\/?$/.test(page) && !/\/(obchodni-podminky|en\/terms)\/?$/.test(page) })],
   build: {
     inlineStylesheets: 'auto',
   },

@@ -53,9 +53,11 @@ counterpart in the other language.
 
 ```
 public/
-  config.js            Runtime configuration (contact endpoint, e-mail, phone, social links)
+  config.js            Runtime configuration (Web3Forms key, contact endpoint, e-mail, phone)
   CNAME                GitHub Pages custom domain (mdkern.com)
-  favicon.svg  og-image.jpg
+  brand/               MD KERN logo (mdkern-logo.webp/.png, white on transparent)
+  favicon-32.png  apple-touch-icon.png  icon-192.png  icon-512.png   "MD" app icons
+  og-image.jpg         Social sharing preview (homepage hero, 1200 × 630)
   shots/               Desktop / mobile screenshots of the four concept sites
 scripts/
   screenshots.mjs      Playwright-core capture of concept screenshots + OG image

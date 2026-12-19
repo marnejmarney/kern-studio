@@ -18,6 +18,14 @@ export interface LegalDoc {
   sections: LegalSection[];
 }
 
+/**
+ * Who runs the site and controls the personal data (GDPR Art. 13).
+ * A private person for now — no trade licence, so no company ID (IČO) or
+ * registered office. Once a trade licence exists, add the IČO and address
+ * here and to both privacy sections (required by § 435 of the Civil Code).
+ */
+const CONTROLLER_NAME = 'Martin Polášek';
+
 const csPrivacy: LegalDoc = {
   title: 'Zásady ochrany osobních údajů',
   eyebrow: 'PRÁVNÍ INFORMACE',
@@ -25,16 +33,16 @@ const csPrivacy: LegalDoc = {
   description:
     'Jak MD KERN® nakládá s údaji, které odešlete prostřednictvím kontaktního formuláře nebo e-mailu. Zásady ochrany osobních údajů.',
   updatedLabel: 'Poslední aktualizace',
-  updatedValue: 'Doplňte datum před spuštěním',
+  updatedValue: '19. 12. 2026',
   intro:
-    'Tento dokument popisuje, jaké údaje o vás zpracováváme, když nás kontaktujete prostřednictvím webu, a jak s nimi nakládáme. Před spuštěním webu doplňte skutečné identifikační údaje správce.',
+    'Tento dokument popisuje, jaké údaje o vás zpracováváme, když nás kontaktujete prostřednictvím webu, a jak s nimi nakládáme.',
   notice:
-    'Šablona — před zveřejněním ji zkontrolujte s právníkem a doplňte údaje o správci (název, IČO, sídlo, kontakt).',
+    'Máte-li ke zpracování svých údajů jakýkoli dotaz, napište nám na contact@mdkern.com — odpovíme osobně.',
   sections: [
     {
       heading: '1. Správce osobních údajů',
       paragraphs: [
-        'Správcem osobních údajů je [Název společnosti], se sídlem [Sídlo], IČO [IČO], zapsaná v [Obchodní rejstřík]. Kontaktovat nás můžete na e-mailu contact@mdkern.com nebo telefonicky na +420 721 333 175.',
+        `Správcem osobních údajů je ${CONTROLLER_NAME}, fyzická osoba, která provozuje tento web pod označením MD KERN®. Kontaktovat mě můžete na e-mailu contact@mdkern.com nebo telefonicky na +420 721 333 175.`,
       ],
     },
     {
@@ -62,11 +70,23 @@ const csPrivacy: LegalDoc = {
     {
       heading: '5. Komu údaje předáváme',
       paragraphs: [
-        'Údaje nepředáváme třetím stranám pro marketingové účely. Může k nim mít přístup poskytovatel webhostingu, e-mailových služeb a účetnictví, vždy na základě smluvního vztahu a pouze v rozsahu nezbytném pro provoz.',
+        'Údaje nepředáváme třetím stranám pro marketingové účely. Přístup k nim mohou mít pouze tito zpracovatelé, a to jen v rozsahu nezbytném pro provoz:',
+      ],
+      bullets: [
+        'Web3Forms (web3forms.com) — služba, která údaje z kontaktního formuláře přijme a doručí nám je e-mailem,',
+        'GitHub Pages (GitHub, Inc.) — hosting tohoto webu,',
+        'poskytovatel naší e-mailové schránky, kam poptávky přicházejí,',
+        'případně poskytovatel účetních služeb, pokud z poptávky vznikne spolupráce.',
       ],
     },
     {
-      heading: '6. Vaše práva',
+      heading: '6. Předání mimo EU',
+      paragraphs: [
+        'Někteří z uvedených zpracovatelů mohou údaje zpracovávat i mimo Evropskou unii. V takovém případě k předání dochází pouze za podmínek stanovených v kapitole V GDPR.',
+      ],
+    },
+    {
+      heading: '7. Vaše práva',
       paragraphs: ['Ve vztahu ke svým osobním údajům máte právo:'],
       bullets: [
         'na přístup k údajům a jejich kopii,',
@@ -78,13 +98,13 @@ const csPrivacy: LegalDoc = {
       ],
     },
     {
-      heading: '7. Cookies a analytika',
+      heading: '8. Cookies a analytika',
       paragraphs: [
         'Web v základním nastavení nepoužívá marketingové ani profilovací cookies. Pokud v budoucnu nasadíme měření návštěvnosti, bude spuštěno pouze s vaším souhlasem a údaje budou v co největší míře anonymní.',
       ],
     },
     {
-      heading: '8. Kontakt',
+      heading: '9. Kontakt',
       paragraphs: [
         'S jakýmkoli dotazem ohledně zpracování osobních údajů se na nás můžete obrátit na contact@mdkern.com.',
       ],
@@ -174,16 +194,16 @@ const enPrivacy: LegalDoc = {
   description:
     'How MD KERN® handles the data you submit through the contact form or email. Privacy Policy.',
   updatedLabel: 'Last updated',
-  updatedValue: 'Add a date before launch',
+  updatedValue: '19 December 2026',
   intro:
-    'This document describes what data we process about you when you contact us through this website and how we handle it. Before launch, add the actual identification details of the controller.',
+    'This document describes what data we process about you when you contact us through this website and how we handle it.',
   notice:
-    'Template — review with a lawyer and add the controller details (company name, company ID, registered office, contact) before publishing.',
+    'If you have any question about how your data is processed, write to contact@mdkern.com — you will get a personal reply.',
   sections: [
     {
       heading: '1. Controller of personal data',
       paragraphs: [
-        'The controller of your personal data is [Company name], registered office [Registered office], company ID [Company ID], registered with [Commercial register]. You can contact us at contact@mdkern.com or by phone at +420 721 333 175.',
+        `The controller of your personal data is ${CONTROLLER_NAME}, a private individual who runs this website under the name MD KERN®. You can contact me at contact@mdkern.com or by phone at +420 721 333 175.`,
       ],
     },
     {
@@ -211,11 +231,23 @@ const enPrivacy: LegalDoc = {
     {
       heading: '5. Who we share data with',
       paragraphs: [
-        'We do not share data with third parties for marketing purposes. Our hosting, email and accounting providers may access it under a contractual relationship and only to the extent necessary for operation.',
+        'We do not share data with third parties for marketing purposes. Only the following processors may access it, and only to the extent necessary for operation:',
+      ],
+      bullets: [
+        'Web3Forms (web3forms.com) — the service that receives the contact form data and delivers it to us by email,',
+        'GitHub Pages (GitHub, Inc.) — hosting of this website,',
+        'the provider of our email inbox, where inquiries are delivered,',
+        'where applicable, our accounting provider if the inquiry leads to cooperation.',
       ],
     },
     {
-      heading: '6. Your rights',
+      heading: '6. Transfers outside the EU',
+      paragraphs: [
+        'Some of the processors listed above may process data outside the European Union. In that case, data is only transferred under the conditions set out in Chapter V of the GDPR.',
+      ],
+    },
+    {
+      heading: '7. Your rights',
       paragraphs: ['In relation to your personal data you have the right to:'],
       bullets: [
         'access your data and obtain a copy,',
@@ -227,13 +259,13 @@ const enPrivacy: LegalDoc = {
       ],
     },
     {
-      heading: '7. Cookies and analytics',
+      heading: '8. Cookies and analytics',
       paragraphs: [
         'By default, this website uses no marketing or profiling cookies. If we introduce analytics in the future, it will run only with your consent and the data will be anonymised as far as possible.',
       ],
     },
     {
-      heading: '8. Contact',
+      heading: '9. Contact',
       paragraphs: ['For any questions about the processing of personal data, contact us at contact@mdkern.com.'],
     },
   ],

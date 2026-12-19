@@ -1,6 +1,7 @@
 ---
 import { copy } from '@/data/i18n';
 import { contactHref, routes, sectionHref, type Lang } from '@/data/routes';
+import BrandLogo from './BrandLogo.astro';
 
 interface Props {
   lang: Lang;
@@ -33,7 +34,7 @@ const logoTarget = isHome ? '#home' : home;
 <header class="site-header" data-header>
   <div class="wrap site-header__inner">
     <a class="logo" href={logoTarget} aria-label={`MD KERN® — ${t.nav.home}`}>
-      <span>MD KERN</span><sup>®</sup>
+      <BrandLogo class="logo__mark" />
     </a>
 
     <nav class="nav-desktop" aria-label={t.nav.mainLabel}>
@@ -142,10 +143,6 @@ const logoTarget = isHome ? '#home' : home;
           <span aria-hidden="true">/</span>
           <a href={enPath} hreflang="en" lang="en" class:list={{ 'is-active': lang === 'en' }}>EN</a>
         </div>
-        <div class="mobile-menu__socials">
-          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" data-config-social="instagram">Instagram ↗</a>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" data-config-social="linkedin">LinkedIn ↗</a>
-        </div>
       </div>
     </div>
   </div>
@@ -177,9 +174,9 @@ const logoTarget = isHome ? '#home' : home;
 
   .logo {
     display: inline-flex;
-    align-items: flex-start;
+    align-items: center;
     flex: none;
-    padding: 0.68rem 1.05rem 0.62rem;
+    padding: 0.72rem 1.05rem;
     border: 1px solid rgba(255, 244, 226, 0.14);
     border-radius: 16px;
     background: rgba(14, 13, 12, 0.86);
@@ -198,26 +195,21 @@ const logoTarget = isHome ? '#home' : home;
       transform 0.4s var(--ease);
   }
 
-  .logo:hover {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--accent-ink);
+  /* Glass-outline wordmark: stays dark on hover, the outline glows brighter. */
+  .logo:hover,
+  .logo:focus-visible {
+    border-color: rgba(255, 255, 255, 0.32);
     transform: translateY(-1px);
   }
 
-  .logo sup {
-    margin-left: 0.12em;
-    margin-top: -0.08em;
-    font-family: var(--font-body);
-    font-size: 0.44em;
-    font-weight: 700;
-    letter-spacing: 0;
-    color: var(--accent);
-    transition: color 0.35s ease;
+  .logo :global(.logo__mark) {
+    font-size: 1.5rem;
+    margin: -0.2rem -0.15rem;
   }
 
-  .logo:hover sup {
-    color: inherit;
+  .logo:hover :global(.logo__mark),
+  .logo:focus-visible :global(.logo__mark) {
+    filter: brightness(1.15) drop-shadow(0 0 4px rgba(255, 255, 255, 0.45));
   }
 
   .nav-desktop ul {
