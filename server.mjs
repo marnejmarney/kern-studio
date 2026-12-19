@@ -1,5 +1,5 @@
 /**
- * KERN® — production server (static site + contact endpoint)
+ * MD KERN® — production server (static site + contact endpoint)
  * ---------------------------------------------------------------------------
  * Serves the built `dist/` folder and exposes POST /api/contact.
  *
@@ -59,7 +59,7 @@ const BUDGETS = ['under-500', '500-1000', '1000-3000', '3000-5000', '5000-plus']
 
 const MESSAGES = {
   cs: {
-    subject: (name, company) => `KERN® — Poptávka projektu: ${name}${company ? ` (${company})` : ''}`,
+    subject: (name, company) => `MD KERN® — Poptávka projektu: ${name}${company ? ` (${company})` : ''}`,
     projectTypes: {
       'new-website': 'Nový web na míru',
       redesign: 'Redesign existujícího webu',
@@ -102,7 +102,7 @@ const MESSAGES = {
     tooLarge: 'Zpráva je příliš dlouhá.',
   },
   en: {
-    subject: (name, company) => `KERN® — Project inquiry: ${name}${company ? ` (${company})` : ''}`,
+    subject: (name, company) => `MD KERN® — Project inquiry: ${name}${company ? ` (${company})` : ''}`,
     projectTypes: {
       'new-website': 'New custom website',
       redesign: 'Redesign of an existing website',
@@ -278,7 +278,7 @@ app.post('/api/contact', async (req, res) => {
       `${t.fields.message}:`,
       values.message,
       '',
-      `— ${lang === 'en' ? 'Sent from the KERN® website contact form' : 'Odesláno z kontaktního formuláře na webu KERN®'}`,
+      `— ${lang === 'en' ? 'Sent from the MD KERN® website contact form' : 'Odesláno z kontaktního formuláře na webu MD KERN®'}`,
     ]
       .filter((line, i, arr) => !(line === '' && arr[i - 1] === ''))
       .join('\n');
@@ -341,7 +341,7 @@ app.use((req, res) => {
 
 const server = app.listen(PORT, () => {
   const configured = Boolean(smtpConfig());
-  console.log(`KERN® server running at http://localhost:${PORT}`);
+  console.log(`MD KERN® server running at http://localhost:${PORT}`);
   console.log(`Contact endpoint: ${configured ? 'SMTP configured' : 'SMTP NOT configured — submissions return an honest 503'}`);
 });
 

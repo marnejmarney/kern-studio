@@ -22,7 +22,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': `${SITE_URL}/#website`,
-    name: 'KERN®',
+    name: 'MD KERN®',
     url: absoluteUrl(routes.home.cs),
     description: t.meta.homeDescription,
     inLanguage: ['cs', 'en'],
@@ -32,8 +32,8 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
     '@id': `${SITE_URL}/#organization`,
-    name: 'KERN®',
-    alternateName: 'KERN Digital Studio',
+    name: 'MD KERN®',
+    alternateName: 'MD KERN Digital Studio',
     url: absoluteUrl(routes.home.cs),
     description: t.meta.homeDescription,
     slogan: "We build what's next.",
@@ -66,7 +66,7 @@ const jsonLd = [
   jsonLd={jsonLd}
 >
   <Hero lang={lang} />
-  <Marquee items={t.ticker} label="KERN® — services" />
+  <Marquee items={t.ticker} label="MD KERN® — services" />
   <Services lang={lang} />
   <Work lang={lang} />
   <Systems lang={lang} />

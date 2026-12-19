@@ -1,11 +1,11 @@
-# KERN® — WE BUILD WHAT'S NEXT.
+# MD KERN® — WE BUILD WHAT'S NEXT.
 
 Premium digital studio website (Czech + English) with a warm editorial visual language — a light
 warm-grey canvas, deep charcoal cards, a champagne-gold accent and full-colour photography — built
 as a static multi-page site with **Astro 7**, vanilla TypeScript and a small **Express** server for
 the contact form.
 
-> Everything in the portfolio (NOIR, VANTA, FORMA and KERN VOICE) is a **concept / demo**, clearly
+> Everything in the portfolio (NOIR, VANTA, FORMA and MD KERN VOICE) is a **concept / demo**, clearly
 > labelled as such. No client history, testimonials, awards or real contact details are invented.
 
 ---
@@ -53,7 +53,8 @@ counterpart in the other language.
 
 ```
 public/
-  config.js            Runtime configuration (contact endpoint, e-mail, social links)
+  config.js            Runtime configuration (contact endpoint, e-mail, phone, social links)
+  CNAME                GitHub Pages custom domain (mdkern.com)
   favicon.svg  og-image.jpg
   shots/               Desktop / mobile screenshots of the four concept sites
 scripts/
@@ -64,7 +65,7 @@ src/
   components/          Homepage sections (Hero, Services, Work, Systems, DiamondStrip, AiSection,
                        AiDemo, WhyKern, Process, About, Contact, …), ProjectDetail, LegalPage,
                        BaseHead, Header, Footer
-  components/concepts/ Four self-contained concept sites (NOIR, VANTA, FORMA, KERN VOICE)
+  components/concepts/ Four self-contained concept sites (NOIR, VANTA, FORMA, MD KERN VOICE)
   data/                i18n.ts (all CS/EN copy), projects.ts (case studies), legal.ts, routes.ts
   layouts/             BaseLayout (main site), ConceptLayout (standalone concepts)
   pages/               Routes (see table above), plus robots.txt.ts and site.webmanifest.ts
@@ -75,7 +76,7 @@ src/
 ### Business systems section
 
 The homepage includes a **Firemní systémy / Business systems** section (after Work) that presents
-KERN's custom internal software capability: an illustrative dark dashboard preview ("KERN OS",
+MD KERN's custom internal software capability: an illustrative dark dashboard preview ("MD KERN OS",
 clearly labelled as sample data, not client data) and an 11-module grid — Overview, Service,
 Attendance, Assets, AI assistant, Revit agent, Tasks & maintenance, Documents, Customers,
 Employees and Company server. Its CTA prefills the contact form with the *Internal system /
@@ -89,7 +90,7 @@ The main site uses a warm editorial palette: light warm-grey canvas `#D5D2CD`, n
 sentence-case headings with dark rounded cards, pill navigation, translucent glass forms and a
 soft-glow hero. Display type is Inter Tight (variable), body text Manrope, labels JetBrains Mono.
 The concept sites keep their own identity on top of the same warm palette — NOIR (dark + cream
-serif), VANTA (dark + red accents), FORMA (light paper editorial) and KERN VOICE (charcoal + gold).
+serif), VANTA (dark + red accents), FORMA (light paper editorial) and MD KERN VOICE (charcoal + gold).
 Cormorant Garamond (NOIR) and Newsreader (FORMA) are added there. Fonts are self-hosted through
 Fontsource — no third-party font requests.
 
@@ -106,13 +107,17 @@ Fontsource — no third-party font requests.
 
 ## Configuration before launch
 
-1. **Production domain** — edit `site` in `astro.config.mjs` (used for canonical URLs, `hreflang`,
-   Open Graph, JSON-LD and `sitemap-index.xml`). The placeholder is `https://kern.studio`; the
-   `SITE_URL` and `BASE_PATH` environment variables override it at build time (used by GitHub Pages).
+1. **Production domain** — `site` in `astro.config.mjs` is `https://mdkern.com` (used for canonical
+   URLs, `hreflang`, Open Graph, JSON-LD and `sitemap-index.xml`). `SITE_URL` and `BASE_PATH` are
+   optional build-time overrides (e.g. for a sub-path preview).
 2. **Runtime config** — edit `public/config.js` (no rebuild needed):
    - `contactEndpoint` — `"/api/contact"` for the bundled server, any HTTPS JSON endpoint, or `""`
-     to disable sending.
-   - `contactEmail`, `instagramUrl`, `linkedinUrl` — placeholders that must be replaced.
+     to disable sending. On static GitHub Pages hosts (`*.github.io` and `mdkern.com`) it is
+     automatically treated as empty so the form stays honest.
+   - `contactEmail` (`contact@mdkern.com`) and `contactPhone` (`+420 721 333 175`) — the published
+     contact details, rendered in the contact section, footer and mobile menu.
+   - `instagramUrl`, `linkedinUrl` — still generic platform URLs and should be replaced with the
+     studio's real profile URLs.
 3. **Contact delivery** — copy `.env.example` to `.env` and fill in `CONTACT_TO`, `CONTACT_FROM`
    and the SMTP settings (`SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`).
 4. **Legal pages** — `/ochrana-osobnich-udaju/`, `/en/privacy/`, `/obchodni-podminky/` and
@@ -141,23 +146,38 @@ npm start            # http://localhost:4321 — dist/ + /api/contact
 `server.mjs` can be deployed to any Node.js host; or set `contactEndpoint` to a serverless /
 third-party form endpoint and deploy `dist/` as pure static files.
 
-### GitHub Pages demo
+### GitHub Pages deployment — mdkern.com
 
 Every push to `main` (or a manual **Actions → Deploy to GitHub Pages → Run workflow**) builds and
-publishes the static site via `.github/workflows/deploy.yml`:
+publishes the static site via `.github/workflows/deploy.yml` to GitHub Pages, served on the custom
+domain **https://mdkern.com** (Czech `/`, English `/en/`).
 
-**https://marnejmarney.github.io/kern-studio/**
+- `public/CNAME` contains `mdkern.com`; the GitHub Pages custom domain is
+  `mdkern.com` (Settings → Pages → Custom domain) and HTTPS is enforced once the certificate is
+  issued.
+- The workflow builds with `SITE_URL=https://mdkern.com` at the root path. `BASE_PATH` remains
+  available as an optional build-time override for sub-path previews; `routes.ts` prefixes internal
+  routes and assets with it, and `robots.txt` / `site.webmanifest` are generated as endpoints so
+  they follow it too.
+- **DNS** for `mdkern.com` must point at GitHub Pages (replace any registrar parking / Squarespace
+  records):
 
-- The workflow builds with `SITE_URL=https://marnejmarney.github.io` and `BASE_PATH=/kern-studio`.
-  Both are optional; without them `npm run build` targets `https://kern.studio` at the root, exactly
-  as before. `routes.ts` prefixes internal routes and assets with the base, and `robots.txt` /
-  `site.webmanifest` are generated as endpoints so they follow it too.
+  | Type | Host | Value |
+  | --- | --- | --- |
+  | `A` | `@` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+  | `AAAA` (optional) | `@` | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
+  | `CNAME` | `www` | `marnejmarney.github.io` |
+
+  Remove conflicting `A`/`AAAA`/`CNAME` records for `@` and `www` (e.g. Squarespace's
+  `198.185.159.*` / `198.49.23.*` and `ext-sq.squarespace.com`). The old project URL
+  `https://marnejmarney.github.io/kern-studio/` then redirects to `https://mdkern.com/`.
 - GitHub Pages is static-only, so `server.mjs` and `/api/contact` are not available there.
-  `public/config.js` detects a `*.github.io` hostname and leaves `contactEndpoint` empty: the form
-  still validates and then honestly says delivery is not configured, offering a prefilled `mailto:`
-  fallback. No message is sent and no success is faked.
-- To launch on your own domain instead, point the host at `dist/` and either run `server.mjs` or set
-  a real `contactEndpoint` in `public/config.js`.
+  `public/config.js` detects both `*.github.io` and `mdkern.com` hostnames and leaves
+  `contactEndpoint` empty: the form still validates and then honestly says delivery is not
+  configured, offering a prefilled `mailto:` fallback to `contact@mdkern.com`. No success is faked.
+- To handle real form delivery, either set a working `contactEndpoint` (e.g. a form service) or
+  host `dist/` together with `server.mjs` on a Node.js host and adjust the hostname check in
+  `public/config.js`.
 
 ---
 
@@ -168,11 +188,11 @@ publishes the static site via `.github/workflows/deploy.yml`:
 | **NOIR** — fine dining restaurant | `/koncepty/restaurant/` | Menu with tabs, gallery lightbox, demo reservation form |
 | **VANTA** — premium auto atelier | `/koncepty/automotive/` | Services, package pricing, gallery, demo booking enquiry |
 | **FORMA** — private real estate | `/koncepty/real-estate/` | Light editorial design, search + type filters, `<dialog>` property detail with gallery, demo enquiry |
-| **KERN VOICE** — AI telephone operator | `/koncepty/ai-voice/` | Interface concept with a prepared call simulation, waveform, transcript, scenarios and an explicit "what it is not" section |
+| **MD KERN VOICE** — AI telephone operator | `/koncepty/ai-voice/` | Interface concept with a prepared call simulation, waveform, transcript, scenarios and an explicit "what it is not" section |
 
 - Concept names, people, prices, addresses, availability and contact details are **illustrative**.
 - Concept forms never send or store anything. They show a clearly labelled preview of a confirmation.
-- KERN VOICE is a **simulation** — no live AI model or telephone line is connected.
+- MD KERN VOICE is a **simulation** — no live AI model or telephone line is connected.
 - The same four projects are presented on the homepage and each has a case study at
   `/projekty/<slug>/` (`/en/projects/<slug>/`) covering overview, design concept, key features,
   live link, desktop/mobile mockups and technology.

@@ -3,8 +3,8 @@ import { withBase } from '@/data/routes';
 
 export const GET: APIRoute = () => {
   const manifest = {
-    name: 'KERN® — Digital Studio',
-    short_name: 'KERN®',
+    name: 'MD KERN® — Digital Studio',
+    short_name: 'MD KERN®',
     description: 'We build what’s next. Premium web design, development and AI automation.',
     start_url: withBase('/'),
     scope: withBase('/'),

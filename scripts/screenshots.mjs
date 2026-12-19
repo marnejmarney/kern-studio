@@ -1,5 +1,5 @@
 ﻿/**
- * KERN® — capture concept screenshots + Open Graph image
+ * MD KERN® — capture concept screenshots + Open Graph image
  * ---------------------------------------------------------------------------
  * Usage:  npm run build && npm run shots
  *

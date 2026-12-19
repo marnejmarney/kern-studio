@@ -9,6 +9,12 @@ interface Props {
 const { lang } = Astro.props;
 const t = copy[lang];
 const h = t.hero;
+// Rotating "scroll" ring: repeat the label as many times as fits the circle
+// (r = 36 → ~226 units, ~37 mono characters) and stretch it to close the loop
+// exactly, so the text never overlaps itself in any language.
+const scrollUnit = `${h.scroll} • `;
+const scrollRing = scrollUnit.repeat(Math.max(1, Math.round(37 / scrollUnit.length)));
+const scrollPathLength = 225;
 const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 9.8 9.8 2.2M3.6 2.2h6.2v6.2" stroke="currentColor" stroke-width="1.3"/></svg>`;
 ---
 
@@ -64,7 +70,7 @@ const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="
               <path id="hero-scroll-path" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
             </defs>
             <text>
-              <textPath href="#hero-scroll-path" startOffset="0">{`${h.scroll} • `.repeat(lang === 'cs' ? 4 : 3)}</textPath>
+              <textPath href="#hero-scroll-path" startOffset="0" textLength={scrollPathLength} lengthAdjust="spacing">{scrollRing}</textPath>
             </text>
           </svg>
           <span class="hero__scroll-arrow">

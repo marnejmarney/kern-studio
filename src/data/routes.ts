@@ -1,11 +1,12 @@
 export type Lang = 'cs' | 'en';
 export type ProjectSlug = 'restaurant' | 'automotive' | 'real-estate' | 'ai-voice';
 
-// NOTE: Replace with the production domain before launch (or set SITE_URL at build time).
-export const SITE_URL = (import.meta.env.SITE || 'https://kern.studio').replace(/\/+$/, '');
+// Production domain (override at build time with SITE_URL if needed).
+export const SITE_URL = (import.meta.env.SITE || 'https://mdkern.com').replace(/\/+$/, '');
 
-// The site can be served from a sub-path (e.g. GitHub Pages project sites at /kern-studio/).
-// `BASE` is "" at the root and "/kern-studio" for the Pages demo.
+// The site is served from the root on https://mdkern.com. A sub-path can still
+// be configured (e.g. `BASE_PATH=/kern-studio` for a project-page preview).
+// `BASE` is "" at the root and "/kern-studio" for such a preview.
 const rawBase = import.meta.env.BASE_URL || '/';
 export const BASE = rawBase === '/' ? '' : rawBase.replace(/\/+$/, '');
 

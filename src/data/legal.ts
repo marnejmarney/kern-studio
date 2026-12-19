@@ -21,9 +21,9 @@ export interface LegalDoc {
 const csPrivacy: LegalDoc = {
   title: 'Zásady ochrany osobních údajů',
   eyebrow: 'PRÁVNÍ INFORMACE',
-  metaTitle: 'Zásady ochrany osobních údajů | KERN®',
+  metaTitle: 'Zásady ochrany osobních údajů | MD KERN®',
   description:
-    'Jak KERN® nakládá s údaji, které odešlete prostřednictvím kontaktního formuláře nebo e-mailu. Zásady ochrany osobních údajů.',
+    'Jak MD KERN® nakládá s údaji, které odešlete prostřednictvím kontaktního formuláře nebo e-mailu. Zásady ochrany osobních údajů.',
   updatedLabel: 'Poslední aktualizace',
   updatedValue: 'Doplňte datum před spuštěním',
   intro:
@@ -34,7 +34,7 @@ const csPrivacy: LegalDoc = {
     {
       heading: '1. Správce osobních údajů',
       paragraphs: [
-        'Správcem osobních údajů je [Název společnosti], se sídlem [Sídlo], IČO [IČO], zapsaná v [Obchodní rejstřík]. Kontaktovat nás můžete na e-mailu [E-mail] nebo telefonicky na [Telefon].',
+        'Správcem osobních údajů je [Název společnosti], se sídlem [Sídlo], IČO [IČO], zapsaná v [Obchodní rejstřík]. Kontaktovat nás můžete na e-mailu contact@mdkern.com nebo telefonicky na +420 721 333 175.',
       ],
     },
     {
@@ -86,7 +86,7 @@ const csPrivacy: LegalDoc = {
     {
       heading: '8. Kontakt',
       paragraphs: [
-        'S jakýmkoli dotazem ohledně zpracování osobních údajů se na nás můžete obrátit na [E-mail].',
+        'S jakýmkoli dotazem ohledně zpracování osobních údajů se na nás můžete obrátit na contact@mdkern.com.',
       ],
     },
   ],
@@ -95,13 +95,13 @@ const csPrivacy: LegalDoc = {
 const csTerms: LegalDoc = {
   title: 'Obchodní podmínky',
   eyebrow: 'PRÁVNÍ INFORMACE',
-  metaTitle: 'Obchodní podmínky | KERN®',
+  metaTitle: 'Obchodní podmínky | MD KERN®',
   description:
-    'Základní podmínky spolupráce na tvorbě webových stránek, designu a AI automatizací. Obchodní podmínky studia KERN®.',
+    'Základní podmínky spolupráce na tvorbě webových stránek, designu a AI automatizací. Obchodní podmínky studia MD KERN®.',
   updatedLabel: 'Platnost od',
   updatedValue: 'Doplňte datum před spuštěním',
   intro:
-    'Tyto obchodní podmínky upravují spolupráci mezi studiem KERN® a objednatelem při tvorbě webových stránek, designu a souvisejících digitálních řešení. Před spuštěním webu je doplňte o skutečné údaje.',
+    'Tyto obchodní podmínky upravují spolupráci mezi studiem MD KERN® a objednatelem při tvorbě webových stránek, designu a souvisejících digitálních řešení. Před spuštěním webu je doplňte o skutečné údaje.',
   notice:
     'Šablona — před zveřejněním ji zkontrolujte s právníkem a doplňte identifikační údaje poskytovatele.',
   sections: [
@@ -120,11 +120,11 @@ const csTerms: LegalDoc = {
     {
       heading: '3. Ukázkové projekty',
       paragraphs: [
-        'Projekty označené jako koncept, demonstrace nebo ukázka (včetně NOIR, VANTA, FORMA a KERN VOICE) jsou ilustrativní díla vytvořená za účelem představení možností. Nejde o realizace pro klienty ani o nabídku konkrétních produktů.',
+        'Projekty označené jako koncept, demonstrace nebo ukázka (včetně NOIR, VANTA, FORMA a MD KERN VOICE) jsou ilustrativní díla vytvořená za účelem představení možností. Nejde o realizace pro klienty ani o nabídku konkrétních produktů.',
       ],
       bullets: [
         'Formuláře v konceptech jsou ukázkové a neodesílají ani neukládají data.',
-        'Simulace hovoru KERN VOICE není napojena na živý AI systém ani telefonní síť.',
+        'Simulace hovoru MD KERN VOICE není napojena na živý AI systém ani telefonní síť.',
         'Veškeré názvy, ceny, adresy a kontaktní údaje v konceptech jsou smyšlené.',
       ],
     },
@@ -170,9 +170,9 @@ const csTerms: LegalDoc = {
 const enPrivacy: LegalDoc = {
   title: 'Privacy Policy',
   eyebrow: 'LEGAL INFORMATION',
-  metaTitle: 'Privacy Policy | KERN®',
+  metaTitle: 'Privacy Policy | MD KERN®',
   description:
-    'How KERN® handles the data you submit through the contact form or email. Privacy Policy.',
+    'How MD KERN® handles the data you submit through the contact form or email. Privacy Policy.',
   updatedLabel: 'Last updated',
   updatedValue: 'Add a date before launch',
   intro:
@@ -183,7 +183,7 @@ const enPrivacy: LegalDoc = {
     {
       heading: '1. Controller of personal data',
       paragraphs: [
-        'The controller of your personal data is [Company name], registered office [Registered office], company ID [Company ID], registered with [Commercial register]. You can contact us at [Email] or by phone at [Phone].',
+        'The controller of your personal data is [Company name], registered office [Registered office], company ID [Company ID], registered with [Commercial register]. You can contact us at contact@mdkern.com or by phone at +420 721 333 175.',
       ],
     },
     {
@@ -234,7 +234,7 @@ const enPrivacy: LegalDoc = {
     },
     {
       heading: '8. Contact',
-      paragraphs: ['For any questions about the processing of personal data, contact us at [Email].'],
+      paragraphs: ['For any questions about the processing of personal data, contact us at contact@mdkern.com.'],
     },
   ],
 };
@@ -242,13 +242,13 @@ const enPrivacy: LegalDoc = {
 const enTerms: LegalDoc = {
   title: 'Terms & Conditions',
   eyebrow: 'LEGAL INFORMATION',
-  metaTitle: 'Terms & Conditions | KERN®',
+  metaTitle: 'Terms & Conditions | MD KERN®',
   description:
-    'Basic terms of cooperation for web design, development and AI automation. KERN® Terms & Conditions.',
+    'Basic terms of cooperation for web design, development and AI automation. MD KERN® Terms & Conditions.',
   updatedLabel: 'Effective from',
   updatedValue: 'Add a date before launch',
   intro:
-    'These Terms & Conditions govern cooperation between KERN® and the client on websites, design and related digital solutions. Add the actual provider details before launch.',
+    'These Terms & Conditions govern cooperation between MD KERN® and the client on websites, design and related digital solutions. Add the actual provider details before launch.',
   notice:
     'Template — review with a lawyer and add the provider’s identification details before publishing.',
   sections: [
@@ -267,11 +267,11 @@ const enTerms: LegalDoc = {
     {
       heading: '3. Demonstration projects',
       paragraphs: [
-        'Projects labelled as concepts, demonstrations or samples (including NOIR, VANTA, FORMA and KERN VOICE) are illustrative works created to present capabilities. They are not commissioned client work and do not offer specific products.',
+        'Projects labelled as concepts, demonstrations or samples (including NOIR, VANTA, FORMA and MD KERN VOICE) are illustrative works created to present capabilities. They are not commissioned client work and do not offer specific products.',
       ],
       bullets: [
         'Forms in the concepts are demos and do not send or store any data.',
-        'The KERN VOICE call simulation is not connected to a live AI system or telephone network.',
+        'The MD KERN VOICE call simulation is not connected to a live AI system or telephone network.',
         'All names, prices, addresses and contact details in the concepts are fictional.',
       ],
     },

@@ -1,5 +1,5 @@
 /**
- * KERN — contact form
+ * MD KERN — contact form
  * Client-side validation + honest delivery states.
  * Nothing is ever reported as sent unless the configured endpoint confirms it.
  */
@@ -203,11 +203,11 @@ function setupContactForm(form: HTMLFormElement): void {
 
   const buildMailto = (): string => {
     const v = currentValues();
-    const email = (getRuntimeConfig().contactEmail ?? 'hello@kern.studio').trim();
+    const email = (getRuntimeConfig().contactEmail ?? 'contact@mdkern.com').trim();
     const projectText = projectSelect?.selectedOptions[0]?.textContent ?? v.projectType;
     const budgetSelect = fieldEl('budget') as HTMLSelectElement | null;
     const budgetText = budgetSelect?.selectedOptions[0]?.textContent ?? v.budget;
-    const subject = `KERN® — ${i18n.lang === 'cs' ? 'Poptávka projektu' : 'Project inquiry'}: ${v.name}${v.company ? ` (${v.company})` : ''}`;
+    const subject = `MD KERN® — ${i18n.lang === 'cs' ? 'Poptávka projektu' : 'Project inquiry'}: ${v.name}${v.company ? ` (${v.company})` : ''}`;
     const lines = [
       `${i18n.lang === 'cs' ? 'Jméno' : 'Name'}: ${v.name}`,
       `${i18n.lang === 'cs' ? 'Firma' : 'Company'}: ${v.company}`,

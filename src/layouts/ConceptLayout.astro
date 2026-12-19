@@ -58,7 +58,7 @@ const barText =
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="KERN®" />
+    <meta property="og:site_name" content="MD KERN®" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={absoluteUrl(currentPath)} />
@@ -73,8 +73,8 @@ const barText =
     <div class="concept-bar" role="region" aria-label={barText.badge}>
       <div class="concept-bar__inner">
         <div class="concept-bar__left">
-          <a class="concept-bar__brand" href={routes.home[lang]} aria-label={`KERN® — ${lang === 'cs' ? 'domovská stránka' : 'home'}`}>
-            KERN<sup>®</sup>
+          <a class="concept-bar__brand" href={routes.home[lang]} aria-label={`MD KERN® — ${lang === 'cs' ? 'domovská stránka' : 'home'}`}>
+            MD KERN<sup>®</sup>
           </a>
           <span class="concept-bar__badge"><i aria-hidden="true"></i>{barText.badge}</span>
           <span class="concept-bar__note">{barText.note}</span>

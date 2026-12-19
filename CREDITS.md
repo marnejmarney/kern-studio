@@ -4,7 +4,7 @@
 
 | Font | Used for | Package |
 | --- | --- | --- |
-| Inter Tight Variable | Display / headings (main site, KERN VOICE) | `@fontsource-variable/inter-tight` |
+| Inter Tight Variable | Display / headings (main site, MD KERN VOICE) | `@fontsource-variable/inter-tight` |
 | Manrope Variable | Body text | `@fontsource-variable/manrope` |
 | JetBrains Mono Variable | Labels, navigation, meta | `@fontsource-variable/jetbrains-mono` |
 | Cormorant Garamond Variable | Display in the NOIR concept | `@fontsource-variable/cormorant-garamond` |
@@ -47,7 +47,7 @@ Unsplash License (https://unsplash.com/license). Source image URLs:
 
 - All icons, waveforms, mockup frames and the homepage hero wireframe are original inline SVG /
   Canvas / CSS drawn in this project.
-- `public/favicon.svg` is an original KERN® monogram.
+- `public/favicon.svg` is an original MD KERN® monogram.
 - `public/shots/*.webp` and `public/og-image.jpg` are screenshots of this project's own pages.
 
 ## Tooling
@@ -59,6 +59,6 @@ Unsplash License (https://unsplash.com/license). Source image URLs:
 
 ## Content
 
-All copy, concept names (NOIR, VANTA, FORMA, KERN VOICE), sample properties, menus, prices and
+All copy, concept names (NOIR, VANTA, FORMA, MD KERN VOICE), sample properties, menus, prices and
 illustrative people were written for this project. Any resemblance to real businesses is
 coincidental. Legal texts are templates and require legal review before launch.

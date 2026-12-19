@@ -1,5 +1,5 @@
 /**
- * KERN — hero generative geometry
+ * MD KERN — hero generative geometry
  * A slowly rotating light-sculpture knot rendered with Canvas 2D, softened by
  * CSS into an ambient hero glow. It tilts toward the pointer and respects
  * reduced-motion settings.

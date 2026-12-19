@@ -16,6 +16,7 @@ const navLinks = [
   { label: t.nav.home, href: sectionHref(lang, 'home') },
   { label: t.nav.services, href: sectionHref(lang, 'services') },
   { label: t.nav.work, href: sectionHref(lang, 'work') },
+  { label: t.nav.systems, href: sectionHref(lang, 'systems') },
   { label: t.nav.about, href: sectionHref(lang, 'about') },
   { label: t.nav.contact, href: contactHref(lang) },
 ];
@@ -32,8 +33,8 @@ const serviceLinks = [
   <div class="wrap">
     <div class="site-footer__lead">
       <div class="site-footer__brand">
-        <a class="site-footer__logo" href={logoTarget} aria-label={`KERN® — ${t.nav.home}`}>
-          KERN<sup>®</sup>
+        <a class="site-footer__logo" href={logoTarget} aria-label={`MD KERN® — ${t.nav.home}`}>
+          MD KERN<sup>®</sup>
         </a>
         <p class="site-footer__statement">{t.footer.statement}</p>
       </div>
@@ -68,11 +69,14 @@ const serviceLinks = [
 
       <div class="site-footer__col site-footer__col--contact">
         <h2 class="site-footer__heading">{t.footer.contactLabel}</h2>
-        <a class="site-footer__email" href="mailto:hello@kern.studio" data-config-email-link>
-          <span data-config-email>hello@kern.studio</span>
+        <a class="site-footer__email" href="mailto:contact@mdkern.com" data-config-email-link>
+          <span data-config-email>contact@mdkern.com</span>
           <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 9.8 9.8 2.2M3.6 2.2h6.2v6.2" stroke="currentColor" stroke-width="1.3" /></svg>
         </a>
-        <p class="site-footer__placeholder">{t.footer.emailPlaceholderNote}</p>
+        <a class="site-footer__phone" href="tel:+420721333175" data-config-phone-link>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21.5 16.9v2.6a1.8 1.8 0 0 1-2 1.8 18 18 0 0 1-7.8-2.8 17.6 17.6 0 0 1-5.4-5.4A18 18 0 0 1 3.5 5.4a1.8 1.8 0 0 1 1.8-2h2.6a1.8 1.8 0 0 1 1.8 1.5c.1.9.4 1.7.7 2.5a1.8 1.8 0 0 1-.4 1.9l-1.1 1.1a14.4 14.4 0 0 0 5.4 5.4l1.1-1.1a1.8 1.8 0 0 1 1.9-.4c.8.3 1.6.6 2.5.7a1.8 1.8 0 0 1 1.7 1.9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /></svg>
+          <span data-config-phone>+420 721 333 175</span>
+        </a>
 
         <h2 class="site-footer__heading site-footer__heading--social">{t.footer.socialLabel}</h2>
         <div class="site-footer__socials">
@@ -83,7 +87,7 @@ const serviceLinks = [
     </div>
 
     <div class="site-footer__bottom">
-      <p class="site-footer__copy">© {year} KERN®. {t.footer.rights}</p>
+      <p class="site-footer__copy">© {year} MD KERN®. {t.footer.rights}</p>
       <p class="site-footer__note">{t.footer.conceptNote}</p>
       <div class="site-footer__legal">
         <a href={routes.privacy[lang]}>{t.footer.privacy}</a>
@@ -98,7 +102,7 @@ const serviceLinks = [
 
   <div class="site-footer__mega" aria-hidden="true">
     <div class="wrap">
-      <span class="site-footer__wordmark">KERN<sup>®</sup></span>
+      <span class="site-footer__wordmark">MD KERN<sup>®</sup></span>
     </div>
   </div>
 </footer>
@@ -301,13 +305,34 @@ const serviceLinks = [
     height: 0.85rem;
   }
 
-  .site-footer__placeholder {
-    margin-top: 0.65rem;
-    font-family: var(--font-mono);
-    font-size: 0.55rem;
-    line-height: 1.5;
-    letter-spacing: 0.04em;
-    color: rgba(255, 255, 255, 0.36);
+  .site-footer__phone {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 0.5rem;
+    margin-top: 0.85rem;
+    padding-bottom: 0.2rem;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    color: #d9d3ca;
+    border-bottom: 1px solid transparent;
+    transition:
+      border-color 0.35s ease,
+      color 0.35s ease;
+  }
+
+  .site-footer__phone svg {
+    width: 0.95rem;
+    height: 0.95rem;
+    color: var(--accent);
+  }
+
+  .site-footer__phone:hover {
+    border-color: var(--accent);
+    color: #ffffff;
   }
 
   .site-footer__socials {

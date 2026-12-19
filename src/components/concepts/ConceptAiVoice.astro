@@ -12,7 +12,7 @@ const content = {
   cs: {
     nav: { demo: 'Demo', capabilities: 'Schopnosti', how: 'Jak to funguje', contact: 'Kontakt', cta: 'Chci asistenta', menuLabel: 'Hlavní navigace' },
     hero: {
-      kicker: 'KERN VOICE® — AI telefonní operátor',
+      kicker: 'MD KERN VOICE® — AI telefonní operátor',
       line1: 'Váš další',
       line2: 'zaměstnanec.',
       lead: 'AI asistent, který zvedne telefon, když vy nemůžete. Přijímá hovory, odpovídá z vašich informací, zapisuje rezervace a složitější případy předává člověku.',
@@ -77,19 +77,19 @@ const content = {
       title2: 'takového asistenta?',
       lead: 'Řekněte nám, jak dnes funguje váš telefon a co by měl asistent zvládnout. Navrhneme rozsah, scénáře a další kroky.',
       primary: 'Popsat projekt',
-      secondary: 'Zpět na KERN®',
+      secondary: 'Zpět na MD KERN®',
       note: 'Ukázka rozhraní a přepisu. Žádný hovor není skutečný a žádná data se neukládají.',
     },
     footer: {
-      note: 'KERN VOICE® je koncept AI telefonního operátora vytvořený studiem KERN pro ukázku designu a interakcí. Nejde o produkt v provozu.',
+      note: 'MD KERN VOICE® je koncept AI telefonního operátora vytvořený studiem MD KERN pro ukázku designu a interakcí. Nejde o produkt v provozu.',
       case: 'Případová studie',
-      back: 'Zpět na KERN®',
+      back: 'Zpět na MD KERN®',
     },
   },
   en: {
     nav: { demo: 'Demo', capabilities: 'Capabilities', how: 'How it works', contact: 'Contact', cta: 'I want one', menuLabel: 'Main navigation' },
     hero: {
-      kicker: 'KERN VOICE® — AI telephone operator',
+      kicker: 'MD KERN VOICE® — AI telephone operator',
       line1: 'Your next',
       line2: 'employee.',
       lead: 'An AI assistant that answers when you cannot. It takes calls, answers from your information, records bookings and hands complex cases to a human.',
@@ -154,13 +154,13 @@ const content = {
       title2: 'an assistant like this?',
       lead: 'Tell us how your phone works today and what the assistant should handle. We will propose the scope, scenarios and next steps.',
       primary: 'Describe a project',
-      secondary: 'Back to KERN®',
+      secondary: 'Back to MD KERN®',
       note: 'An interface and transcript demo. No call is real and no data is stored.',
     },
     footer: {
-      note: 'KERN VOICE® is an AI telephone operator concept created by KERN to demonstrate design and interaction. It is not a product in operation.',
+      note: 'MD KERN VOICE® is an AI telephone operator concept created by MD KERN to demonstrate design and interaction. It is not a product in operation.',
       case: 'Case study',
-      back: 'Back to KERN®',
+      back: 'Back to MD KERN®',
     },
   },
 } as const;
@@ -174,8 +174,8 @@ const caseUrl = routes.project(lang, 'ai-voice');
 <div class="kv">
   <header class="kv-header" data-kv-header>
     <div class="kv-wrap kv-header__inner">
-      <a class="kv-logo" href="#top" aria-label="KERN VOICE — home">
-        KERN<span>VOICE</span><sup>®</sup>
+      <a class="kv-logo" href="#top" aria-label="MD KERN VOICE — home">
+        MD KERN<span>VOICE</span><sup>®</sup>
       </a>
 
       <nav class="kv-nav" id="kv-nav" aria-label={c.nav.menuLabel}>
@@ -363,7 +363,7 @@ const caseUrl = routes.project(lang, 'ai-voice');
   <footer class="kv-footer">
     <div class="kv-wrap">
       <div class="kv-footer__top">
-        <span class="kv-footer__logo">KERN<span>VOICE</span><sup>®</sup></span>
+        <span class="kv-footer__logo">MD KERN<span>VOICE</span><sup>®</sup></span>
         <div class="kv-footer__links">
           <a href={caseUrl}>{c.footer.case} ↗</a>
           <a href={homeUrl}>{c.footer.back} ↗</a>
@@ -371,8 +371,8 @@ const caseUrl = routes.project(lang, 'ai-voice');
       </div>
       <p class="kv-footer__note">{c.footer.note}</p>
       <div class="kv-footer__bottom">
-        <span>© {new Date().getFullYear()} KERN® — {lang === 'cs' ? 'koncept / demo' : 'concept / demo'}</span>
-        <span>KERN VOICE® / {lang === 'cs' ? 'simulace' : 'simulation'}</span>
+        <span>© {new Date().getFullYear()} MD KERN® — {lang === 'cs' ? 'koncept / demo' : 'concept / demo'}</span>
+        <span>MD KERN VOICE® / {lang === 'cs' ? 'simulace' : 'simulation'}</span>
       </div>
     </div>
   </footer>

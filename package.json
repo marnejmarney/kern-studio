@@ -1,9 +1,9 @@
 {
-  "name": "kern-studio",
+  "name": "mdkern-studio",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "KERN. — Premium web design, AI automation & digital solutions.",
+  "description": "MD KERN. — Premium web design, AI automation & digital solutions.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

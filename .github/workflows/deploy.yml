@@ -33,8 +33,7 @@ jobs:
       - name: Build site for GitHub Pages
         run: npm run build
         env:
-          SITE_URL: https://marnejmarney.github.io
-          BASE_PATH: /kern-studio
+          SITE_URL: https://mdkern.com
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

@@ -232,7 +232,7 @@ const cs: ProjectContent[] = [
   {
     slug: 'ai-voice',
     index: '04',
-    name: 'KERN VOICE',
+    name: 'MD KERN VOICE',
     category: 'AI / Automatizace firmy',
     tagline: 'Váš byznys zvedá telefon. Vždy.',
     summary:
@@ -242,7 +242,7 @@ const cs: ProjectContent[] = [
     format: 'Produktová stránka s interaktivní simulací hovoru',
     focus: 'Simulace hovoru, scénáře, vysvětlení schopností',
     overview: {
-      lead: 'KERN VOICE je koncept rozhraní pro AI telefonního operátora. Cílem bylo udělat neviditelnou technologii srozumitelnou, hmatatelnou a důvěryhodnou.',
+      lead: 'MD KERN VOICE je koncept rozhraní pro AI telefonního operátora. Cílem bylo udělat neviditelnou technologii srozumitelnou, hmatatelnou a důvěryhodnou.',
       body: [
         'Místo abstraktních tvrzení o umělé inteligenci ukazuje koncept konkrétní situace: rezervaci stolu, objednání servisu a dotaz na nemovitost. Návštěvník si může každý scénář přehrát, pozastavit a sledovat, jak se odvíjí přepis hovoru.',
         'Rozhraní je záměrně minimalistické — tmavá obrazovka s teplým zlatým akcentem, výrazný waveform a jasné stavy hovoru. Vše je označeno jako simulace, aby nevznikl dojem, že je připojen živý AI systém.',
@@ -293,7 +293,7 @@ const cs: ProjectContent[] = [
       text: 'Probereme, jak by AI telefonní operátor mohl fungovat ve vaší firmě — a co by měl umět jako první.',
     },
     previewProject: 'ai-voice',
-    coverAlt: 'Náhled konceptu KERN VOICE s tmavým rozhraním, waveformem a panelem příchozího hovoru',
+    coverAlt: 'Náhled konceptu MD KERN VOICE s tmavým rozhraním, waveformem a panelem příchozího hovoru',
   },
 ];
 
@@ -499,7 +499,7 @@ const en: ProjectContent[] = [
   {
     slug: 'ai-voice',
     index: '04',
-    name: 'KERN VOICE',
+    name: 'MD KERN VOICE',
     category: 'AI / Business Automation',
     tagline: 'Your business always picks up.',
     summary:
@@ -509,7 +509,7 @@ const en: ProjectContent[] = [
     format: 'Product page with an interactive call simulation',
     focus: 'Call simulation, scenarios, capability overview',
     overview: {
-      lead: 'KERN VOICE is an interface concept for an AI telephone operator. The goal was to make invisible technology tangible, understandable and trustworthy.',
+      lead: 'MD KERN VOICE is an interface concept for an AI telephone operator. The goal was to make invisible technology tangible, understandable and trustworthy.',
       body: [
         'Instead of abstract claims about artificial intelligence, the concept shows concrete situations: a table reservation, a service booking and a property inquiry. Visitors can play, pause and replay each scenario and watch the transcript unfold.',
         'The interface is deliberately minimal — a dark screen with a warm gold accent, a bold waveform and clear call states. Everything is labelled as a simulation so nobody mistakes it for a connected live AI system.',
@@ -560,7 +560,7 @@ const en: ProjectContent[] = [
       text: 'Let’s talk about how an AI telephone operator could work for your business — and what it should handle first.',
     },
     previewProject: 'ai-voice',
-    coverAlt: 'Preview of the KERN VOICE concept with a dark interface, waveform and incoming call panel',
+    coverAlt: 'Preview of the MD KERN VOICE concept with a dark interface, waveform and incoming call panel',
   },
 ];
 

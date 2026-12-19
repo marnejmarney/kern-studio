@@ -6,9 +6,9 @@ import type { Lang } from './routes';
 
 const cs = {
   meta: {
-    homeTitle: 'KERN® — Prémiový webdesign, vývoj webů a AI automatizace',
+    homeTitle: 'MD KERN® — Prémiový webdesign, vývoj webů a AI automatizace',
     homeDescription:
-      'KERN je digitální studio. Navrhujeme a vyvíjíme prémiové weby, interní systémy a dashboardy, implementujeme AI asistenty a automatizace, které posouvají firmy dál.',
+      'MD KERN je digitální studio. Navrhujeme a vyvíjíme prémiové weby, interní systémy a dashboardy, implementujeme AI asistenty a automatizace, které posouvají firmy dál.',
     ogLocale: 'cs_CZ',
   },
   nav: {
@@ -28,7 +28,7 @@ const cs = {
     menuContactLabel: 'Nová spolupráce',
   },
   hero: {
-    eyebrow: 'KERN® — PREMIUM DIGITAL STUDIO',
+    eyebrow: 'MD KERN® — PREMIUM DIGITAL STUDIO',
     line1: 'WE BUILD',
     line2a: "WHAT'S",
     line2b: 'NEXT.',
@@ -134,7 +134,7 @@ const cs = {
       voiceLine1: '„Dobrý večer, mohu rezervovat stůl na dnešní večer?“',
       voiceLine2: '„Samozřejmě. Na kolik osob?“',
       voiceAnswer: 'AI přebírá hovor',
-      sysCore: 'KERN CORE',
+      sysCore: 'MD KERN CORE',
       sysNodes: ['WEB', 'CRM', 'AI', 'E-MAIL', 'KALENDÁŘ'],
     },
   },
@@ -147,7 +147,7 @@ const cs = {
     view: 'Otevřít koncept',
     detail: 'Prohlédnout případovou studii',
     footnote:
-      'Všechny uvedené projekty jsou koncepční studie vytvořené studiem KERN za účelem ukázky možností. Neprezentují hotovou práci pro klienty.',
+      'Všechny uvedené projekty jsou koncepční studie vytvořené studiem MD KERN za účelem ukázky možností. Neprezentují hotovou práci pro klienty.',
     cards: [
       {
         slug: 'restaurant',
@@ -178,7 +178,7 @@ const cs = {
       },
       {
         slug: 'ai-voice',
-        title: 'KERN VOICE',
+        title: 'MD KERN VOICE',
         category: 'AI / Automatizace firmy',
         desc: 'Minimalistické rozhraní AI telefonního operátora s waveformem, přepisem hovoru a scénáři.',
         preview: 'YOUR NEXT EMPLOYEE.',
@@ -194,12 +194,12 @@ const cs = {
     lead: 'Kromě webů stavíme interní dashboardy a firemní systémy, které spojují provoz, lidi, data a AI do jednoho místa. Přesně podle toho, jak vaše firma funguje.',
     meta: 'DASHBOARDY / INTERNÍ SYSTÉMY / AI',
     mock: {
-      windowTitle: 'KERN OS',
+      windowTitle: 'MD KERN OS',
       tag: 'ILUSTRATIVNÍ NÁHLED',
       title: 'Přehled',
       sub: 'Ukázka interního systému',
       sidebarLabel: 'MODULY',
-      sidebar: ['Přehled', 'Servis', 'Docházka', 'Zařízení', 'Úlohy', 'Dokumenty', 'Zákazníci', 'Zaměstnanci', 'AI asistent', 'Agent Revit', 'Server'],
+      sidebar: ['Přehled', 'Servis', 'Docházka', 'Zařízení', 'AI asistent', 'Agent Revit', 'Úkoly', 'Dokumenty', 'Zákazníci', 'Zaměstnanci', 'Server'],
       aiChip: 'AI asistent online',
       cards: [
         {
@@ -240,7 +240,7 @@ const cs = {
       { num: '04', name: 'Zařízení', desc: 'Evidence strojů a majetku, servisní intervaly, záruky a dokumentace.' },
       { num: '05', name: 'AI asistent', desc: 'Odpovídá nad daty firmy, hledá souvislosti a připraví podklady pro rozhodnutí.' },
       { num: '06', name: 'Agent Revit', desc: 'AI agent nad Revit modelem — dávkové úpravy parametrů, výkazy a kontrola dat.' },
-      { num: '07', name: 'Úlohy a správy', desc: 'Zadání, odpovědnosti, termíny a stav. Bez ztracených e-mailů a tabulek.' },
+      { num: '07', name: 'Úkoly a zprávy', desc: 'Zadání, odpovědnosti, termíny a stav. Bez ztracených e-mailů a tabulek.' },
       { num: '08', name: 'Dokumenty', desc: 'Verze, schvalování, oprávnění a rychlé hledání napříč dokumenty.' },
       { num: '09', name: 'Zákazníci', desc: 'Kontakty, komunikace, zakázky a fakturace v jednom přehledu.' },
       { num: '10', name: 'Zaměstnanci', desc: 'Lidé, role, oprávnění a personální agenda na jednom místě.' },
@@ -252,12 +252,12 @@ const cs = {
     prefill: 'custom-system',
   },
   ai: {
-    eyebrow: '(04) — KERN VOICE® / AI TELEPHONE OPERATOR',
+    eyebrow: '(04) — MD KERN VOICE® / AI TELEPHONE OPERATOR',
     titleLines: ['Poznejte svého', 'dalšího zaměstnance.'],
     lead: 'Inteligentní AI asistent, který přijímá hovory, vyřizuje dotazy zákazníků, spravuje rezervace a pomáhá firmám být dostupné 24/7.',
     simulationNote:
       'Interaktivní simulace. Ukázka rozhraní a přepisu hovoru — žádný živý AI systém není připojen.',
-    capsLabel: 'CO UMÍ KERN VOICE',
+    capsLabel: 'CO UMÍ MD KERN VOICE',
     caps: [
       {
         num: '01',
@@ -266,7 +266,7 @@ const cs = {
       },
       {
         num: '02',
-        title: 'Znát váš byznys je základ',
+        title: 'Zná váš byznys',
         text: 'Odpovídá z vašich služeb, ceníku a otevírací doby — přesně a konzistentně.',
       },
       {
@@ -283,7 +283,7 @@ const cs = {
     cta: 'CHCI TAKOVÉHO ASISTENTA',
     ctaSecondary: 'Zjistit více o AI automatizaci',
     demo: {
-      product: 'KERN VOICE',
+      product: 'MD KERN VOICE',
       simTag: 'SIMULACE HOVORU',
       incoming: 'PŘÍCHOZÍ HOVOR',
       connecting: 'SPOJOVÁNÍ…',
@@ -359,8 +359,8 @@ const cs = {
     ],
   },
   why: {
-    eyebrow: '(05) — PROČ KERN',
-    origin: 'WHY KERN.',
+    eyebrow: '(05) — PROČ MD KERN',
+    origin: 'WHY MD KERN.',
     title: 'Postaveno jinak.',
     lead: 'Žádné šablony. Žádný balast. Každé rozhodnutí má důvod — od první skicy po poslední řádek kódu.',
     cards: [
@@ -443,7 +443,7 @@ const cs = {
     lines: ['Věříme, že skvělé', 'digitální zážitky', 'mají umět víc.'],
     highlight: 'víc.',
     paragraphs: [
-      'KERN spojuje moderní design, technologii a umělou inteligenci. Stavíme webové prezentace, které upoutají pozornost, a automatizace, které firmám vracejí čas.',
+      'MD KERN spojuje moderní design, technologii a umělou inteligenci. Stavíme webové prezentace, které upoutají pozornost, a automatizace, které firmám vracejí čas.',
       'Naším cílem není dodat další web. Chceme vytvořit digitální systém, který funguje jako přirozené pokračování vašeho podnikání — přehledný pro zákazníky, užitečný pro váš tým a připravený růst s vámi.',
     ],
     pillars: [
@@ -453,7 +453,7 @@ const cs = {
     ],
     imageCaption: 'Méně hluku. Více smyslu.',
     imageAlt: 'Monochromatická fotografie brutalistní betonové fasády moderní budovy',
-    imageTag: 'KERN® / STUDIO NOTE',
+    imageTag: 'MD KERN® / STUDIO NOTE',
     link: 'Poznejte naše služby',
   },
   contact: {
@@ -463,10 +463,10 @@ const cs = {
     highlight: 'skvělého.',
     lead: 'Máte projekt, nápad nebo jen otázku? Napište nám pár řádků. Ozveme se vám osobně.',
     infoEmail: 'E-MAIL',
+    infoPhone: 'TELEFON',
     infoSocial: 'SOCIÁLNÍ SÍTĚ',
     infoScope: 'KDE PRACUJEME',
     infoScopeText: 'Online spolupráce bez hranic.',
-    infoPlaceholder: 'placeholder — nahraďte v public/config.js',
     form: {
       legend: 'Nezávazná poptávka',
       name: 'Celé jméno',
@@ -538,8 +538,7 @@ const cs = {
     servicesLabel: 'Služby',
     contactLabel: 'Kontakt',
     socialLabel: 'Social',
-    emailPlaceholderNote: 'Placeholder — nahraďte v public/config.js',
-    services: ['Web design & vývoj', 'AI & hlasová automatizace', 'Digitální systémy', 'KERN Voice — AI operátor'],
+    services: ['Web design & vývoj', 'AI & hlasová automatizace', 'Digitální systémy', 'MD KERN Voice — AI operátor'],
     privacy: 'Zásady ochrany osobních údajů',
     terms: 'Obchodní podmínky',
     backToTop: 'Nahoru',
@@ -553,7 +552,7 @@ const cs = {
     back: 'Všechny práce',
     conceptBadge: 'KONCEPČNÍ STUDIE / DEMO',
     disclaimer:
-      'Toto je koncepční projekt vytvořený studiem KERN jako ukázka designu a funkčností. Nejde o zakázku klienta.',
+      'Toto je koncepční projekt vytvořený studiem MD KERN jako ukázka designu a funkčností. Nejde o zakázku klienta.',
     overview: 'Přehled',
     overviewEyebrow: '(01) — PŘEHLED',
     atGlance: 'V kostce',
@@ -583,7 +582,7 @@ const cs = {
     mobileLabel: 'Mobil',
     desktopCaption: 'Živý koncept při 1440 × 900 px',
     mobileCaption: 'Živý koncept při 390 × 844 px',
-    browserUrl: 'kern.studio/koncept',
+    browserUrl: 'mdkern.com/koncept',
     techEyebrow: '(06) — TECHNOLOGIE',
     techTitle: 'Technologický přehled',
     techNote:
@@ -606,9 +605,9 @@ const cs = {
 
 const en: typeof cs = {
   meta: {
-    homeTitle: 'KERN® — Premium Web Design, Development & AI Automation',
+    homeTitle: 'MD KERN® — Premium Web Design, Development & AI Automation',
     homeDescription:
-      'KERN is a digital studio. We design and build premium websites, internal systems and dashboards, implement AI assistants and automate the work that slows businesses down.',
+      'MD KERN is a digital studio. We design and build premium websites, internal systems and dashboards, implement AI assistants and automate the work that slows businesses down.',
     ogLocale: 'en_US',
   },
   nav: {
@@ -628,7 +627,7 @@ const en: typeof cs = {
     menuContactLabel: 'Start a project',
   },
   hero: {
-    eyebrow: 'KERN® — PREMIUM DIGITAL STUDIO',
+    eyebrow: 'MD KERN® — PREMIUM DIGITAL STUDIO',
     line1: 'WE BUILD',
     line2a: "WHAT'S",
     line2b: 'NEXT.',
@@ -734,7 +733,7 @@ const en: typeof cs = {
       voiceLine1: '“Good evening, could I book a table for tonight?”',
       voiceLine2: '“Of course. For how many guests?”',
       voiceAnswer: 'AI takes the call',
-      sysCore: 'KERN CORE',
+      sysCore: 'MD KERN CORE',
       sysNodes: ['WEB', 'CRM', 'AI', 'EMAIL', 'CALENDAR'],
     },
   },
@@ -747,7 +746,7 @@ const en: typeof cs = {
     view: 'Open concept',
     detail: 'View case study',
     footnote:
-      'Every project shown here is a concept study created by KERN to demonstrate our capabilities. None represents finished client work.',
+      'Every project shown here is a concept study created by MD KERN to demonstrate our capabilities. None represents finished client work.',
     cards: [
       {
         slug: 'restaurant',
@@ -778,7 +777,7 @@ const en: typeof cs = {
       },
       {
         slug: 'ai-voice',
-        title: 'KERN VOICE',
+        title: 'MD KERN VOICE',
         category: 'AI / Business Automation',
         desc: 'A minimalist AI telephone operator interface with waveform, live transcript and business scenarios.',
         preview: 'YOUR NEXT EMPLOYEE.',
@@ -794,12 +793,12 @@ const en: typeof cs = {
     lead: 'Beyond websites, we build internal dashboards and company systems that bring operations, people, data and AI together in one place — shaped around the way your business actually works.',
     meta: 'DASHBOARDS / INTERNAL SYSTEMS / AI',
     mock: {
-      windowTitle: 'KERN OS',
+      windowTitle: 'MD KERN OS',
       tag: 'ILLUSTRATIVE PREVIEW',
       title: 'Overview',
       sub: 'Internal system preview',
       sidebarLabel: 'MODULES',
-      sidebar: ['Overview', 'Service', 'Attendance', 'Assets', 'Tasks', 'Documents', 'Customers', 'Employees', 'AI assistant', 'Revit agent', 'Server'],
+      sidebar: ['Overview', 'Service', 'Attendance', 'Assets', 'AI assistant', 'Revit agent', 'Tasks', 'Documents', 'Customers', 'Employees', 'Server'],
       aiChip: 'AI assistant online',
       cards: [
         {
@@ -852,12 +851,12 @@ const en: typeof cs = {
     prefill: 'custom-system',
   },
   ai: {
-    eyebrow: '(04) — KERN VOICE® / AI TELEPHONE OPERATOR',
+    eyebrow: '(04) — MD KERN VOICE® / AI TELEPHONE OPERATOR',
     titleLines: ['Meet your', 'next employee.'],
     lead: 'An intelligent AI assistant that answers calls, handles customer inquiries, manages reservations and helps businesses stay available 24/7.',
     simulationNote:
       'Interactive simulation. A demonstration of the interface and call transcript — no live AI system is connected.',
-    capsLabel: 'WHAT KERN VOICE CAN DO',
+    capsLabel: 'WHAT MD KERN VOICE CAN DO',
     caps: [
       {
         num: '01',
@@ -883,7 +882,7 @@ const en: typeof cs = {
     cta: 'GET AN ASSISTANT LIKE THIS',
     ctaSecondary: 'More about AI automation',
     demo: {
-      product: 'KERN VOICE',
+      product: 'MD KERN VOICE',
       simTag: 'CALL SIMULATION',
       incoming: 'INCOMING CALL',
       connecting: 'CONNECTING…',
@@ -959,8 +958,8 @@ const en: typeof cs = {
     ],
   },
   why: {
-    eyebrow: '(05) — WHY KERN',
-    origin: 'WHY KERN.',
+    eyebrow: '(05) — WHY MD KERN',
+    origin: 'WHY MD KERN.',
     title: 'Built differently.',
     lead: 'No templates. No filler. Every decision has a reason — from the first sketch to the last line of code.',
     cards: [
@@ -1038,12 +1037,12 @@ const en: typeof cs = {
     ],
   },
   about: {
-    eyebrow: '(07) — ABOUT KERN',
-    origin: 'ABOUT KERN.',
+    eyebrow: '(07) — ABOUT MD KERN',
+    origin: 'ABOUT MD KERN.',
     lines: ['We believe great', 'digital experiences', 'should do more.'],
     highlight: 'more.',
     paragraphs: [
-      'KERN combines modern design, technology and artificial intelligence. We build websites that earn attention and automations that give businesses their time back.',
+      'MD KERN combines modern design, technology and artificial intelligence. We build websites that earn attention and automations that give businesses their time back.',
       'Our goal is not to deliver another website. We want to create a digital system that feels like a natural extension of your business — clear for customers, useful for your team and ready to grow with you.',
     ],
     pillars: [
@@ -1053,7 +1052,7 @@ const en: typeof cs = {
     ],
     imageCaption: 'Less noise. More signal.',
     imageAlt: 'Monochrome photograph of a brutalist concrete façade of a modern building',
-    imageTag: 'KERN® / STUDIO NOTE',
+    imageTag: 'MD KERN® / STUDIO NOTE',
     link: 'Explore our services',
   },
   contact: {
@@ -1063,10 +1062,10 @@ const en: typeof cs = {
     highlight: 'great.',
     lead: 'Have a project, an idea or just a question? Write us a few lines. We will get back to you personally.',
     infoEmail: 'E-MAIL',
+    infoPhone: 'PHONE',
     infoSocial: 'SOCIAL',
     infoScope: 'WHERE WE WORK',
     infoScopeText: 'Online collaboration, across borders.',
-    infoPlaceholder: 'placeholder — replace in public/config.js',
     form: {
       legend: 'Project inquiry',
       name: 'Full name',
@@ -1138,8 +1137,7 @@ const en: typeof cs = {
     servicesLabel: 'Services',
     contactLabel: 'Contact',
     socialLabel: 'Social',
-    emailPlaceholderNote: 'Placeholder — replace in public/config.js',
-    services: ['Web design & development', 'AI & voice automation', 'Digital systems', 'KERN Voice — AI operator'],
+    services: ['Web design & development', 'AI & voice automation', 'Digital systems', 'MD KERN Voice — AI operator'],
     privacy: 'Privacy Policy',
     terms: 'Terms & Conditions',
     backToTop: 'Back to top',
@@ -1153,7 +1151,7 @@ const en: typeof cs = {
     back: 'All work',
     conceptBadge: 'CONCEPT STUDY / DEMO',
     disclaimer:
-      'This is a concept project created by KERN to demonstrate design and functionality. It is not commissioned client work.',
+      'This is a concept project created by MD KERN to demonstrate design and functionality. It is not commissioned client work.',
     overview: 'Overview',
     overviewEyebrow: '(01) — OVERVIEW',
     atGlance: 'At a glance',
@@ -1183,7 +1181,7 @@ const en: typeof cs = {
     mobileLabel: 'Mobile',
     desktopCaption: 'Live concept at 1440 × 900 px',
     mobileCaption: 'Live concept at 390 × 844 px',
-    browserUrl: 'kern.studio/concept',
+    browserUrl: 'mdkern.com/concept',
     techEyebrow: '(06) — TECHNOLOGY',
     techTitle: 'Technology overview',
     techNote:

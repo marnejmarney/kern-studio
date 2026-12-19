@@ -3,16 +3,16 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 /**
- * `SITE_URL` and `BASE_PATH` are optional build-time overrides used for the
- * GitHub Pages demo (see .github/workflows/deploy.yml). Without them the site
- * builds for the production domain at the root path.
+ * `SITE_URL` and `BASE_PATH` are optional build-time overrides (useful for
+ * sub-path previews). Without them the site builds for the production domain
+ * https://mdkern.com at the root path.
  */
 const rawBase = process.env.BASE_PATH || '/';
 const base = rawBase === '/' ? '/' : `/${rawBase.replace(/^\/+|\/+$/g, '')}`;
-const site = (process.env.SITE_URL || 'https://kern.studio').replace(/\/+$/, '');
+const site = (process.env.SITE_URL || 'https://mdkern.com').replace(/\/+$/, '');
 
-// NOTE: Replace `site` with the production domain before going live.
-// It is used for canonical URLs, hreflang tags, Open Graph and the sitemap.
+// Production site URL — used for canonical URLs, hreflang tags, Open Graph,
+// JSON-LD and the sitemap. Override at build time with SITE_URL if needed.
 export default defineConfig({
   site,
   base,

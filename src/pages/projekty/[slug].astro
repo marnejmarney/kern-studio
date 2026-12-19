@@ -12,7 +12,7 @@ const lang: Lang = 'cs';
 const { slug } = Astro.params as { slug: ProjectSlug };
 const project = getProject(lang, slug);
 
-const title = `${project.name} — ${project.category} | Koncepční studie | KERN®`;
+const title = `${project.name} — ${project.category} | Koncepční studie | MD KERN®`;
 const description = `${project.tagline} ${project.summary}`;
 
 const jsonLd = {
@@ -23,7 +23,7 @@ const jsonLd = {
   description: project.summary,
   url: absoluteUrl(routes.project(lang, slug)),
   inLanguage: 'cs',
-  creator: { '@type': 'Organization', name: 'KERN®', url: SITE_URL },
+  creator: { '@type': 'Organization', name: 'MD KERN®', url: SITE_URL },
   isFamilyFriendly: true,
   genre: 'Web design concept',
   abstract: project.overview.lead,

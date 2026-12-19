@@ -1,5 +1,5 @@
 /**
- * KERN VOICE — simulated call demo
+ * MD KERN VOICE — simulated call demo
  * Plays a scripted, timed transcript with play / pause / replay controls.
  * It is a pure UI simulation: no audio, no network and no live AI model.
  */

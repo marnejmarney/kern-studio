@@ -22,7 +22,7 @@ const {
   altPath,
   currentPath = Astro.url.pathname,
   ogImage = '/og-image.jpg',
-  ogImageAlt = 'KERN® — We build what’s next.',
+  ogImageAlt = 'MD KERN® — We build what’s next.',
   ogType = 'website',
   noindex = false,
   jsonLd,
@@ -33,7 +33,7 @@ const altUrl = absoluteUrl(altPath);
 const csUrl = lang === 'cs' ? canonical : altUrl;
 const enUrl = lang === 'en' ? canonical : altUrl;
 const ogImageUrl = /^https?:\/\//.test(ogImage) ? ogImage : absoluteUrl(withBase(ogImage));
-const siteName = 'KERN®';
+const siteName = 'MD KERN®';
 const locale = copy[lang].meta.ogLocale;
 const alternates = lang === 'cs' ? ['en_US'] : ['cs_CZ'];
 
@@ -56,7 +56,7 @@ const structuredData = jsonLd
 {!noindex && <meta name="robots" content="index, follow, max-image-preview:large" />}
 <meta name="theme-color" content="#050505" />
 <meta name="color-scheme" content="dark" />
-<meta name="author" content="KERN®" />
+<meta name="author" content="MD KERN®" />
 <meta name="generator" content={Astro.generator} />
 
 <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />

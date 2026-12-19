@@ -303,8 +303,15 @@ const orderMap: Record<string, number> = { restaurant: 1, automotive: 2, 'real-e
   }
 
   @media (max-width: 960px) {
+    /* One column: dissolve the two column wrappers so the cards' `order`
+       (01, 02, 03, 04) applies across both columns. */
     .work__columns {
-      grid-template-columns: 1fr;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .work__col {
+      display: contents;
     }
 
     .work__col--right {

@@ -65,11 +65,27 @@ const prefillValues = f.projectOptions.map((o) => o.value);
               <span>{c.infoEmail}</span>
             </dt>
             <dd>
-              <a class="contact__email" href="mailto:hello@kern.studio" data-config-email-link>
-                <span data-config-email>hello@kern.studio</span>
+              <a class="contact__email" href="mailto:contact@mdkern.com" data-config-email-link>
+                <span data-config-email>contact@mdkern.com</span>
                 <span class="contact__email-icon" aria-hidden="true" set:html={arrow} />
               </a>
-              <span class="contact__placeholder">{c.infoPlaceholder}</span>
+            </dd>
+          </div>
+
+          <div class="contact__detail">
+            <dt>
+              <span class="contact__detail-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M21.5 16.9v2.6a1.8 1.8 0 0 1-2 1.8 18 18 0 0 1-7.8-2.8 17.6 17.6 0 0 1-5.4-5.4A18 18 0 0 1 3.5 5.4a1.8 1.8 0 0 1 1.8-2h2.6a1.8 1.8 0 0 1 1.8 1.5c.1.9.4 1.7.7 2.5a1.8 1.8 0 0 1-.4 1.9l-1.1 1.1a14.4 14.4 0 0 0 5.4 5.4l1.1-1.1a1.8 1.8 0 0 1 1.9-.4c.8.3 1.6.6 2.5.7a1.8 1.8 0 0 1 1.7 1.9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span>{c.infoPhone}</span>
+            </dt>
+            <dd>
+              <a class="contact__phone" href="tel:+420721333175" data-config-phone-link>
+                <span data-config-phone>+420 721 333 175</span>
+                <span class="contact__email-icon" aria-hidden="true" set:html={arrow} />
+              </a>
             </dd>
           </div>
 
@@ -109,7 +125,7 @@ const prefillValues = f.projectOptions.map((o) => o.value);
 
         <div class="contact__stamp" aria-hidden="true">
           <span class="contact__stamp-ring">
-            <span>KERN®</span>
+            <span>MD KERN®</span>
             <small>REPLY WITHIN 24H</small>
           </span>
         </div>
@@ -410,7 +426,8 @@ const prefillValues = f.projectOptions.map((o) => o.value);
     padding-left: 2.7rem;
   }
 
-  .contact__email {
+  .contact__email,
+  .contact__phone {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
@@ -429,7 +446,8 @@ const prefillValues = f.projectOptions.map((o) => o.value);
       gap 0.4s var(--ease);
   }
 
-  .contact__email:hover {
+  .contact__email:hover,
+  .contact__phone:hover {
     border-color: var(--accent);
     color: var(--accent-2);
     gap: 0.8rem;
@@ -443,16 +461,6 @@ const prefillValues = f.projectOptions.map((o) => o.value);
   .contact__email-icon :global(svg) {
     width: 0.78rem;
     height: 0.78rem;
-  }
-
-  .contact__placeholder {
-    display: block;
-    margin-top: 0.5rem;
-    font-family: var(--font-mono);
-    font-size: 0.54rem;
-    line-height: 1.5;
-    letter-spacing: 0.03em;
-    color: rgba(255, 255, 255, 0.36);
   }
 
   .contact__socials {
@@ -1009,7 +1017,7 @@ const prefillValues = f.projectOptions.map((o) => o.value);
 
     .contact__details {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: stretch;
     }
   }

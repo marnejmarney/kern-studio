@@ -491,6 +491,7 @@ function initPageTransitions(): void {
 interface KernConfig {
   contactEndpoint?: string;
   contactEmail?: string;
+  contactPhone?: string;
   instagramUrl?: string;
   linkedinUrl?: string;
   [key: string]: unknown;
@@ -510,6 +511,17 @@ function initConfigLinks(): void {
     });
     document.querySelectorAll<HTMLAnchorElement>('[data-config-email-link]').forEach((el) => {
       el.href = `mailto:${email}`;
+    });
+  }
+
+  const phone = (config.contactPhone ?? '').trim();
+  if (phone) {
+    const phoneHref = `tel:${phone.replace(/[^\d+]/g, '')}`;
+    document.querySelectorAll<HTMLElement>('[data-config-phone]').forEach((el) => {
+      el.textContent = phone;
+    });
+    document.querySelectorAll<HTMLAnchorElement>('[data-config-phone-link]').forEach((el) => {
+      el.href = phoneHref;
     });
   }
 
