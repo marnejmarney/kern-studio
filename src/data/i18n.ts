@@ -8,13 +8,14 @@ const cs = {
   meta: {
     homeTitle: 'KERN® — Prémiový webdesign, vývoj webů a AI automatizace',
     homeDescription:
-      'KERN je digitální studio. Navrhujeme a vyvíjíme prémiové weby, implementujeme AI telefonní operátory a automatizace, které posouvají firmy dál.',
+      'KERN je digitální studio. Navrhujeme a vyvíjíme prémiové weby, interní systémy a dashboardy, implementujeme AI asistenty a automatizace, které posouvají firmy dál.',
     ogLocale: 'cs_CZ',
   },
   nav: {
     home: 'Domů',
     services: 'Služby',
     work: 'Práce',
+    systems: 'Systémy',
     about: 'O nás',
     contact: 'Kontakt',
     letsTalk: "LET'S TALK",
@@ -186,8 +187,72 @@ const cs = {
       },
     ],
   },
+  systems: {
+    eyebrow: '(03) — FIREMNÍ SYSTÉMY',
+    origin: 'BEYOND WEBSITES.',
+    title: 'Firemní systémy.',
+    lead: 'Kromě webů stavíme interní dashboardy a firemní systémy, které spojují provoz, lidi, data a AI do jednoho místa. Přesně podle toho, jak vaše firma funguje.',
+    meta: 'DASHBOARDY / INTERNÍ SYSTÉMY / AI',
+    mock: {
+      windowTitle: 'KERN OS',
+      tag: 'ILUSTRATIVNÍ NÁHLED',
+      title: 'Přehled',
+      sub: 'Ukázka interního systému',
+      sidebarLabel: 'MODULY',
+      sidebar: ['Přehled', 'Servis', 'Docházka', 'Zařízení', 'Úlohy', 'Dokumenty', 'Zákazníci', 'Zaměstnanci', 'AI asistent', 'Agent Revit', 'Server'],
+      aiChip: 'AI asistent online',
+      cards: [
+        {
+          title: 'Servis',
+          rows: [
+            ['Výjezd — Praha 7', 'Na cestě'],
+            ['Revize — sklad B', 'Naplánováno'],
+            ['Montáž — Brno', 'Hotovo'],
+          ],
+        },
+        {
+          title: 'Docházka',
+          rows: [
+            ['Ranní směna', 'Přítomen'],
+            ['Odpolední směna', 'Přítomen'],
+            ['Home office', 'Schváleno'],
+          ],
+        },
+        {
+          title: 'Zařízení',
+          rows: [
+            ['VZV-02', 'Servis za 12 dní'],
+            ['Kotel — budova A', 'Revize hotová'],
+            ['Notebook — projekt', 'Záruka 2027'],
+          ],
+        },
+      ],
+      aiTitle: 'AI asistent',
+      aiAsk: 'Shrň dnešní servisní požadavky.',
+      aiAnswer: 'Připravil jsem přehled otevřených výjezdů i podklady k potvrzení.',
+      footnote: 'Ukázková data. Nejde o výstup z reálného systému ani o data klienta.',
+    },
+    modulesLabel: 'MODULY, KTERÉ UMÍME POSTAVIT',
+    modules: [
+      { num: '01', name: 'Přehled', desc: 'Jeden dashboard pro čísla, úkoly i stav provozu. Vše důležité na jedné obrazovce.' },
+      { num: '02', name: 'Servis', desc: 'Zakázky, výjezdy, revize a servisní historie. Přehledně od poptávky po uzávěrku.' },
+      { num: '03', name: 'Docházka', desc: 'Příchody, odchody, směny, dovolené a podklady pro mzdy.' },
+      { num: '04', name: 'Zařízení', desc: 'Evidence strojů a majetku, servisní intervaly, záruky a dokumentace.' },
+      { num: '05', name: 'AI asistent', desc: 'Odpovídá nad daty firmy, hledá souvislosti a připraví podklady pro rozhodnutí.' },
+      { num: '06', name: 'Agent Revit', desc: 'AI agent nad Revit modelem — dávkové úpravy parametrů, výkazy a kontrola dat.' },
+      { num: '07', name: 'Úlohy a správy', desc: 'Zadání, odpovědnosti, termíny a stav. Bez ztracených e-mailů a tabulek.' },
+      { num: '08', name: 'Dokumenty', desc: 'Verze, schvalování, oprávnění a rychlé hledání napříč dokumenty.' },
+      { num: '09', name: 'Zákazníci', desc: 'Kontakty, komunikace, zakázky a fakturace v jednom přehledu.' },
+      { num: '10', name: 'Zaměstnanci', desc: 'Lidé, role, oprávnění a personální agenda na jednom místě.' },
+      { num: '11', name: 'Firemní server', desc: 'Bezpečné úložiště, sdílení souborů a přístup odkudkoli.' },
+    ],
+    ctaTitle: 'Máte proces, který v žádném nástroji nesedí?',
+    ctaText: 'Navrhneme a postavíme systém přesně kolem toho, jak vaše firma funguje — včetně napojení na stávající nástroje a AI.',
+    cta: 'Chci systém na míru',
+    prefill: 'custom-system',
+  },
   ai: {
-    eyebrow: '(03) — KERN VOICE® / AI TELEPHONE OPERATOR',
+    eyebrow: '(04) — KERN VOICE® / AI TELEPHONE OPERATOR',
     titleLines: ['Poznejte svého', 'dalšího zaměstnance.'],
     lead: 'Inteligentní AI asistent, který přijímá hovory, vyřizuje dotazy zákazníků, spravuje rezervace a pomáhá firmám být dostupné 24/7.',
     simulationNote:
@@ -294,7 +359,7 @@ const cs = {
     ],
   },
   why: {
-    eyebrow: '(04) — PROČ KERN',
+    eyebrow: '(05) — PROČ KERN',
     origin: 'WHY KERN.',
     title: 'Postaveno jinak.',
     lead: 'Žádné šablony. Žádný balast. Každé rozhodnutí má důvod — od první skicy po poslední řádek kódu.',
@@ -330,7 +395,7 @@ const cs = {
     ],
   },
   process: {
-    eyebrow: '(05) — PROCES',
+    eyebrow: '(06) — PROCES',
     origin: 'OUR PROCESS.',
     title: 'Jak pracujeme.',
     lead: 'Jasný postup, otevřená komunikace a žádná překvapení. Čtyři kroky od první konverzace ke spuštění.',
@@ -373,7 +438,7 @@ const cs = {
     ],
   },
   about: {
-    eyebrow: '(06) — O STUDIU',
+    eyebrow: '(07) — O STUDIU',
     origin: 'WE BELIEVE GREAT DIGITAL EXPERIENCES SHOULD DO MORE.',
     lines: ['Věříme, že skvělé', 'digitální zážitky', 'mají umět víc.'],
     highlight: 'víc.',
@@ -392,7 +457,7 @@ const cs = {
     link: 'Poznejte naše služby',
   },
   contact: {
-    eyebrow: '(07) — KONTAKT',
+    eyebrow: '(08) — KONTAKT',
     origin: 'START A CONVERSATION.',
     lines: ['Pojďme vytvořit', 'něco skvělého.'],
     highlight: 'skvělého.',
@@ -430,6 +495,7 @@ const cs = {
         { value: 'redesign', label: 'Redesign webu' },
         { value: 'ai-voice', label: 'AI telefonní operátor' },
         { value: 'ai-automation', label: 'AI automatizace' },
+        { value: 'custom-system', label: 'Interní systém / dashboard' },
         { value: 'other', label: 'Jiné' },
       ],
       budgetOptions: [
@@ -542,13 +608,14 @@ const en: typeof cs = {
   meta: {
     homeTitle: 'KERN® — Premium Web Design, Development & AI Automation',
     homeDescription:
-      'KERN is a digital studio. We design and build premium websites, implement AI telephone operators and automate the work that slows businesses down.',
+      'KERN is a digital studio. We design and build premium websites, internal systems and dashboards, implement AI assistants and automate the work that slows businesses down.',
     ogLocale: 'en_US',
   },
   nav: {
     home: 'Home',
     services: 'Services',
     work: 'Our Work',
+    systems: 'Systems',
     about: 'About',
     contact: 'Contact',
     letsTalk: "LET'S TALK",
@@ -720,8 +787,72 @@ const en: typeof cs = {
       },
     ],
   },
+  systems: {
+    eyebrow: '(03) — BUSINESS SYSTEMS',
+    origin: 'BEYOND WEBSITES.',
+    title: 'Business systems.',
+    lead: 'Beyond websites, we build internal dashboards and company systems that bring operations, people, data and AI together in one place — shaped around the way your business actually works.',
+    meta: 'DASHBOARDS / INTERNAL SYSTEMS / AI',
+    mock: {
+      windowTitle: 'KERN OS',
+      tag: 'ILLUSTRATIVE PREVIEW',
+      title: 'Overview',
+      sub: 'Internal system preview',
+      sidebarLabel: 'MODULES',
+      sidebar: ['Overview', 'Service', 'Attendance', 'Assets', 'Tasks', 'Documents', 'Customers', 'Employees', 'AI assistant', 'Revit agent', 'Server'],
+      aiChip: 'AI assistant online',
+      cards: [
+        {
+          title: 'Service',
+          rows: [
+            ['Site visit — Prague 7', 'On the way'],
+            ['Inspection — warehouse B', 'Scheduled'],
+            ['Installation — Brno', 'Done'],
+          ],
+        },
+        {
+          title: 'Attendance',
+          rows: [
+            ['Morning shift', 'Present'],
+            ['Afternoon shift', 'Present'],
+            ['Home office', 'Approved'],
+          ],
+        },
+        {
+          title: 'Assets',
+          rows: [
+            ['Forklift-02', 'Service in 12 days'],
+            ['Boiler — building A', 'Inspection done'],
+            ['Laptop — project', 'Warranty 2027'],
+          ],
+        },
+      ],
+      aiTitle: 'AI assistant',
+      aiAsk: 'Summarise today’s service requests.',
+      aiAnswer: 'I’ve prepared an overview of open site visits and the material for approval.',
+      footnote: 'Sample data. Not output from a real system and not client data.',
+    },
+    modulesLabel: 'MODULES WE CAN BUILD',
+    modules: [
+      { num: '01', name: 'Overview', desc: 'One dashboard for numbers, tasks and operations. Everything important on a single screen.' },
+      { num: '02', name: 'Service', desc: 'Jobs, site visits, inspections and service history. Clear from enquiry to invoice.' },
+      { num: '03', name: 'Attendance', desc: 'Clock-in, clock-out, shifts, holidays and payroll-ready records.' },
+      { num: '04', name: 'Assets', desc: 'Machines and property, service intervals, warranties and documentation.' },
+      { num: '05', name: 'AI assistant', desc: 'Answers over company data, finds context and prepares material for decisions.' },
+      { num: '06', name: 'Revit agent', desc: 'An AI agent on top of a Revit model — batch parameter edits, schedules and data checks.' },
+      { num: '07', name: 'Tasks & maintenance', desc: 'Assignments, owners, deadlines and status. No more lost emails or spreadsheets.' },
+      { num: '08', name: 'Documents', desc: 'Versions, approvals, permissions and fast search across documents.' },
+      { num: '09', name: 'Customers', desc: 'Contacts, communication, jobs and invoicing in one place.' },
+      { num: '10', name: 'Employees', desc: 'People, roles, permissions and HR records in one place.' },
+      { num: '11', name: 'Company server', desc: 'Secure storage, file sharing and access from anywhere.' },
+    ],
+    ctaTitle: 'Got a process that fits no off-the-shelf tool?',
+    ctaText: 'We design and build a system around the way your company works — including connections to your existing tools and AI.',
+    cta: 'I want a custom system',
+    prefill: 'custom-system',
+  },
   ai: {
-    eyebrow: '(03) — KERN VOICE® / AI TELEPHONE OPERATOR',
+    eyebrow: '(04) — KERN VOICE® / AI TELEPHONE OPERATOR',
     titleLines: ['Meet your', 'next employee.'],
     lead: 'An intelligent AI assistant that answers calls, handles customer inquiries, manages reservations and helps businesses stay available 24/7.',
     simulationNote:
@@ -828,7 +959,7 @@ const en: typeof cs = {
     ],
   },
   why: {
-    eyebrow: '(04) — WHY KERN',
+    eyebrow: '(05) — WHY KERN',
     origin: 'WHY KERN.',
     title: 'Built differently.',
     lead: 'No templates. No filler. Every decision has a reason — from the first sketch to the last line of code.',
@@ -864,7 +995,7 @@ const en: typeof cs = {
     ],
   },
   process: {
-    eyebrow: '(05) — PROCESS',
+    eyebrow: '(06) — PROCESS',
     origin: 'OUR PROCESS.',
     title: 'How we work.',
     lead: 'A clear process, open communication and no surprises. Four steps from the first conversation to launch.',
@@ -907,7 +1038,7 @@ const en: typeof cs = {
     ],
   },
   about: {
-    eyebrow: '(06) — ABOUT KERN',
+    eyebrow: '(07) — ABOUT KERN',
     origin: 'ABOUT KERN.',
     lines: ['We believe great', 'digital experiences', 'should do more.'],
     highlight: 'more.',
@@ -926,7 +1057,7 @@ const en: typeof cs = {
     link: 'Explore our services',
   },
   contact: {
-    eyebrow: '(07) — CONTACT',
+    eyebrow: '(08) — CONTACT',
     origin: 'START A CONVERSATION.',
     lines: ["Let's build", 'something great.'],
     highlight: 'great.',
@@ -964,6 +1095,7 @@ const en: typeof cs = {
         { value: 'redesign', label: 'Website redesign' },
         { value: 'ai-voice', label: 'AI telephone operator' },
         { value: 'ai-automation', label: 'AI automation' },
+        { value: 'custom-system', label: 'Internal system / dashboard' },
         { value: 'other', label: 'Other' },
       ],
       budgetOptions: [

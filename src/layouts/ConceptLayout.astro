@@ -7,7 +7,7 @@ import '@fontsource-variable/cormorant-garamond/wght-italic.css';
 import '@fontsource-variable/newsreader';
 import '@fontsource-variable/newsreader/wght-italic.css';
 import '@/styles/concept.css';
-import { absoluteUrl, otherLang, routes, type Lang, type ProjectSlug } from '@/data/routes';
+import { absoluteUrl, otherLang, routes, withBase, type Lang, type ProjectSlug } from '@/data/routes';
 
 interface Props {
   lang: Lang;
@@ -56,18 +56,18 @@ const barText =
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     <meta name="theme-color" content={theme === 'light' ? '#f0ede8' : '#0b0a09'} />
     <meta name="generator" content={Astro.generator} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="KERN®" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={absoluteUrl(currentPath)} />
-    <meta property="og:image" content={absoluteUrl('/og-image.jpg')} />
+    <meta property="og:image" content={absoluteUrl(withBase('/og-image.jpg'))} />
     <meta property="og:locale" content={lang === 'cs' ? 'cs_CZ' : 'en_US'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={absoluteUrl('/og-image.jpg')} />
+    <meta name="twitter:image" content={absoluteUrl(withBase('/og-image.jpg'))} />
   </head>
   <body class:list={['concept', `concept--${theme}`]} data-concept={slug} data-lang={lang}>
     <div class="concept-bar" role="region" aria-label={barText.badge}>

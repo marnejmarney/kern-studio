@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import { copy } from '@/data/i18n';
 import { projects, type ProjectContent } from '@/data/projects';
-import { contactHref, routes, sectionHref, type Lang, type ProjectSlug } from '@/data/routes';
+import { contactHref, routes, sectionHref, withBase, type Lang, type ProjectSlug } from '@/data/routes';
 import type { ImageMetadata } from 'astro';
 import restaurantHero from '@/assets/images/restaurant-hero.jpg';
 import autoHero from '@/assets/images/auto-hero.jpg';
@@ -247,7 +247,7 @@ const wave = Array.from({ length: 48 }, (_, i) => {
               <span class="mockup__baricon" aria-hidden="true">+</span>
             </div>
             <img
-              src={`/shots/${project.slug}-desktop.webp`}
+              src={withBase(`/shots/${project.slug}-desktop.webp`)}
               alt={`${project.name} — `}
               loading="lazy"
               width="1440"
@@ -265,7 +265,7 @@ const wave = Array.from({ length: 48 }, (_, i) => {
             <div class="mockup__phone">
               <span class="mockup__notch" aria-hidden="true"></span>
               <img
-                src={`/shots/${project.slug}-mobile.webp`}
+                src={withBase(`/shots/${project.slug}-mobile.webp`)}
                 alt={`${project.name} — `}
                 loading="lazy"
                 width="390"

@@ -1,6 +1,6 @@
 ---
 import { Image, getImage } from 'astro:assets';
-import type { Lang } from '@/data/routes';
+import { routes, type Lang } from '@/data/routes';
 import estateHero from '@/assets/images/estate-hero.jpg';
 import estateHouse1 from '@/assets/images/estate-house-1.jpg';
 import estateHouse2 from '@/assets/images/estate-house-2.jpg';
@@ -724,8 +724,8 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
       <div class="forma-footer__bottom">
         <span>© {new Date().getFullYear()} FORMA — {lang === 'cs' ? 'fiktivní koncept' : 'fictional concept'}</span>
         <div class="forma-footer__links">
-          <a href={lang === 'cs' ? '/projekty/real-estate/' : '/en/projects/real-estate/'}>{t.footer.case} ↗</a>
-          <a href={lang === 'cs' ? '/' : '/en/'}>{t.footer.back} ↗</a>
+          <a href={routes.project(lang, 'real-estate')}>{t.footer.case} ↗</a>
+          <a href={routes.home[lang]}>{t.footer.back} ↗</a>
         </div>
       </div>
     </div>

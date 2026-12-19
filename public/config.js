@@ -15,7 +15,10 @@
  *   "https://..."     -> any JSON endpoint accepting a POST with the inquiry.
  */
 window.KERN_CONFIG = {
-  contactEndpoint: '/api/contact',
+  // GitHub Pages is purely static (no Node server), so the bundled `/api/contact`
+  // endpoint does not exist there. Leaving it empty keeps the form honest:
+  // validation runs, nothing is sent and a prefilled mailto: fallback is offered.
+  contactEndpoint: /\.github\.io$/i.test(location.hostname) ? '' : '/api/contact',
   contactEmail: 'hello@kern.studio', // PLACEHOLDER — replace with your business e-mail
   instagramUrl: 'https://www.instagram.com/', // PLACEHOLDER — replace with your profile URL
   linkedinUrl: 'https://www.linkedin.com/', // PLACEHOLDER — replace with your company page

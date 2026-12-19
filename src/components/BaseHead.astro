@@ -1,5 +1,5 @@
 ---
-import { absoluteUrl, SITE_URL, type Lang } from '@/data/routes';
+import { absoluteUrl, withBase, type Lang } from '@/data/routes';
 import { copy } from '@/data/i18n';
 
 interface Props {
@@ -32,7 +32,7 @@ const canonical = absoluteUrl(currentPath);
 const altUrl = absoluteUrl(altPath);
 const csUrl = lang === 'cs' ? canonical : altUrl;
 const enUrl = lang === 'en' ? canonical : altUrl;
-const ogImageUrl = /^https?:\/\//.test(ogImage) ? ogImage : absoluteUrl(ogImage);
+const ogImageUrl = /^https?:\/\//.test(ogImage) ? ogImage : absoluteUrl(withBase(ogImage));
 const siteName = 'KERN®';
 const locale = copy[lang].meta.ogLocale;
 const alternates = lang === 'cs' ? ['en_US'] : ['cs_CZ'];
@@ -59,9 +59,9 @@ const structuredData = jsonLd
 <meta name="author" content="KERN®" />
 <meta name="generator" content={Astro.generator} />
 
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="apple-touch-icon" href="/favicon.svg" />
-<link rel="manifest" href="/site.webmanifest" />
+<link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+<link rel="apple-touch-icon" href={withBase('/favicon.svg')} />
+<link rel="manifest" href={withBase('/site.webmanifest')} />
 
 <!-- Open Graph -->
 <meta property="og:type" content={ogType} />
@@ -85,6 +85,6 @@ const structuredData = jsonLd
 
 <!-- Geo / language hints -->
 <meta name="language" content={lang === 'cs' ? 'Czech' : 'English'} />
-<link rel="sitemap" type="application/xml" href={`${SITE_URL}/sitemap-index.xml`} />
+<link rel="sitemap" type="application/xml" href={absoluteUrl(withBase('/sitemap-index.xml'))} />
 
 {structuredData.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}

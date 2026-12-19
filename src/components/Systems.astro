@@ -1,0 +1,725 @@
+---
+import { copy } from '@/data/i18n';
+import { contactHref, type Lang } from '@/data/routes';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const s = t.systems;
+const m = s.mock;
+
+const ctaHref = contactHref(lang, s.prefill);
+const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 9.8 9.8 2.2M3.6 2.2h6.2v6.2" stroke="currentColor" stroke-width="1.3"/></svg>`;
+---
+
+<section class="section systems" id="systems" data-spy="systems" aria-labelledby="systems-title">
+  <div class="wrap">
+    <header class="section-head systems__head" data-reveal-lines>
+      <p class="eyebrow section-head__eyebrow">{s.eyebrow}</p>
+      <div class="section-head__row">
+        <h2 class="display-light section-head__title" id="systems-title">
+          <span class="section-head__origin" aria-hidden="true">{s.origin}</span>
+          <span class="line-mask"><span>{s.title}</span></span>
+        </h2>
+        <div class="section-head__aside" data-reveal style="--reveal-delay: 180ms">
+          <p class="section-head__lead">{s.lead}</p>
+          <p class="systems__meta">{s.meta}</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Illustrative dashboard preview: decorative mock UI, real module list follows below -->
+    <div class="systems__console" aria-hidden="true" data-reveal="fade">
+      <div class="console__bar">
+        <span class="console__dots"><i></i><i></i><i></i></span>
+        <span class="console__name">{m.windowTitle}</span>
+        <span class="console__tag"><i></i>{m.tag}</span>
+      </div>
+
+      <div class="console__body">
+        <aside class="console__side">
+          <p class="console__side-label">{m.sidebarLabel}</p>
+          <ul>
+            {
+              m.sidebar.map((item, i) => (
+                <li class:list={{ 'is-active': i === 0 }}>
+                  <span>{String(i + 1).padStart(2, '0')}</span>
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+          <span class="console__side-foot">KERN® / INTERNAL</span>
+        </aside>
+
+        <div class="console__main">
+          <div class="console__head">
+            <div>
+              <p class="console__sub">{m.sub}</p>
+              <p class="console__title">{m.title}</p>
+            </div>
+            <span class="console__chip"><i></i>{m.aiChip}</span>
+          </div>
+
+          <div class="console__grid">
+            {
+              m.cards.map((card) => (
+                <div class="console-card">
+                  <div class="console-card__head">
+                    <span>{card.title}</span>
+                    <span class="console-card__more">•••</span>
+                  </div>
+                  <ul class="console-card__rows">
+                    {card.rows.map((row) => (
+                      <li>
+                        <span>{row[0]}</span>
+                        <em>{row[1]}</em>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            }
+
+            <div class="console-card console-card--ai">
+              <div class="console-card__head">
+                <span>{m.aiTitle}</span>
+                <span class="console-card__spark"><i></i><i></i><i></i></span>
+              </div>
+              <p class="console-card__ask">{m.aiAsk}</p>
+              <p class="console-card__answer">{m.aiAnswer}</p>
+            </div>
+          </div>
+
+          <p class="console__note">{m.footnote}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="systems__modules">
+      <div class="systems__modules-head">
+        <p class="eyebrow">{s.modulesLabel}</p>
+        <span class="systems__count" aria-hidden="true">{String(s.modules.length).padStart(2, '0')} {lang === 'cs' ? 'MODULŮ' : 'MODULES'}</span>
+      </div>
+
+      <ul class="systems__grid">
+        {
+          s.modules.map((mod, i) => (
+            <li class="system-card" data-reveal="fade" style={`--reveal-delay:${(i % 3) * 70}ms`}>
+              <span class="system-card__num" aria-hidden="true">{mod.num}</span>
+              <h3 class="system-card__name">{mod.name}</h3>
+              <p class="system-card__desc">{mod.desc}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="systems__cta" data-reveal="fade">
+      <div class="systems__cta-copy">
+        <p class="systems__cta-title">{s.ctaTitle}</p>
+        <p class="systems__cta-text">{s.ctaText}</p>
+      </div>
+      <a class="btn btn--solid systems__cta-btn" href={ctaHref} data-prefill={s.prefill} data-magnetic>
+        <span>{s.cta}</span>
+        <span class="btn__icon" aria-hidden="true" set:html={arrow} />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .systems {
+    padding-top: clamp(3.4rem, 6vw, 5.6rem);
+    background: transparent;
+  }
+
+  .systems__head {
+    margin-bottom: clamp(2rem, 4vw, 3.4rem);
+  }
+
+  .systems__head .section-head__origin {
+    margin-bottom: clamp(0.8rem, 1.4vw, 1.1rem);
+  }
+
+  .systems__head .section-head__title {
+    max-width: 18ch;
+    font-size: clamp(2.7rem, 7.4vw, 7.6rem);
+    color: var(--ink);
+  }
+
+  .systems__head .section-head__aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(1rem, 1.8vw, 1.4rem);
+    max-width: 62ch;
+  }
+
+  .systems__head .section-head__lead {
+    color: var(--muted);
+  }
+
+  .systems__meta {
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--line);
+    width: 100%;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    color: var(--accent-deep);
+  }
+
+  /* Console / illustrative dashboard -------------------------------------- */
+
+  .systems__console {
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: var(--r-xl);
+    background:
+      radial-gradient(52% 44% at 92% 0%, rgba(201, 162, 102, 0.16), transparent 70%),
+      radial-gradient(40% 42% at 0% 100%, rgba(255, 255, 255, 0.05), transparent 70%),
+      #0b0a09;
+    color: #f3efe8;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    isolation: isolate;
+    user-select: none;
+  }
+
+  .console__bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 3.2rem;
+    padding: 0.55rem clamp(1rem, 2vw, 1.6rem);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(255, 255, 255, 0.02);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .console__dots {
+    display: inline-flex;
+    gap: 0.34rem;
+  }
+
+  .console__dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .console__dots i:first-child {
+    background: var(--accent);
+  }
+
+  .console__name {
+    color: #f1ece4;
+  }
+
+  .console__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+    padding: 0.38rem 0.8rem;
+    border: 1px solid rgba(201, 162, 102, 0.34);
+    border-radius: var(--r-pill);
+    background: rgba(201, 162, 102, 0.09);
+    color: var(--accent-2);
+    font-size: 0.52rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .console__tag i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(201, 162, 102, 0.2);
+  }
+
+  .console__body {
+    display: grid;
+    grid-template-columns: minmax(190px, 220px) minmax(0, 1fr);
+    min-height: 500px;
+  }
+
+  .console__side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: clamp(1.1rem, 2vw, 1.6rem) clamp(0.9rem, 1.6vw, 1.25rem);
+    border-right: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(0, 0, 0, 0.22);
+  }
+
+  .console__side-label {
+    padding-inline: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.16em;
+    color: rgba(255, 255, 255, 0.36);
+  }
+
+  .console__side ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .console__side li {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.5rem 0.6rem;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #b8b2a8;
+    white-space: nowrap;
+  }
+
+  .console__side li span {
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.3);
+  }
+
+  .console__side li.is-active {
+    background: linear-gradient(90deg, rgba(201, 162, 102, 0.2), rgba(201, 162, 102, 0.04));
+    color: #ffffff;
+    box-shadow: inset 2px 0 0 var(--accent);
+  }
+
+  .console__side li.is-active span {
+    color: var(--accent);
+  }
+
+  .console__side-foot {
+    margin-top: auto;
+    padding-inline: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.48rem;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.24);
+  }
+
+  .console__main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: clamp(1.2rem, 2.4vw, 2.1rem);
+  }
+
+  .console__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.8rem 1.2rem;
+  }
+
+  .console__sub {
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  .console__title {
+    margin-top: 0.35rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 2.6vw, 2.4rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+  }
+
+  .console__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.04);
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.08em;
+    color: #d8d2c8;
+    white-space: nowrap;
+  }
+
+  .console__chip i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(201, 162, 102, 0.22);
+  }
+
+  .console__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+    margin-top: clamp(1.1rem, 2vw, 1.6rem);
+  }
+
+  .console-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 1rem 1.05rem;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: var(--r-md);
+    background: rgba(255, 255, 255, 0.028);
+  }
+
+  .console-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #efe9df;
+  }
+
+  .console-card__more {
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.28);
+  }
+
+  .console-card__rows {
+    margin-top: 0.7rem;
+  }
+
+  .console-card__rows li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.7rem;
+    padding: 0.56rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 0.74rem;
+    line-height: 1.3;
+    color: #d5cfc5;
+  }
+
+  .console-card__rows li > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .console-card__rows em {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    flex: none;
+    padding: 0.26rem 0.55rem;
+    border: 1px solid rgba(201, 162, 102, 0.24);
+    border-radius: var(--r-pill);
+    background: rgba(201, 162, 102, 0.08);
+    font-family: var(--font-mono);
+    font-size: 0.44rem;
+    font-style: normal;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    white-space: nowrap;
+  }
+
+  .console-card__rows em::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .console-card--ai {
+    border-color: rgba(201, 162, 102, 0.24);
+    background:
+      radial-gradient(80% 90% at 100% 0%, rgba(201, 162, 102, 0.18), transparent 70%),
+      rgba(255, 255, 255, 0.028);
+  }
+
+  .console-card__spark {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 11px;
+  }
+
+  .console-card__spark i {
+    width: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+
+  .console-card__spark i:nth-child(1) {
+    height: 5px;
+  }
+
+  .console-card__spark i:nth-child(2) {
+    height: 11px;
+  }
+
+  .console-card__spark i:nth-child(3) {
+    height: 7px;
+  }
+
+  .console-card__ask {
+    align-self: flex-end;
+    max-width: 92%;
+    margin-top: 0.85rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 12px 12px 4px 12px;
+    background: rgba(255, 255, 255, 0.07);
+    font-size: 0.74rem;
+    line-height: 1.45;
+    color: #f1ece4;
+  }
+
+  .console-card__answer {
+    max-width: 94%;
+    margin-top: 0.55rem;
+    padding-left: 0.7rem;
+    border-left: 1px solid rgba(201, 162, 102, 0.6);
+    font-size: 0.76rem;
+    line-height: 1.55;
+    color: #d9d3c9;
+  }
+
+  .console__note {
+    margin-top: auto;
+    padding-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    line-height: 1.6;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.32);
+  }
+
+  /* Modules --------------------------------------------------------------- */
+
+  .systems__modules {
+    margin-top: clamp(2.4rem, 5vw, 4.4rem);
+  }
+
+  .systems__modules-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1.5rem;
+    margin-bottom: clamp(1.1rem, 2vw, 1.6rem);
+  }
+
+  .systems__modules-head .eyebrow {
+    color: var(--ink);
+    border-color: var(--line);
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  .systems__count {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    color: var(--accent-deep);
+  }
+
+  .systems__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.7rem, 1.4vw, 1.1rem);
+  }
+
+  .system-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: clamp(170px, 16vw, 210px);
+    padding: clamp(1.15rem, 2vw, 1.7rem);
+    border: 1px solid rgba(12, 11, 10, 0.11);
+    border-radius: var(--r-lg);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.44), rgba(255, 255, 255, 0.16));
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+      transform 0.6s var(--ease),
+      border-color 0.45s ease,
+      box-shadow 0.6s var(--ease),
+      background-color 0.45s ease;
+  }
+
+  .system-card::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -28%;
+    z-index: -1;
+    width: 70%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201, 162, 102, 0.35), transparent 68%);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+
+  .system-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(201, 162, 102, 0.6);
+    box-shadow: 0 30px 54px -34px rgba(18, 14, 9, 0.45);
+  }
+
+  .system-card:hover::before {
+    opacity: 1;
+  }
+
+  .system-card__num {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    color: var(--accent-deep);
+  }
+
+  .system-card__name {
+    margin-top: 0.85rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 1.7vw, 1.55rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .system-card__desc {
+    margin-top: 0.55rem;
+    max-width: 34ch;
+    font-size: 0.86rem;
+    line-height: 1.62;
+    color: var(--muted);
+  }
+
+  /* CTA bar --------------------------------------------------------------- */
+
+  .systems__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.4rem 2.4rem;
+    margin-top: clamp(1.6rem, 3.2vw, 2.6rem);
+    padding: clamp(1.5rem, 3vw, 2.6rem) clamp(1.3rem, 3vw, 2.8rem);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: var(--r-xl);
+    background:
+      radial-gradient(46% 120% at 100% 0%, rgba(201, 162, 102, 0.2), transparent 70%),
+      radial-gradient(40% 120% at 0% 100%, rgba(255, 255, 255, 0.05), transparent 70%),
+      #0d0c0b;
+    color: #f3efe8;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .systems__cta-copy {
+    flex: 1 1 24rem;
+    max-width: 58ch;
+  }
+
+  .systems__cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.3vw, 2.05rem);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+    text-wrap: balance;
+  }
+
+  .systems__cta-text {
+    margin-top: 0.6rem;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: #a8a299;
+  }
+
+  .systems__cta-btn {
+    flex: none;
+  }
+
+  @media (max-width: 980px) {
+    .console__body {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+    }
+
+    .console__side {
+      display: none;
+    }
+
+    .systems__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 700px) {
+    .console__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .console__tag {
+      margin-left: 0;
+    }
+
+    .console__bar {
+      flex-wrap: wrap;
+      gap: 0.5rem 0.8rem;
+    }
+
+    .systems__cta-btn {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .systems__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .system-card {
+      min-height: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .system-card {
+      transition: none;
+    }
+
+    .system-card:hover {
+      transform: none;
+    }
+  }
+</style>

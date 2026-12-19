@@ -2,7 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ProjectDetail from '@/components/ProjectDetail.astro';
 import { getProject } from '@/data/projects';
-import { absoluteUrl, projectSlugs, routes, SITE_URL, type Lang, type ProjectSlug } from '@/data/routes';
+import { absoluteUrl, projectSlugs, routes, SITE_URL, withBase, type Lang, type ProjectSlug } from '@/data/routes';
 
 export function getStaticPaths() {
   return projectSlugs.map((slug) => ({ params: { slug } }));
@@ -27,7 +27,7 @@ const jsonLd = {
   isFamilyFriendly: true,
   genre: 'Web design concept',
   abstract: project.overview.lead,
-  image: absoluteUrl(`/shots/${slug}-desktop.webp`),
+  image: absoluteUrl(withBase(`/shots/${slug}-desktop.webp`)),
   workExample: {
     '@type': 'WebPage',
     name: `${project.name} — živý koncept`,

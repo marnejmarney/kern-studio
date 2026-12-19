@@ -6,7 +6,7 @@ interface Props {
   lang: Lang;
   altPath: string;
   currentPath: string;
-  activeNav?: 'home' | 'services' | 'work' | 'about' | 'contact';
+  activeNav?: 'home' | 'services' | 'work' | 'systems' | 'about' | 'contact';
   isHome?: boolean;
 }
 
@@ -21,6 +21,7 @@ const navItems = [
   { key: 'home', label: t.nav.home, href: sectionHref(lang, 'home'), section: 'home' },
   { key: 'services', label: t.nav.services, href: sectionHref(lang, 'services'), section: 'services' },
   { key: 'work', label: t.nav.work, href: sectionHref(lang, 'work'), section: 'work' },
+  { key: 'systems', label: t.nav.systems, href: sectionHref(lang, 'systems'), section: 'systems' },
   { key: 'about', label: t.nav.about, href: sectionHref(lang, 'about'), section: 'about' },
   { key: 'contact', label: t.nav.contact, href: sectionHref(lang, 'contact'), section: 'contact' },
 ] as const;

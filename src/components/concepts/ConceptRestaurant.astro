@@ -1,6 +1,6 @@
 ---
 import { Image, getImage } from 'astro:assets';
-import type { Lang } from '@/data/routes';
+import { routes, type Lang } from '@/data/routes';
 import restaurantHero from '@/assets/images/restaurant-hero.jpg';
 import restaurantInterior from '@/assets/images/restaurant-interior.jpg';
 import restaurantAmbience from '@/assets/images/restaurant-ambience.jpg';
@@ -730,8 +730,8 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
       <div class="noir-footer__bottom">
         <span>© {new Date().getFullYear()} NOIR — {lang === 'cs' ? 'fiktivní koncept' : 'fictional concept'}</span>
         <div class="noir-footer__links">
-          <a href={lang === 'cs' ? '/projekty/restaurant/' : '/en/projects/restaurant/'}>{t.footer.case} ↗</a>
-          <a href={lang === 'cs' ? '/' : '/en/'}>{t.footer.back} ↗</a>
+          <a href={routes.project(lang, 'restaurant')}>{t.footer.case} ↗</a>
+          <a href={routes.home[lang]}>{t.footer.back} ↗</a>
         </div>
       </div>
     </div>

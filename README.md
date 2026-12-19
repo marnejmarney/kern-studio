@@ -35,7 +35,7 @@ Other scripts:
 
 | Page | Czech | English |
 | --- | --- | --- |
-| Home (one-page: hero, services, work, project mosaic, AI, why, process, about, contact) | `/` | `/en/` |
+| Home (one-page: hero, services, work, business-systems dashboard, project mosaic, AI, why, process, about, contact) | `/` | `/en/` |
 | Project case study (concept) | `/projekty/<slug>/` | `/en/projects/<slug>/` |
 | Live concept site (standalone design) | `/koncepty/<slug>/` | `/en/concepts/<slug>/` |
 | Privacy policy | `/ochrana-osobnich-udaju/` | `/en/privacy/` |
@@ -54,23 +54,32 @@ counterpart in the other language.
 ```
 public/
   config.js            Runtime configuration (contact endpoint, e-mail, social links)
-  favicon.svg  robots.txt  site.webmanifest  og-image.jpg
+  favicon.svg  og-image.jpg
   shots/               Desktop / mobile screenshots of the four concept sites
 scripts/
   screenshots.mjs      Playwright-core capture of concept screenshots + OG image
 server.mjs             Express: serves dist/ and handles POST /api/contact
 src/
   assets/images/       Source photography (Unsplash, displayed in full colour)
-  components/          Homepage sections (Hero, Services, Work, DiamondStrip, AiSection, AiDemo,
-                       WhyKern, Process, About, Contact, …), ProjectDetail, LegalPage, BaseHead,
-                       Header, Footer
+  components/          Homepage sections (Hero, Services, Work, Systems, DiamondStrip, AiSection,
+                       AiDemo, WhyKern, Process, About, Contact, …), ProjectDetail, LegalPage,
+                       BaseHead, Header, Footer
   components/concepts/ Four self-contained concept sites (NOIR, VANTA, FORMA, KERN VOICE)
   data/                i18n.ts (all CS/EN copy), projects.ts (case studies), legal.ts, routes.ts
   layouts/             BaseLayout (main site), ConceptLayout (standalone concepts)
-  pages/               Routes (see table above)
+  pages/               Routes (see table above), plus robots.txt.ts and site.webmanifest.ts
   scripts/             main.ts, hero-canvas.ts, ai-demo.ts, contact.ts
   styles/              global.css (design system), concept.css (shared concept reset)
 ```
+
+### Business systems section
+
+The homepage includes a **Firemní systémy / Business systems** section (after Work) that presents
+KERN's custom internal software capability: an illustrative dark dashboard preview ("KERN OS",
+clearly labelled as sample data, not client data) and an 11-module grid — Overview, Service,
+Attendance, Assets, AI assistant, Revit agent, Tasks & maintenance, Documents, Customers,
+Employees and Company server. Its CTA prefills the contact form with the *Internal system /
+dashboard* project type (`custom-system`).
 
 ### Design system
 
@@ -97,8 +106,9 @@ Fontsource — no third-party font requests.
 
 ## Configuration before launch
 
-1. **Production domain** — set `site` in `astro.config.mjs` (used for canonical URLs, `hreflang`,
-   Open Graph, JSON-LD and `sitemap-index.xml`). The placeholder is `https://kern.studio`.
+1. **Production domain** — edit `site` in `astro.config.mjs` (used for canonical URLs, `hreflang`,
+   Open Graph, JSON-LD and `sitemap-index.xml`). The placeholder is `https://kern.studio`; the
+   `SITE_URL` and `BASE_PATH` environment variables override it at build time (used by GitHub Pages).
 2. **Runtime config** — edit `public/config.js` (no rebuild needed):
    - `contactEndpoint` — `"/api/contact"` for the bundled server, any HTTPS JSON endpoint, or `""`
      to disable sending.
@@ -130,6 +140,24 @@ npm start            # http://localhost:4321 — dist/ + /api/contact
 
 `server.mjs` can be deployed to any Node.js host; or set `contactEndpoint` to a serverless /
 third-party form endpoint and deploy `dist/` as pure static files.
+
+### GitHub Pages demo
+
+Every push to `main` (or a manual **Actions → Deploy to GitHub Pages → Run workflow**) builds and
+publishes the static site via `.github/workflows/deploy.yml`:
+
+**https://marnejmarney.github.io/kern-studio/**
+
+- The workflow builds with `SITE_URL=https://marnejmarney.github.io` and `BASE_PATH=/kern-studio`.
+  Both are optional; without them `npm run build` targets `https://kern.studio` at the root, exactly
+  as before. `routes.ts` prefixes internal routes and assets with the base, and `robots.txt` /
+  `site.webmanifest` are generated as endpoints so they follow it too.
+- GitHub Pages is static-only, so `server.mjs` and `/api/contact` are not available there.
+  `public/config.js` detects a `*.github.io` hostname and leaves `contactEndpoint` empty: the form
+  still validates and then honestly says delivery is not configured, offering a prefilled `mailto:`
+  fallback. No message is sent and no success is faked.
+- To launch on your own domain instead, point the host at `dist/` and either run `server.mjs` or set
+  a real `contactEndpoint` in `public/config.js`.
 
 ---
 

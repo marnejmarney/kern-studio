@@ -1,6 +1,6 @@
 ---
 import { Image, getImage } from 'astro:assets';
-import type { Lang } from '@/data/routes';
+import { routes, type Lang } from '@/data/routes';
 import autoHero from '@/assets/images/auto-hero.jpg';
 import autoGarage from '@/assets/images/auto-garage.jpg';
 import autoFront from '@/assets/images/auto-front.jpg';
@@ -627,8 +627,8 @@ const serviceOptions = [
       <div class="vanta-footer__bottom">
         <span>© {new Date().getFullYear()} VANTA — {lang === 'cs' ? 'fiktivní koncept' : 'fictional concept'}</span>
         <div class="vanta-footer__links">
-          <a href={lang === 'cs' ? '/projekty/automotive/' : '/en/projects/automotive/'}>{t.footer.case} ↗</a>
-          <a href={lang === 'cs' ? '/' : '/en/'}>{t.footer.back} ↗</a>
+          <a href={routes.project(lang, 'automotive')}>{t.footer.case} ↗</a>
+          <a href={routes.home[lang]}>{t.footer.back} ↗</a>
         </div>
       </div>
     </div>

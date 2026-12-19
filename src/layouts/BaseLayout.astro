@@ -7,7 +7,7 @@ import '@/styles/global.css';
 import BaseHead from '@/components/BaseHead.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
-import type { Lang } from '@/data/routes';
+import { withBase, type Lang } from '@/data/routes';
 
 interface Props {
   title: string;
@@ -21,7 +21,7 @@ interface Props {
   noindex?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   page?: 'home' | 'project' | 'legal' | 'not-found';
-  activeNav?: 'home' | 'services' | 'work' | 'about' | 'contact';
+  activeNav?: 'home' | 'services' | 'work' | 'systems' | 'about' | 'contact';
   isHome?: boolean;
 }
 
@@ -57,7 +57,7 @@ const {
       noindex={noindex}
       jsonLd={jsonLd}
     />
-    <script is:inline src="/config.js"></script>
+    <script is:inline src={withBase('/config.js')}></script>
     <script is:inline>
       document.documentElement.classList.remove('no-js');
       try {
