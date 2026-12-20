@@ -1,10 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import { copy } from '@/data/i18n';
 import type { Lang } from '@/data/routes';
-import serviceWeb from '@/assets/images/restaurant-ambience.jpg';
-import serviceVoice from '@/assets/images/auto-garage.jpg';
-import serviceSystems from '@/assets/images/auto-hero.jpg';
+import ServiceDemo from '@/components/ServiceDemo.astro';
 
 interface Props {
   lang: Lang;
@@ -17,22 +14,11 @@ const s = t.services;
 const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 9.8 9.8 2.2M3.6 2.2h6.2v6.2" stroke="currentColor" stroke-width="1.3"/></svg>`;
 const check = `<svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m2.4 7.4 2.9 2.9 6.3-6.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
+// Each service shows a live demo of itself instead of a stock photo.
 const media = [
-  {
-    src: serviceWeb,
-    alt: lang === 'cs' ? 'Teplé světlo restauračního interiéru s hosty u stolu' : 'Warm light of a restaurant interior with guests at a table',
-    label: 'DESIGN / CODE / CONTENT',
-  },
-  {
-    src: serviceVoice,
-    alt: lang === 'cs' ? 'Sportovní vozy v tmavém ateliéru pod bodovým světlem' : 'Sports cars in a dark atelier under spotlights',
-    label: 'VOICE / AI / AUTOMATION',
-  },
-  {
-    src: serviceSystems,
-    alt: lang === 'cs' ? 'Tmavý automobil v pohybu na večerní silnici' : 'Dark car in motion on an evening road',
-    label: 'SYSTEMS / DATA / FLOW',
-  },
+  { kind: 'web' as const, label: 'DESIGN / CODE / CONTENT' },
+  { kind: 'voice' as const, label: 'VOICE / AI / AUTOMATION' },
+  { kind: 'flow' as const, label: 'SYSTEMS / DATA / FLOW' },
 ];
 ---
 
@@ -58,7 +44,7 @@ const media = [
     <div class="services__list">
       {
         s.items.map((item, i) => (
-          <article class={`service service--${item.num}`} data-reveal="fade">
+          <article class={`service service--${item.num}`} data-reveal="fade" style={`--i:${i}`}>
             <div class="service__intro">
               <div class="service__meta">
                 <span class="service__num" aria-hidden="true">{item.num}</span>
@@ -81,14 +67,7 @@ const media = [
             </div>
 
             <div class="service__media">
-              <Image
-                src={media[i].src}
-                alt={media[i].alt}
-                class="service__img"
-                widths={[600, 900, 1200, 1600]}
-                sizes="(max-width: 900px) 100vw, 52vw"
-                loading="lazy"
-              />
+              <ServiceDemo kind={media[i].kind} lang={lang} />
               <span class="service__media-tag">
                 <i aria-hidden="true" />
                 {media[i].label}
@@ -334,8 +313,7 @@ const media = [
     z-index: 1;
     pointer-events: none;
     background:
-      linear-gradient(90deg, var(--card) 0%, rgba(13, 12, 11, 0.72) 10%, rgba(13, 12, 11, 0) 44%),
-      linear-gradient(0deg, rgba(13, 12, 11, 0.55) 0%, rgba(13, 12, 11, 0) 34%);
+      linear-gradient(90deg, var(--card) 0%, rgba(13, 12, 11, 0) 12%);
   }
 
   .service__media :global(.service__img) {
@@ -392,14 +370,16 @@ const media = [
 
     .service__media {
       order: -1;
-      aspect-ratio: 16 / 10;
       min-height: 0;
     }
 
+    /* the demo sets the height on small screens */
+    .service__media :global(.demo) {
+      position: relative;
+    }
+
     .service__media::after {
-      background:
-        linear-gradient(0deg, var(--card) 0%, rgba(13, 12, 11, 0.6) 9%, rgba(13, 12, 11, 0) 36%),
-        linear-gradient(180deg, rgba(13, 12, 11, 0.35) 0%, rgba(13, 12, 11, 0) 30%);
+      background: linear-gradient(0deg, var(--card) 0%, rgba(13, 12, 11, 0) 8%);
     }
   }
 
@@ -408,14 +388,36 @@ const media = [
       grid-template-columns: 1fr;
     }
 
-    .service__media {
-      aspect-ratio: 16 / 11;
-    }
-
     .service__media-tag {
       right: 0.85rem;
       bottom: 0.85rem;
       font-size: 0.5rem;
+    }
+  }
+
+  /* Stacking deck: each card pins under the header and the next one slides
+     over it; the covered card sinks back and dims (--stack is set from JS). */
+  @media (min-width: 901px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
+    .services__list {
+      gap: clamp(2.5rem, 6vh, 4rem);
+    }
+
+    .service {
+      position: sticky;
+      top: calc(96px + var(--i, 0) * 16px);
+      scale: calc(1 - var(--stack, 0) * 0.06);
+      transform-origin: 50% 0;
+    }
+
+    .service::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      border-radius: inherit;
+      background: #0a0908;
+      opacity: calc(var(--stack, 0) * 0.7);
+      pointer-events: none;
     }
   }
 </style>

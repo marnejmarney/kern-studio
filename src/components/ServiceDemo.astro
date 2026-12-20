@@ -1,0 +1,864 @@
+---
+/**
+ * Live, looping mini-demos shown next to each service instead of a photo:
+ *  - web:   a page builds itself from a wireframe into a finished site
+ *  - voice: an AI receptionist takes a call, with waveform and transcript
+ *  - flow:  an inquiry travels through an automation, step by step
+ * Pure CSS loops; they only run while on screen (`.is-playing`, set in
+ * scripts/signature.ts) and show their finished state with reduced motion.
+ */
+import type { Lang } from '@/data/routes';
+
+interface Props {
+  kind: 'web' | 'voice' | 'flow';
+  lang: Lang;
+}
+
+const { kind, lang } = Astro.props;
+
+const copy = {
+  cs: {
+    url: 'kavarna-kern.cz',
+    nav: ['Menu', 'O nás', 'Kontakt'],
+    title: ['Čerstvá káva,', 'každé ráno.'],
+    lead: 'Pražírna a kavárna v centru města.',
+    button: 'Rezervovat stůl',
+    score: 'PageSpeed 100 · LCP 0,9 s',
+    callLabel: 'Příchozí hovor',
+    caller: 'Autoservis Novák',
+    number: '+420 ••• ••• 214',
+    you: 'Zákazník',
+    ai: 'AI recepční',
+    lines: [
+      ['you', 'Dobrý den, potřeboval bych přezout pneumatiky.'],
+      ['ai', 'Rád pomůžu. Ve čtvrtek mám volno v 9:30, hodí se vám?'],
+      ['you', 'Ano, to je ideální.'],
+      ['ai', 'Zapsáno. Potvrzení vám pošlu SMS.'],
+    ],
+    booked: 'Termín zapsán · čt 9:30 · SMS odeslána',
+    steps: [
+      ['Nová poptávka z webu', 'Jan Dvořák · web na míru'],
+      ['AI ji vyhodnotí', 'Priorita: vysoká'],
+      ['Zápis do CRM', 'Kontakt a úkol pro obchod'],
+      ['Nabídka odeslána', 'PDF · e-mailem'],
+      ['Připomínka za 3 dny', 'Automaticky'],
+    ],
+    saved: 'Ušetřeno tento týden',
+    hours: 'h',
+  },
+  en: {
+    url: 'kern-coffee.com',
+    nav: ['Menu', 'About', 'Contact'],
+    title: ['Fresh coffee,', 'every morning.'],
+    lead: 'Roastery and café in the city centre.',
+    button: 'Book a table',
+    score: 'PageSpeed 100 · LCP 0.9 s',
+    callLabel: 'Incoming call',
+    caller: 'Novak Car Service',
+    number: '+420 ••• ••• 214',
+    you: 'Caller',
+    ai: 'AI receptionist',
+    lines: [
+      ['you', 'Hi, I need my tyres changed.'],
+      ['ai', 'Happy to help. Thursday at 9:30 is free. Does that suit you?'],
+      ['you', 'Yes, perfect.'],
+      ['ai', 'Booked. I will send you a confirmation by text.'],
+    ],
+    booked: 'Booked · Thu 9:30 · text sent',
+    steps: [
+      ['New inquiry from the website', 'Jan Dvořák · custom website'],
+      ['AI qualifies it', 'Priority: high'],
+      ['Saved to the CRM', 'Contact and task for sales'],
+      ['Quote sent', 'PDF · by email'],
+      ['Reminder in 3 days', 'Automatic'],
+    ],
+    saved: 'Saved this week',
+    hours: 'h',
+  },
+}[lang];
+
+const bars = Array.from({ length: 34 }, (_, i) => ({
+  i,
+  h: (0.35 + Math.abs(Math.sin(i * 1.7) * 0.65)).toFixed(2),
+}));
+---
+
+<div class={`demo demo--${kind}`} data-demo aria-hidden="true">
+  {
+    kind === 'web' && (
+      <div class="web">
+        <div class="web__bar">
+          <span class="web__dots"><i /><i /><i /></span>
+          <span class="web__url">{copy.url}</span>
+        </div>
+        <div class="web__page">
+          <div class="web__nav">
+            <span class="b b--logo" style="--d: 0"><span class="fin">KERN</span></span>
+            <span class="web__links">
+              {copy.nav.map((item, i) => <span class="b b--link" style={`--d: ${0.2 + i * 0.1}`}><span class="fin">{item}</span></span>)}
+            </span>
+          </div>
+          <div class="web__hero">
+            <span class="b b--h1" style="--d: 1"><span class="fin">{copy.title[0]}</span></span>
+            <span class="b b--h1" style="--d: 1.3"><span class="fin">{copy.title[1]}</span></span>
+            <span class="b b--p" style="--d: 1.7"><span class="fin">{copy.lead}</span></span>
+            <span class="b b--btn" style="--d: 2.1"><span class="fin">{copy.button}</span></span>
+          </div>
+          <span class="b b--img" style="--d: 2.5"><span class="fin" /></span>
+          <div class="web__cards">
+            {[0, 1, 2].map((i) => <span class="b b--card" style={`--d: ${2.9 + i * 0.2}`}><span class="fin" /></span>)}
+          </div>
+          <span class="web__cursor" />
+        </div>
+        <span class="web__score">{copy.score}</span>
+      </div>
+    )
+  }
+
+  {
+    kind === 'voice' && (
+      <div class="call">
+        <div class="call__head">
+          <span class="call__live"><i />{copy.callLabel}</span>
+          <span class="call__time">00:27</span>
+        </div>
+        <p class="call__who">
+          <strong>{copy.caller}</strong>
+          <span>{copy.number}</span>
+        </p>
+        <div class="call__wave">
+          {bars.map((b) => <i style={`--h: ${b.h}; --i: ${b.i}`} />)}
+        </div>
+        <ol class="call__lines">
+          {copy.lines.map(([who, text], i) => (
+            <li class={`call__line call__line--${who}`} style={`--d: ${i * 1.6}`}>
+              <span>{who === 'ai' ? copy.ai : copy.you}</span>
+              {text}
+            </li>
+          ))}
+        </ol>
+        <p class="call__booked" style="--d: 6.6">
+          <svg viewBox="0 0 14 14" fill="none"><path d="m2.4 7.4 2.9 2.9 6.3-6.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          {copy.booked}
+        </p>
+      </div>
+    )
+  }
+
+  {
+    kind === 'flow' && (
+      <div class="flow">
+        <ol class="flow__steps">
+          {copy.steps.map(([title, sub], i) => (
+            <li class="flow__step" style={`--d: ${i * 1.1}`}>
+              <span class="flow__dot">{String(i + 1).padStart(2, '0')}</span>
+              <span class="flow__text">
+                <strong>{title}</strong>
+                <span>{sub}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+        <div class="flow__saved">
+          <span>{copy.saved}</span>
+          <strong><span class="flow__count" />&nbsp;{copy.hours}</strong>
+        </div>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  @property --n {
+    syntax: '<integer>';
+    inherits: false;
+    initial-value: 0;
+  }
+
+  .demo {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: grid;
+    place-items: center;
+    padding: clamp(1.4rem, 3vw, 2.6rem) clamp(1.2rem, 3vw, 2.6rem) clamp(4rem, 6vw, 4.8rem);
+    background:
+      radial-gradient(60% 60% at 70% 30%, rgba(201, 162, 102, 0.12), transparent 70%),
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 28px 28px,
+      #0f0e0c;
+    font-family: var(--font-body);
+    color: #ece6dc;
+    --loop: 10s;
+  }
+
+  /* Loops only run on screen. */
+  .demo * {
+    animation-play-state: paused !important;
+  }
+
+  .demo:global(.is-playing) * {
+    animation-play-state: running !important;
+  }
+
+  /* ---------------------------------------------------------------- web */
+
+  .web {
+    position: relative;
+    width: min(100%, 430px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    background: #f4f0e9;
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8);
+    overflow: visible;
+  }
+
+  .web__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.55rem 0.8rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 14px 14px 0 0;
+    background: #e7e2d9;
+  }
+
+  .web__dots {
+    display: flex;
+    gap: 5px;
+  }
+
+  .web__dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.16);
+  }
+
+  .web__url {
+    flex: 1;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.7);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: #6d675e;
+  }
+
+  .web__page {
+    position: relative;
+    display: grid;
+    gap: 0.8rem;
+    padding: 1rem 1.1rem 1.2rem;
+    color: #15120e;
+  }
+
+  .web__nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .web__links {
+    display: flex;
+    gap: 0.6rem;
+  }
+
+  .web__hero {
+    display: grid;
+    justify-items: start;
+    gap: 0.3rem;
+  }
+
+  .web__cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+
+  /* Every block is a dashed wireframe box; its finished version fades in. */
+  .b {
+    position: relative;
+    display: inline-block;
+    border: 1px dashed rgba(21, 18, 14, 0.28);
+    border-radius: 4px;
+    line-height: 1.15;
+  }
+
+  .fin {
+    display: block;
+    opacity: 0;
+    animation: demo-build var(--loop) var(--ease) infinite both;
+    animation-delay: calc(var(--d) * 0.32s);
+  }
+
+  @keyframes demo-build {
+    0%,
+    6% {
+      opacity: 0;
+      transform: translateY(4px);
+      filter: blur(3px);
+    }
+    14%,
+    80% {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+    90%,
+    100% {
+      opacity: 0;
+      transform: none;
+      filter: blur(3px);
+    }
+  }
+
+  .b--logo .fin {
+    padding: 0.1rem 0.3rem;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+  }
+
+  .b--link .fin {
+    padding: 0.05rem 0.25rem;
+    font-size: 0.56rem;
+    font-weight: 600;
+    color: #5d574e;
+  }
+
+  .b--h1 .fin {
+    padding: 0 0.2rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 2vw, 1.55rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .b--p .fin {
+    padding: 0.1rem 0.2rem;
+    font-size: 0.62rem;
+    color: #6d675e;
+  }
+
+  .b--btn {
+    margin-top: 0.35rem;
+    border-radius: 999px;
+  }
+
+  .b--btn .fin {
+    padding: 0.42rem 0.85rem;
+    border-radius: 999px;
+    background: #15120e;
+    color: #f4f0e9;
+    font-size: 0.6rem;
+    font-weight: 700;
+  }
+
+  .b--img {
+    display: block;
+    height: clamp(70px, 9vw, 100px);
+    border-radius: 8px;
+  }
+
+  .b--img .fin {
+    height: 100%;
+    border-radius: 7px;
+    background:
+      radial-gradient(60% 90% at 25% 30%, rgba(255, 230, 190, 0.85), transparent 60%),
+      linear-gradient(120deg, #6b4a2b, #2d1f13 60%, #c9a266);
+  }
+
+  .b--card {
+    display: block;
+    height: 40px;
+    border-radius: 6px;
+  }
+
+  .b--card .fin {
+    height: 100%;
+    border-radius: 5px;
+    background: #e3ddd2;
+  }
+
+  .web__cursor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid #15120e;
+    background: rgba(201, 162, 102, 0.5);
+    animation: demo-cursor var(--loop) var(--ease-io) infinite both;
+  }
+
+  @keyframes demo-cursor {
+    0%,
+    40% {
+      opacity: 0;
+      transform: translate(320px, 230px);
+    }
+    48% {
+      opacity: 1;
+      transform: translate(300px, 210px);
+    }
+    58%,
+    62% {
+      opacity: 1;
+      transform: translate(70px, 132px) scale(1);
+    }
+    64% {
+      transform: translate(70px, 132px) scale(0.7);
+    }
+    68%,
+    80% {
+      opacity: 1;
+      transform: translate(70px, 132px) scale(1);
+    }
+    88%,
+    100% {
+      opacity: 0;
+      transform: translate(70px, 132px);
+    }
+  }
+
+  .web__score {
+    position: absolute;
+    right: -0.8rem;
+    bottom: -1rem;
+    padding: 0.45rem 0.8rem;
+    border: 1px solid rgba(201, 162, 102, 0.5);
+    border-radius: 999px;
+    background: #15120e;
+    color: var(--accent-2);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.6);
+    animation: demo-pop var(--loop) var(--ease) infinite both;
+  }
+
+  @keyframes demo-pop {
+    0%,
+    64% {
+      opacity: 0;
+      transform: translateY(8px) scale(0.92);
+    }
+    70%,
+    84% {
+      opacity: 1;
+      transform: none;
+    }
+    92%,
+    100% {
+      opacity: 0;
+      transform: none;
+    }
+  }
+
+  /* -------------------------------------------------------------- voice */
+
+  .demo--voice {
+    --loop: 12s;
+  }
+
+  .call {
+    display: grid;
+    gap: 0.9rem;
+    width: min(100%, 420px);
+    padding: 1.1rem 1.2rem 1.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8);
+  }
+
+  .call__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #9d968c;
+  }
+
+  .call__live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .call__live i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #6fcf8e;
+    box-shadow: 0 0 0 4px rgba(111, 207, 142, 0.16);
+  }
+
+  .call__who {
+    display: grid;
+    gap: 0.1rem;
+  }
+
+  .call__who strong {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .call__who span {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: #8f897f;
+  }
+
+  .call__wave {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 34px;
+  }
+
+  .call__wave i {
+    flex: 1;
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--accent-2), var(--accent-deep));
+    transform: scaleY(calc(var(--h) * 0.4));
+    animation: demo-wave 1.1s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * -0.09s);
+  }
+
+  @keyframes demo-wave {
+    to {
+      transform: scaleY(var(--h));
+    }
+  }
+
+  .call__lines {
+    display: grid;
+    gap: 0.45rem;
+    min-height: 9.4rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .call__line {
+    max-width: 88%;
+    padding: 0.45rem 0.7rem;
+    border-radius: 12px;
+    font-size: 0.72rem;
+    line-height: 1.4;
+    opacity: 0;
+    animation: demo-line var(--loop) var(--ease) infinite both;
+    animation-delay: calc(var(--d) * 1s);
+  }
+
+  .call__line span {
+    display: block;
+    margin-bottom: 0.1rem;
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #8f897f;
+  }
+
+  .call__line--you {
+    justify-self: start;
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .call__line--ai {
+    justify-self: end;
+    background: rgba(201, 162, 102, 0.16);
+    border: 1px solid rgba(201, 162, 102, 0.3);
+  }
+
+  .call__line--ai span {
+    color: var(--accent-2);
+  }
+
+  @keyframes demo-line {
+    0% {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    5%,
+    62% {
+      opacity: 1;
+      transform: none;
+    }
+    70%,
+    100% {
+      opacity: 0;
+      transform: none;
+    }
+  }
+
+  .call__booked {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-self: start;
+    padding: 0.45rem 0.8rem;
+    border-radius: 999px;
+    background: rgba(111, 207, 142, 0.12);
+    border: 1px solid rgba(111, 207, 142, 0.35);
+    color: #a9e7bd;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+    opacity: 0;
+    animation: demo-booked var(--loop) var(--ease) infinite both;
+  }
+
+  .call__booked svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  @keyframes demo-booked {
+    0%,
+    55% {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    60%,
+    84% {
+      opacity: 1;
+      transform: none;
+    }
+    92%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* --------------------------------------------------------------- flow */
+
+  .demo--flow {
+    --loop: 9s;
+  }
+
+  .flow {
+    display: grid;
+    gap: 1.2rem;
+    width: min(100%, 400px);
+  }
+
+  .flow__steps {
+    position: relative;
+    display: grid;
+    gap: 0.55rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* the wire, and the pulse travelling along it */
+  .flow__steps::before,
+  .flow__steps::after {
+    content: '';
+    position: absolute;
+    top: 1.2rem;
+    bottom: 1.2rem;
+    left: 1.2rem;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .flow__steps::after {
+    background: linear-gradient(180deg, transparent, var(--accent-2), transparent);
+    height: 3.2rem;
+    bottom: auto;
+    animation: demo-pulse var(--loop) var(--ease-io) infinite both;
+  }
+
+  @keyframes demo-pulse {
+    0% {
+      transform: translateY(-1.6rem);
+      opacity: 0;
+    }
+    5% {
+      opacity: 1;
+    }
+    60% {
+      transform: translateY(calc(100% * 4.2));
+      opacity: 1;
+    }
+    66%,
+    100% {
+      transform: translateY(calc(100% * 4.2));
+      opacity: 0;
+    }
+  }
+
+  .flow__step {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.55rem 0.8rem 0.55rem 0.4rem;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.02);
+    animation: demo-step var(--loop) var(--ease) infinite both;
+    animation-delay: calc(var(--d) * 1s);
+  }
+
+  @keyframes demo-step {
+    0% {
+      border-color: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    4%,
+    60% {
+      border-color: rgba(201, 162, 102, 0.45);
+      background: rgba(201, 162, 102, 0.1);
+    }
+    70%,
+    100% {
+      border-color: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.02);
+    }
+  }
+
+  .flow__dot {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: #0f0e0c;
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    color: #a19b91;
+  }
+
+  .flow__step:nth-child(n) .flow__dot {
+    animation: demo-dot var(--loop) var(--ease) infinite both;
+    animation-delay: inherit;
+  }
+
+  @keyframes demo-dot {
+    0% {
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #a19b91;
+      box-shadow: none;
+    }
+    4%,
+    60% {
+      border-color: var(--accent);
+      color: var(--accent-2);
+      box-shadow: 0 0 0 4px rgba(201, 162, 102, 0.14);
+    }
+    70%,
+    100% {
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #a19b91;
+      box-shadow: none;
+    }
+  }
+
+  .flow__text {
+    display: grid;
+    gap: 0.05rem;
+    min-width: 0;
+  }
+
+  .flow__text strong {
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .flow__text span {
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    color: #8f897f;
+  }
+
+  .flow__saved {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #9d968c;
+  }
+
+  .flow__saved strong {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    text-transform: none;
+    color: #fff;
+  }
+
+  .flow__count {
+    counter-reset: n var(--n);
+    animation: demo-count var(--loop) var(--ease-io) infinite both;
+  }
+
+  .flow__count::before {
+    content: '+' counter(n);
+  }
+
+  @keyframes demo-count {
+    0%,
+    10% {
+      --n: 0;
+    }
+    62%,
+    90% {
+      --n: 14;
+    }
+    100% {
+      --n: 0;
+    }
+  }
+
+  /* --------------------------------------------------- reduced motion */
+
+  @media (prefers-reduced-motion: reduce) {
+    .demo * {
+      animation: none !important;
+    }
+
+    .fin,
+    .call__line,
+    .call__booked,
+    .web__score {
+      opacity: 1;
+    }
+
+    .web__cursor,
+    .flow__steps::after {
+      display: none;
+    }
+
+    .flow__count::before {
+      content: '+14';
+    }
+  }
+
+  @media (max-width: 520px) {
+    .web__score {
+      right: 0.4rem;
+    }
+  }
+</style>

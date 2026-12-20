@@ -41,7 +41,8 @@ const cs = {
     scroll: 'POSOUVAT',
     side: 'DESIGN × TECHNOLOGIE × AI',
     index: '(01) — DIGITÁLNÍ STUDIO',
-    canvasLabel: 'Abstraktní světelná geometrie reagující na pohyb myši',
+    canvasLabel: 'Skleněný monogram MD, který láme plynoucí tmavé světlo',
+    kernLabel: 'Kerning',
   },
   ticker: [
     'WEB DESIGN',
@@ -640,7 +641,8 @@ const en: typeof cs = {
     scroll: 'SCROLL TO DISCOVER',
     side: 'DESIGN × TECHNOLOGY × AI',
     index: '(01) — DIGITAL STUDIO',
-    canvasLabel: 'Abstract light geometry reacting to mouse movement',
+    canvasLabel: 'Glass MD monogram refracting a flowing dark light field',
+    kernLabel: 'Kerning',
   },
   ticker: [
     'WEB DESIGN',

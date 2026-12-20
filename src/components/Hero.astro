@@ -9,12 +9,26 @@ interface Props {
 const { lang } = Astro.props;
 const t = copy[lang];
 const h = t.hero;
-// Rotating "scroll" ring: repeat the label as many times as fits the circle
-// (r = 36 → ~226 units, ~37 mono characters) and stretch it to close the loop
-// exactly, so the text never overlaps itself in any language.
-const scrollUnit = `${h.scroll} • `;
-const scrollRing = scrollUnit.repeat(Math.max(1, Math.round(37 / scrollUnit.length)));
-const scrollPathLength = 225;
+// Kerning headline: every letter is its own span with a spread factor (--s).
+// Letters start far apart and "kern" together; scrolling away spreads them again.
+let letterIndex = 0;
+const totalLetters = `${h.line1}${h.line2a}${h.line2b}`.replace(/\s/g, '').length;
+const seeded = (n: number) => {
+  const x = Math.sin(n * 91.17) * 43758.5453;
+  return x - Math.floor(x);
+};
+const letters = (text: string) =>
+  text.split(' ').map((word) => ({
+    word,
+    chars: Array.from(word).map((char) => {
+      const i = letterIndex++;
+      const centre = (totalLetters - 1) / 2;
+      const spread = ((i - centre) / centre) * 0.9 + (seeded(i + 1) - 0.5) * 0.5;
+      return { char, i, spread: spread.toFixed(3) };
+    }),
+  }));
+const titleLines = [letters(h.line1), letters(h.line2a), letters(h.line2b)];
+
 const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 9.8 9.8 2.2M3.6 2.2h6.2v6.2" stroke="currentColor" stroke-width="1.3"/></svg>`;
 ---
 
@@ -32,12 +46,29 @@ const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="
     <div class="hero__center">
       <p class="eyebrow eyebrow--dark hero__eyebrow" data-reveal="fade" style="--reveal-delay: 120ms">{h.eyebrow}</p>
 
-      <h1 class="hero__title display" id="hero-title" aria-label={`${h.line1} ${h.line2a} ${h.line2b}`}>
-        <span class="line-mask hero__line1"><span style="--line-i: 0; --line-delay: 160ms">{h.line1}</span></span>
-        <span class="line-mask hero__line2">
-          <span style="--line-i: 1; --line-delay: 160ms">{h.line2a} <span class="hero__outline">{h.line2b}</span></span>
+      <h1 class="hero__title display" id="hero-title" data-kern-title aria-label={`${h.line1} ${h.line2a} ${h.line2b}`}>
+        <span class="hero__line hero__line1" aria-hidden="true">
+          {titleLines[0].map((w) => (
+            <span class="kw">{w.chars.map((c) => <span class="kl" style={`--s:${c.spread};--i:${c.i}`}>{c.char}</span>)}</span>
+          ))}
+        </span>
+        <span class="hero__line hero__line2" aria-hidden="true">
+          {titleLines[1].map((w) => (
+            <span class="kw">{w.chars.map((c) => <span class="kl" style={`--s:${c.spread};--i:${c.i}`}>{c.char}</span>)}</span>
+          ))}
+          <span class="hero__outline">
+            {titleLines[2].map((w) => (
+              <span class="kw">{w.chars.map((c) => <span class="kl" style={`--s:${c.spread};--i:${c.i}`}>{c.char}</span>)}</span>
+            ))}
+          </span>
         </span>
       </h1>
+
+      <p class="hero__kern" aria-hidden="true">
+        <span class="hero__kern-label">{h.kernLabel}</span>
+        <span class="hero__kern-bar"><i data-kern-bar></i></span>
+        <output class="hero__kern-value" data-kern-value>+1.200em</output>
+      </p>
 
       <p class="hero__side" data-reveal="fade" style="--reveal-delay: 380ms">{h.side}</p>
       <p class="hero__support" data-reveal style="--reveal-delay: 480ms">{h.support}</p>
@@ -63,23 +94,6 @@ const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="
         <p class="hero__status-text">{h.status}</p>
       </div>
 
-      <a class="hero__scroll" href="#services" aria-label={h.scroll}>
-        <span class="hero__scroll-badge" aria-hidden="true">
-          <svg class="hero__scroll-text" viewBox="0 0 100 100" focusable="false">
-            <defs>
-              <path id="hero-scroll-path" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
-            </defs>
-            <text>
-              <textPath href="#hero-scroll-path" startOffset="0" textLength={scrollPathLength} lengthAdjust="spacing">{scrollRing}</textPath>
-            </text>
-          </svg>
-          <span class="hero__scroll-arrow">
-            <svg viewBox="0 0 24 24" fill="none" focusable="false">
-              <path d="M12 4v15M5.5 12.5 12 19l6.5-6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </span>
-        </span>
-      </a>
 
       <p class="hero__index">{h.index}</p>
     </div>
@@ -104,10 +118,24 @@ const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="
     z-index: 0;
     width: 100%;
     height: 100%;
-    opacity: 0.55;
-    filter: blur(1.2px);
-    transform: scale(1.08);
+    opacity: 0;
     pointer-events: none;
+    transition: opacity 1.4s ease;
+  }
+
+  /* WebGL glass MD is running: it replaces the aurora and needs a lighter veil. */
+  .hero__canvas:global(.is-live) {
+    opacity: 1;
+  }
+
+  .hero:has(.hero__canvas:global(.is-live)) .hero__aurora {
+    opacity: 0;
+  }
+
+  .hero:has(.hero__canvas:global(.is-live)) .hero__veil {
+    background:
+      radial-gradient(70% 55% at 50% 50%, rgba(7, 7, 6, 0.34), transparent 75%),
+      linear-gradient(180deg, rgba(7, 7, 6, 0.7) 0%, rgba(7, 7, 6, 0) 22%, rgba(7, 7, 6, 0) 70%, rgba(7, 7, 6, 0.9) 100%);
   }
 
   .hero__aurora {
@@ -167,18 +195,80 @@ const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="
     text-wrap: balance;
   }
 
-  .hero__title .line-mask {
-    padding-right: 0.06em;
-    margin-right: -0.06em;
+  /* Kerning headline. --k is the intro spread, --ks the scroll spread;
+     every letter moves by (--k + --ks) x its own factor --s. */
+  .hero__title {
+    --k: 0;
+    --ks: 0;
+  }
+
+  :global(html:not(.no-js)) .hero__title {
+    --k: 1.2;
+  }
+
+  .hero__line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 0.2em;
   }
 
   .hero__line2 {
     margin-top: 0.02em;
   }
 
+  .kw {
+    display: inline-flex;
+    white-space: nowrap;
+  }
+
+  .kl {
+    display: inline-block;
+    transform: translate3d(calc((var(--k) + var(--ks)) * var(--s) * 1em), 0, 0);
+    opacity: calc(1 - (var(--k) + var(--ks)) * 0.42);
+    will-change: transform;
+  }
+
   .hero__outline {
+    display: contents;
     color: transparent;
     -webkit-text-stroke: clamp(1.2px, 0.14vw, 2.6px) var(--accent);
+  }
+
+  .hero__kern {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: clamp(1rem, 2vw, 1.5rem);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #8f897f;
+  }
+
+  .hero__kern-bar {
+    position: relative;
+    width: clamp(70px, 9vw, 130px);
+    height: 1px;
+    background: rgba(255, 255, 255, 0.16);
+    overflow: hidden;
+  }
+
+  .hero__kern-bar i {
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  .hero__kern-value {
+    min-width: 7.5ch;
+    text-transform: none;
+    color: var(--accent-2);
+    text-align: left;
+    font-variant-numeric: tabular-nums;
   }
 
   .hero__side {
@@ -275,95 +365,6 @@ const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="
     white-space: nowrap;
   }
 
-  .hero__scroll {
-    display: inline-grid;
-    place-items: center;
-    flex: none;
-    transition: transform 0.55s var(--ease);
-  }
-
-  .hero__scroll:hover,
-  .hero__scroll:focus-visible {
-    transform: scale(1.06);
-  }
-
-  .hero__scroll-badge {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: clamp(84px, 7.6vw, 104px);
-    height: clamp(84px, 7.6vw, 104px);
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.045);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    transition:
-      background-color 0.4s ease,
-      border-color 0.4s ease;
-  }
-
-  .hero__scroll:hover .hero__scroll-badge,
-  .hero__scroll:focus-visible .hero__scroll-badge {
-    border-color: rgba(201, 162, 102, 0.6);
-    background: rgba(201, 162, 102, 0.12);
-  }
-
-  .hero__scroll-text {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    animation: hero-scroll-spin 18s linear infinite;
-    pointer-events: none;
-  }
-
-  .hero__scroll-text text {
-    font-family: var(--font-mono);
-    font-size: 8.4px;
-    font-weight: 500;
-    letter-spacing: 1.05px;
-    fill: rgba(255, 255, 255, 0.82);
-  }
-
-  .hero__scroll-arrow {
-    display: grid;
-    place-items: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.36);
-    color: var(--accent-2);
-    transition:
-      background-color 0.35s ease,
-      border-color 0.35s ease,
-      color 0.35s ease;
-  }
-
-  .hero__scroll-arrow svg {
-    width: 15px;
-    height: 15px;
-    transition: transform 0.45s var(--ease);
-  }
-
-  .hero__scroll:hover .hero__scroll-arrow,
-  .hero__scroll:focus-visible .hero__scroll-arrow {
-    border-color: var(--accent);
-    background: var(--accent);
-    color: var(--accent-ink);
-  }
-
-  .hero__scroll:hover .hero__scroll-arrow svg,
-  .hero__scroll:focus-visible .hero__scroll-arrow svg {
-    transform: translateY(2px);
-  }
-
-  @keyframes hero-scroll-spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
   .hero__index {
     font-family: var(--font-mono);
     font-size: 0.58rem;
@@ -380,9 +381,6 @@ const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="
       text-align: center;
     }
 
-    .hero__scroll {
-      order: 3;
-    }
 
     .hero__index {
       display: none;
@@ -419,14 +417,7 @@ const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="
       text-align: center;
     }
 
-    .hero__scroll {
-      order: 3;
-    }
 
-    .hero__scroll-badge {
-      width: 76px;
-      height: 76px;
-    }
 
     .hero__index {
       display: none;

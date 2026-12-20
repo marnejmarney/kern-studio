@@ -254,4 +254,17 @@ const w = t.why;
       min-height: 0;
     }
   }
+
+  /* Scroll-driven (scripts/scroll-fx.ts): the right column starts lower and
+     catches up (--wp 0 → 1); a card's number fills in while it is in focus. */
+  @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+    .why-card:nth-child(even) {
+      translate: 0 calc((1 - var(--wp, 1)) * 120px);
+    }
+  }
+
+  .why-card.is-lit .why-card__num {
+    color: var(--accent);
+    -webkit-text-stroke-color: transparent;
+  }
 </style>

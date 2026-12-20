@@ -382,4 +382,14 @@ const lines = a.lines.map((line) => {
       font-size: 0.74rem;
     }
   }
+
+  /* Scroll-driven (scripts/scroll-fx.ts sets --ap and --pp, both 0 → 1):
+     the photo starts zoomed in and settles; each pillar slides in from the right. */
+  .about__figure-frame :global(.about__img) {
+    scale: calc(1.26 - var(--ap, 1) * 0.26);
+  }
+
+  .about-pillar {
+    translate: calc((1 - var(--pp, 1)) * min(110px, 16vw)) 0;
+  }
 </style>

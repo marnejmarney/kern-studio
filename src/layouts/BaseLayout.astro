@@ -7,6 +7,7 @@ import '@/styles/global.css';
 import BaseHead from '@/components/BaseHead.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
+import BrandLogo from '@/components/BrandLogo.astro';
 import { withBase, type Lang } from '@/data/routes';
 
 interface Props {
@@ -66,13 +67,49 @@ const {
         }
       } catch (e) {}
     </script>
+    {
+      isHome && (
+        <script is:inline>
+          // Logo intro: once per session, never with reduced motion.
+          try {
+            if (
+              !sessionStorage.getItem('kern:intro') &&
+              !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ) {
+              document.documentElement.classList.add('show-intro');
+              // never leave the page locked if the intro script fails
+              setTimeout(function () {
+                document.documentElement.classList.remove('show-intro');
+              }, 6000);
+            }
+          } catch (e) {}
+        </script>
+      )
+    }
   </head>
   <body data-page={page} data-lang={lang}>
     <a class="skip-link" href="#main">{lang === 'cs' ? 'Přeskočit na obsah' : 'Skip to content'}</a>
 
     <div class="page-fade" aria-hidden="true"></div>
 
+    {
+      isHome && (
+        <div class="preloader" data-preloader aria-hidden="true">
+          <div class="preloader__logo">
+            <BrandLogo />
+            <span class="preloader__sheen" />
+          </div>
+          <div class="preloader__meta">
+            <span>MD KERN®</span>
+            <span class="preloader__line"><i /></span>
+            <span class="preloader__count" data-preloader-count>000</span>
+          </div>
+        </div>
+      )
+    }
+
     <div class="cursor" data-cursor-root aria-hidden="true">
+      <div class="cursor__frame"></div>
       <div class="cursor__ring"><span class="cursor__label"></span></div>
       <div class="cursor__dot"></div>
     </div>

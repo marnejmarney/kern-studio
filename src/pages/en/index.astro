@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/Hero.astro';
 import Marquee from '@/components/Marquee.astro';
+import Manifesto from '@/components/Manifesto.astro';
 import Services from '@/components/Services.astro';
 import Work from '@/components/Work.astro';
 import Systems from '@/components/Systems.astro';
@@ -67,6 +68,7 @@ const jsonLd = [
 >
   <Hero lang={lang} />
   <Marquee items={t.ticker} label="MD KERN® — services" />
+  <Manifesto lang={lang} />
   <Services lang={lang} />
   <Work lang={lang} />
   <Systems lang={lang} />

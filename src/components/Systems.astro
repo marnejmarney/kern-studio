@@ -12,6 +12,43 @@ const s = t.systems;
 const m = s.mock;
 
 const ctaHref = contactHref(lang, s.prefill);
+const total = String(s.modules.length).padStart(2, '0');
+
+// Sample screens for each module (illustrative data only, see the footnote).
+type View = { stat: [string, string]; kpis: [string, string][]; rows: [string, string][]; bars: number[] };
+type Chat = { chat: [string, string][]; sources: [string, [string, string][]] };
+
+const views: Record<Lang, (View | Chat | null)[]> = {
+  cs: [
+    null,
+    { stat: ['12', 'otevřených zakázek'], kpis: [['4', 'výjezdy dnes'], ['96 %', 'v termínu']], rows: [['Výjezd — Praha 7', 'Na cestě'], ['Revize — sklad B', 'Naplánováno'], ['Montáž — Brno', 'Hotovo'], ['Reklamace — Plzeň', 'Čeká na díl']], bars: [5, 8, 6, 9, 7, 3, 2] },
+    { stat: ['28 / 31', 'lidí dnes v práci'], kpis: [['3', 'na dovolené'], ['2', 'home office']], rows: [['Ranní směna', '14 lidí'], ['Odpolední směna', '11 lidí'], ['Noční směna', '3 lidé'], ['Podklady pro mzdy', 'Připraveno']], bars: [9, 9, 8, 9, 8, 4, 3] },
+    { stat: ['146', 'evidovaných zařízení'], kpis: [['5', 'servis do 30 dní'], ['2', 'končící záruky']], rows: [['VZV-02', 'Servis za 12 dní'], ['Kotel — budova A', 'Revize hotová'], ['Notebook — projekt', 'Záruka 2027'], ['Kompresor K-4', 'V pořádku']], bars: [3, 5, 4, 7, 5, 6, 8] },
+    { chat: [['Shrň dnešní servisní požadavky.', 'Dnes jsou 4 výjezdy. Jeden čeká na díl, ostatní jsou v termínu.'], ['Kdo má zítra volno?', 'Tři lidé mají dovolenou. Ranní směna je plně obsazená.']], sources: ['Napojená data', [['Servis a zakázky', 'Připojeno'], ['Docházka', 'Připojeno'], ['Dokumenty', 'Připojeno'], ['Zákazníci', 'Připojeno']]] },
+    { stat: ['1 284', 'zkontrolovaných prvků'], kpis: [['37', 'upravených parametrů'], ['3', 'nalezené chyby']], rows: [['Dávková úprava parametrů', 'Hotovo'], ['Výkaz dveří a oken', 'Vygenerováno'], ['Kontrola požárních úseků', '3 chyby'], ['Export do tabulky', 'Připraveno']], bars: [2, 4, 7, 9, 8, 6, 9] },
+    { stat: ['17', 'otevřených úkolů'], kpis: [['5', 'dnes do termínu'], ['2', 'po termínu']], rows: [['Nabídka pro klienta', 'Dnes'], ['Objednat materiál', 'Zítra'], ['Předat stavbu — Brno', 'Pátek'], ['Zpráva od vedení', 'Nová']], bars: [6, 7, 9, 5, 8, 2, 1] },
+    { stat: ['2 430', 'dokumentů'], kpis: [['6', 'čeká na schválení'], ['12', 'nových verzí']], rows: [['Smlouva o dílo v3', 'Ke schválení'], ['Revizní zpráva', 'Schváleno'], ['Ceník 2027', 'Koncept'], ['Školení BOZP', 'Platí do 2027']], bars: [4, 6, 5, 8, 9, 3, 2] },
+    { stat: ['214', 'aktivních zákazníků'], kpis: [['9', 'nových poptávek'], ['4', 'faktury po splatnosti']], rows: [['Stavby Novák s.r.o.', 'Nabídka odeslána'], ['Autoservis Dvořák', 'Zakázka běží'], ['Kavárna Kern', 'Fakturováno'], ['Reality Forma', 'Nová poptávka']], bars: [5, 6, 8, 7, 9, 6, 8] },
+    { stat: ['31', 'zaměstnanců'], kpis: [['4', 'týmy'], ['2', 'nástupy tento měsíc']], rows: [['Technici', '12 lidí'], ['Obchod', '6 lidí'], ['Kancelář', '9 lidí'], ['Vedení', '4 lidé']], bars: [7, 7, 8, 8, 8, 9, 9] },
+    { stat: ['1,2 TB', 'uložených dat'], kpis: [['99,9 %', 'dostupnost'], ['02:00', 'poslední záloha']], rows: [['Projekty', '640 GB'], ['Dokumenty', '310 GB'], ['Zálohy', 'Šifrováno'], ['Vzdálený přístup', 'Aktivní']], bars: [4, 5, 5, 6, 7, 8, 9] },
+  ],
+  en: [
+    null,
+    { stat: ['12', 'open jobs'], kpis: [['4', 'site visits today'], ['96%', 'on schedule']], rows: [['Site visit — Prague 7', 'On the way'], ['Inspection — warehouse B', 'Scheduled'], ['Installation — Brno', 'Done'], ['Claim — Pilsen', 'Waiting for part']], bars: [5, 8, 6, 9, 7, 3, 2] },
+    { stat: ['28 / 31', 'people at work today'], kpis: [['3', 'on holiday'], ['2', 'home office']], rows: [['Morning shift', '14 people'], ['Afternoon shift', '11 people'], ['Night shift', '3 people'], ['Payroll records', 'Ready']], bars: [9, 9, 8, 9, 8, 4, 3] },
+    { stat: ['146', 'tracked assets'], kpis: [['5', 'service within 30 days'], ['2', 'warranties ending']], rows: [['Forklift-02', 'Service in 12 days'], ['Boiler — building A', 'Inspection done'], ['Laptop — project', 'Warranty 2027'], ['Compressor K-4', 'All good']], bars: [3, 5, 4, 7, 5, 6, 8] },
+    { chat: [['Summarise today’s service requests.', 'There are 4 site visits today. One is waiting for a part, the rest are on schedule.'], ['Who is off tomorrow?', 'Three people are on holiday. The morning shift is fully staffed.']], sources: ['Connected data', [['Service and jobs', 'Connected'], ['Attendance', 'Connected'], ['Documents', 'Connected'], ['Customers', 'Connected']]] },
+    { stat: ['1,284', 'elements checked'], kpis: [['37', 'parameters edited'], ['3', 'issues found']], rows: [['Batch parameter edit', 'Done'], ['Door and window schedule', 'Generated'], ['Fire compartment check', '3 issues'], ['Export to spreadsheet', 'Ready']], bars: [2, 4, 7, 9, 8, 6, 9] },
+    { stat: ['17', 'open tasks'], kpis: [['5', 'due today'], ['2', 'overdue']], rows: [['Quote for a client', 'Today'], ['Order materials', 'Tomorrow'], ['Site handover — Brno', 'Friday'], ['Message from management', 'New']], bars: [6, 7, 9, 5, 8, 2, 1] },
+    { stat: ['2,430', 'documents'], kpis: [['6', 'awaiting approval'], ['12', 'new versions']], rows: [['Works contract v3', 'For approval'], ['Inspection report', 'Approved'], ['Price list 2027', 'Draft'], ['Safety training', 'Valid until 2027']], bars: [4, 6, 5, 8, 9, 3, 2] },
+    { stat: ['214', 'active customers'], kpis: [['9', 'new enquiries'], ['4', 'overdue invoices']], rows: [['Novák Construction', 'Quote sent'], ['Dvořák Car Service', 'Job in progress'], ['Kern Coffee', 'Invoiced'], ['Forma Real Estate', 'New enquiry']], bars: [5, 6, 8, 7, 9, 6, 8] },
+    { stat: ['31', 'employees'], kpis: [['4', 'teams'], ['2', 'starting this month']], rows: [['Technicians', '12 people'], ['Sales', '6 people'], ['Office', '9 people'], ['Management', '4 people']], bars: [7, 7, 8, 8, 8, 9, 9] },
+    { stat: ['1.2 TB', 'of stored data'], kpis: [['99.9%', 'uptime'], ['02:00', 'last backup']], rows: [['Projects', '640 GB'], ['Documents', '310 GB'], ['Backups', 'Encrypted'], ['Remote access', 'Active']], bars: [4, 5, 5, 6, 7, 8, 9] },
+  ],
+};
+const view = views[lang];
+const days = lang === 'cs' ? ['Po', 'Út', 'St', 'Čt', 'Pá', 'So', 'Ne'] : ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+
 const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 9.8 9.8 2.2M3.6 2.2h6.2v6.2" stroke="currentColor" stroke-width="1.3"/></svg>`;
 ---
 
@@ -31,91 +68,169 @@ const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="
       </div>
     </header>
 
-    <!-- Illustrative dashboard preview: decorative mock UI, real module list follows below -->
-    <div class="systems__console" aria-hidden="true" data-reveal="fade">
+    <!-- Interactive preview: every module the studio can build is a tab with its own
+         sample screen. All data is illustrative (see the footnote inside). -->
+    <div class="systems__console" data-console data-reveal="fade">
       <div class="console__bar">
-        <span class="console__dots"><i></i><i></i><i></i></span>
+        <span class="console__dots" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="console__name">{m.windowTitle}</span>
         <span class="console__tag"><i></i>{m.tag}</span>
       </div>
 
       <div class="console__body">
         <aside class="console__side">
-          <p class="console__side-label">{m.sidebarLabel}</p>
-          <ul>
+          <p class="console__side-label">{m.sidebarLabel} · {total}</p>
+          <div class="console__tabs" role="tablist" aria-orientation="vertical" aria-label={s.modulesLabel}>
             {
-              m.sidebar.map((item, i) => (
-                <li class:list={{ 'is-active': i === 0 }}>
-                  <span>{String(i + 1).padStart(2, '0')}</span>
-                  {item}
-                </li>
+              s.modules.map((mod, i) => (
+                <button
+                  type="button"
+                  role="tab"
+                  id={`sys-tab-${i}`}
+                  aria-controls={`sys-panel-${i}`}
+                  aria-selected={i === 0 ? 'true' : 'false'}
+                  tabindex={i === 0 ? 0 : -1}
+                  class:list={['console__tab', { 'is-active': i === 0 }]}
+                  data-console-tab={i}
+                >
+                  <span aria-hidden="true">{mod.num}</span>
+                  {mod.name}
+                </button>
               ))
             }
-          </ul>
-          <span class="console__side-foot">MD KERN® / INTERNAL</span>
+          </div>
+          <span class="console__side-foot" aria-hidden="true">MD KERN® / INTERNAL</span>
         </aside>
 
         <div class="console__main">
-          <div class="console__head">
-            <div>
-              <p class="console__sub">{m.sub}</p>
-              <p class="console__title">{m.title}</p>
-            </div>
-            <span class="console__chip"><i></i>{m.aiChip}</span>
-          </div>
-
-          <div class="console__grid">
+          <div class="console__panels">
             {
-              m.cards.map((card) => (
-                <div class="console-card">
-                  <div class="console-card__head">
-                    <span>{card.title}</span>
-                    <span class="console-card__more">•••</span>
-                  </div>
-                  <ul class="console-card__rows">
-                    {card.rows.map((row) => (
-                      <li>
-                        <span>{row[0]}</span>
-                        <em>{row[1]}</em>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))
-            }
+              s.modules.map((mod, i) => {
+                const v = view[i];
+                return (
+                  <section
+                    role="tabpanel"
+                    id={`sys-panel-${i}`}
+                    aria-labelledby={`sys-tab-${i}`}
+                    class:list={['console__panel', { 'is-active': i === 0 }]}
+                    data-console-panel={i}
+                  >
+                    <div class="console__head">
+                      <div>
+                        <p class="console__sub">{m.sidebarLabel} {mod.num} / {total}</p>
+                        <h3 class="console__title">{mod.name}</h3>
+                        <p class="console__desc">{mod.desc}</p>
+                      </div>
+                      {i === 0 && <span class="console__chip"><i></i>{m.aiChip}</span>}
+                    </div>
 
-            <div class="console-card console-card--ai">
-              <div class="console-card__head">
-                <span>{m.aiTitle}</span>
-                <span class="console-card__spark"><i></i><i></i><i></i></span>
-              </div>
-              <p class="console-card__ask">{m.aiAsk}</p>
-              <p class="console-card__answer">{m.aiAnswer}</p>
-            </div>
+                    {v === null && (
+                      <div class="console__grid">
+                        {m.cards.map((card) => (
+                          <div class="console-card">
+                            <div class="console-card__head">
+                              <span>{card.title}</span>
+                              <span class="console-card__more" aria-hidden="true">•••</span>
+                            </div>
+                            <ul class="console-card__rows">
+                              {card.rows.map((row) => (
+                                <li>
+                                  <span>{row[0]}</span>
+                                  <em>{row[1]}</em>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                        <div class="console-card console-card--ai">
+                          <div class="console-card__head">
+                            <span>{m.aiTitle}</span>
+                            <span class="console-card__spark" aria-hidden="true"><i></i><i></i><i></i></span>
+                          </div>
+                          <p class="console-card__ask">{m.aiAsk}</p>
+                          <p class="console-card__answer">{m.aiAnswer}</p>
+                        </div>
+                      </div>
+                    )}
+
+                    {v && 'chat' in v && (
+                      <div class="mod">
+                        <div class="console-card console-card--ai mod__chat">
+                          <div class="console-card__head">
+                            <span>{mod.name}</span>
+                            <span class="console-card__spark" aria-hidden="true"><i></i><i></i><i></i></span>
+                          </div>
+                          {v.chat.map(([ask, answer]) => (
+                            <Fragment>
+                              <p class="console-card__ask">{ask}</p>
+                              <p class="console-card__answer">{answer}</p>
+                            </Fragment>
+                          ))}
+                        </div>
+                        <div class="console-card mod__list">
+                          <div class="console-card__head">
+                            <span>{v.sources[0]}</span>
+                            <span class="console-card__more" aria-hidden="true">•••</span>
+                          </div>
+                          <ul class="console-card__rows">
+                            {v.sources[1].map((row) => (
+                              <li>
+                                <span>{row[0]}</span>
+                                <em>{row[1]}</em>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    )}
+
+                    {v && 'stat' in v && (
+                      <div class="mod">
+                        <div class="console-card mod__stat">
+                          <p class="mod__value">{v.stat[0]}</p>
+                          <p class="mod__label">{v.stat[1]}</p>
+                          <div class="mod__bars" aria-hidden="true">
+                            {v.bars.map((bar, d) => (
+                              <span style={`--h:${bar / 9};--d:${d}`}>
+                                <i />
+                                <b>{days[d]}</b>
+                              </span>
+                            ))}
+                          </div>
+                          <dl class="mod__kpis">
+                            {v.kpis.map(([value, label]) => (
+                              <div>
+                                <dt>{label}</dt>
+                                <dd>{value}</dd>
+                              </div>
+                            ))}
+                          </dl>
+                        </div>
+                        <div class="console-card mod__list">
+                          <div class="console-card__head">
+                            <span>{mod.name}</span>
+                            <span class="console-card__more" aria-hidden="true">•••</span>
+                          </div>
+                          <ul class="console-card__rows">
+                            {v.rows.map((row) => (
+                              <li>
+                                <span>{row[0]}</span>
+                                <em>{row[1]}</em>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    )}
+                  </section>
+                );
+              })
+            }
           </div>
 
           <p class="console__note">{m.footnote}</p>
         </div>
       </div>
-    </div>
-
-    <div class="systems__modules">
-      <div class="systems__modules-head">
-        <p class="eyebrow">{s.modulesLabel}</p>
-        <span class="systems__count" aria-hidden="true">{String(s.modules.length).padStart(2, '0')} {lang === 'cs' ? 'MODULŮ' : 'MODULES'}</span>
-      </div>
-
-      <ul class="systems__grid">
-        {
-          s.modules.map((mod, i) => (
-            <li class="system-card" data-reveal="fade" style={`--reveal-delay:${(i % 3) * 70}ms`}>
-              <span class="system-card__num" aria-hidden="true">{mod.num}</span>
-              <h3 class="system-card__name">{mod.name}</h3>
-              <p class="system-card__desc">{mod.desc}</p>
-            </li>
-          ))
-        }
-      </ul>
     </div>
 
     <div class="systems__cta" data-reveal="fade">
@@ -130,6 +245,69 @@ const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="
     </div>
   </div>
 </section>
+
+<script>
+  // Module console: tabs switch on click, hover (mouse) and arrow keys; it also
+  // steps through the modules by itself until the visitor takes over.
+  const root = document.querySelector<HTMLElement>('[data-console]');
+  if (root) {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-console-tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-console-panel]'));
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const canCycle = window.matchMedia('(min-width: 701px) and (prefers-reduced-motion: no-preference)');
+    let current = 0;
+    let taken = false;
+    let inView = false;
+    let hovering = false;
+
+    const select = (index: number, focus = false) => {
+      current = (index + tabs.length) % tabs.length;
+      tabs.forEach((tab, i) => {
+        const on = i === current;
+        tab.classList.toggle('is-active', on);
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach((panel, i) => panel.classList.toggle('is-active', i === current));
+      const tab = tabs[current];
+      if (focus) tab.focus();
+      // Keep the active tab visible in the horizontal row on small screens.
+      const list = tab.parentElement;
+      if (list && list.scrollWidth > list.clientWidth) {
+        list.scrollTo({ left: tab.offsetLeft - list.clientWidth / 2 + tab.offsetWidth / 2, behavior: 'smooth' });
+      }
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => {
+        taken = true;
+        select(i);
+      });
+      tab.addEventListener('pointerenter', () => {
+        if (fine.matches) select(i);
+      });
+      tab.addEventListener('keydown', (event) => {
+        const step = event.key === 'ArrowDown' || event.key === 'ArrowRight' ? 1 : event.key === 'ArrowUp' || event.key === 'ArrowLeft' ? -1 : 0;
+        if (event.key === 'Home' || event.key === 'End' || step) {
+          event.preventDefault();
+          taken = true;
+          select(event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : current + step, true);
+        }
+      });
+    });
+
+    root.addEventListener('pointerenter', () => (hovering = true));
+    root.addEventListener('pointerleave', () => (hovering = false));
+    root.addEventListener('focusin', () => (taken = true));
+
+    new IntersectionObserver((entries) => entries.forEach((e) => (inView = e.isIntersecting)), { threshold: 0.45 }).observe(root);
+
+    window.setInterval(() => {
+      if (taken || hovering || !inView || document.hidden || !canCycle.matches) return;
+      select(current + 1);
+    }, 3200);
+  }
+</script>
 
 <style>
   .systems {
@@ -187,7 +365,6 @@ const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="
     box-shadow: var(--shadow-card);
     overflow: hidden;
     isolation: isolate;
-    user-select: none;
   }
 
   .console__bar {
@@ -271,39 +448,59 @@ const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="
     color: rgba(255, 255, 255, 0.36);
   }
 
-  .console__side ul {
+  .console__tabs {
     display: flex;
     flex-direction: column;
     gap: 0.1rem;
   }
 
-  .console__side li {
+  .console__tab {
     display: flex;
     align-items: center;
     gap: 0.65rem;
+    width: 100%;
     padding: 0.5rem 0.6rem;
+    border: 0;
     border-radius: 10px;
+    background: transparent;
+    font: inherit;
     font-size: 0.8rem;
     font-weight: 500;
     line-height: 1.2;
+    text-align: left;
     color: #b8b2a8;
     white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease,
+      box-shadow 0.3s ease;
   }
 
-  .console__side li span {
+  .console__tab span {
     font-family: var(--font-mono);
     font-size: 0.5rem;
     letter-spacing: 0.08em;
     color: rgba(255, 255, 255, 0.3);
+    transition: color 0.3s ease;
   }
 
-  .console__side li.is-active {
+  .console__tab:hover {
+    color: #ffffff;
+  }
+
+  .console__tab:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  .console__tab.is-active {
     background: linear-gradient(90deg, rgba(201, 162, 102, 0.2), rgba(201, 162, 102, 0.04));
     color: #ffffff;
     box-shadow: inset 2px 0 0 var(--accent);
   }
 
-  .console__side li.is-active span {
+  .console__tab.is-active span {
     color: var(--accent);
   }
 
@@ -321,6 +518,171 @@ const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="
     flex-direction: column;
     min-width: 0;
     padding: clamp(1.2rem, 2.4vw, 2.1rem);
+  }
+
+  /* All panels share one grid cell, so the console keeps the height of the
+     tallest screen and nothing below it jumps when the module changes. */
+  .console__panels {
+    display: grid;
+  }
+
+  .console__panel {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .console__panel.is-active {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .console__panel.is-active :is(.console__head, .console-card) {
+    animation: panel-in 0.6s var(--ease) both;
+  }
+
+  .console__panel.is-active .console-card:nth-of-type(1) {
+    animation-delay: 70ms;
+  }
+
+  .console__panel.is-active .console-card:nth-of-type(2) {
+    animation-delay: 140ms;
+  }
+
+  .console__panel.is-active .console-card:nth-of-type(3) {
+    animation-delay: 210ms;
+  }
+
+  .console__panel.is-active .console-card:nth-of-type(4) {
+    animation-delay: 280ms;
+  }
+
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+    }
+  }
+
+  .console__desc {
+    max-width: 52ch;
+    margin-top: 0.7rem;
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: #a8a299;
+  }
+
+  /* One module screen: headline number with a week chart, plus a status list. */
+  .mod {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 0.8rem;
+    margin-top: clamp(1.1rem, 2vw, 1.6rem);
+  }
+
+  .mod__chat .console-card__answer + .console-card__ask {
+    margin-top: 1.4rem;
+  }
+
+  .mod__value {
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 4.6vw, 4.2rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+
+  .mod__label {
+    margin-top: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+  }
+
+  .mod__bars {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    align-items: end;
+    gap: 0.4rem;
+    height: 92px;
+    margin-top: 1.3rem;
+  }
+
+  .mod__bars span {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 100%;
+  }
+
+  .mod__bars i {
+    display: block;
+    height: calc(var(--h) * (100% - 1.1rem));
+    border-radius: 4px 4px 1px 1px;
+    background: linear-gradient(180deg, var(--accent-2), rgba(201, 162, 102, 0.2));
+    transform-origin: bottom;
+  }
+
+  .console__panel.is-active .mod__bars i {
+    animation: bar-grow 0.8s var(--ease) both;
+    animation-delay: calc(240ms + var(--d) * 55ms);
+  }
+
+  @keyframes bar-grow {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  .mod__bars b {
+    height: 1.1rem;
+    padding-top: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.44rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.34);
+  }
+
+  .mod__kpis {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin-top: 1.1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .mod__kpis dt {
+    font-family: var(--font-mono);
+    font-size: 0.46rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  .mod__kpis dd {
+    margin-top: 0.3rem;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: #f3efe8;
+  }
+
+  .mod__list .console-card__rows li {
+    padding: 0.78rem 0;
   }
 
   .console__head {
@@ -520,110 +882,6 @@ const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="
     color: rgba(255, 255, 255, 0.32);
   }
 
-  /* Modules --------------------------------------------------------------- */
-
-  .systems__modules {
-    margin-top: clamp(2.4rem, 5vw, 4.4rem);
-  }
-
-  .systems__modules-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.6rem 1.5rem;
-    margin-bottom: clamp(1.1rem, 2vw, 1.6rem);
-  }
-
-  .systems__modules-head .eyebrow {
-    color: var(--ink);
-    border-color: var(--line);
-    background: rgba(255, 255, 255, 0.28);
-  }
-
-  .systems__count {
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.14em;
-    color: var(--accent-deep);
-  }
-
-  .systems__grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(0.7rem, 1.4vw, 1.1rem);
-  }
-
-  .system-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    min-height: clamp(170px, 16vw, 210px);
-    padding: clamp(1.15rem, 2vw, 1.7rem);
-    border: 1px solid rgba(12, 11, 10, 0.11);
-    border-radius: var(--r-lg);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.44), rgba(255, 255, 255, 0.16));
-    overflow: hidden;
-    isolation: isolate;
-    transition:
-      transform 0.6s var(--ease),
-      border-color 0.45s ease,
-      box-shadow 0.6s var(--ease),
-      background-color 0.45s ease;
-  }
-
-  .system-card::before {
-    content: '';
-    position: absolute;
-    top: -40%;
-    right: -28%;
-    z-index: -1;
-    width: 70%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(201, 162, 102, 0.35), transparent 68%);
-    opacity: 0;
-    transition: opacity 0.6s ease;
-  }
-
-  .system-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(201, 162, 102, 0.6);
-    box-shadow: 0 30px 54px -34px rgba(18, 14, 9, 0.45);
-  }
-
-  .system-card:hover::before {
-    opacity: 1;
-  }
-
-  .system-card__num {
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    color: var(--accent-deep);
-  }
-
-  .system-card__name {
-    margin-top: 0.85rem;
-    font-family: var(--font-display);
-    font-size: clamp(1.2rem, 1.7vw, 1.55rem);
-    font-weight: 500;
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-  }
-
-  .system-card__desc {
-    margin-top: 0.55rem;
-    max-width: 34ch;
-    font-size: 0.86rem;
-    line-height: 1.62;
-    color: var(--muted);
-  }
-
-  /* CTA bar --------------------------------------------------------------- */
-
   .systems__cta {
     display: flex;
     flex-wrap: wrap;
@@ -674,18 +932,55 @@ const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="
       min-height: 0;
     }
 
+    /* The module list becomes a swipeable row of tabs above the screen. */
     .console__side {
+      padding: 0.7rem 0;
+      border-right: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .console__side-label,
+    .console__side-foot {
       display: none;
     }
 
-    .systems__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .console__tabs {
+      flex-direction: row;
+      gap: 0.3rem;
+      padding-inline: clamp(0.9rem, 3vw, 1.4rem);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .console__tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .console__tab {
+      width: auto;
+      flex: none;
+      padding: 0.55rem 0.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--r-pill);
+    }
+
+    .console__tab.is-active {
+      border-color: rgba(201, 162, 102, 0.5);
+      background: rgba(201, 162, 102, 0.14);
+      box-shadow: none;
     }
   }
 
   @media (max-width: 700px) {
-    .console__grid {
+    .console__grid,
+    .mod {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* On phones the screens differ a lot in height, so only the active one
+       takes space (the console does not auto-advance here). */
+    .console__panel:not(.is-active) {
+      display: none;
     }
 
     .console__tag {
@@ -703,23 +998,10 @@ const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="
     }
   }
 
-  @media (max-width: 560px) {
-    .systems__grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .system-card {
-      min-height: 0;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .system-card {
-      transition: none;
-    }
-
-    .system-card:hover {
-      transform: none;
+    .console__panel.is-active :is(.console__head, .console-card),
+    .console__panel.is-active .mod__bars i {
+      animation: none;
     }
   }
 </style>

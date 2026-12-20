@@ -1,0 +1,142 @@
+---
+/**
+ * Manifesto: a short statement that lights up word by word as it scrolls
+ * through the viewport (scripts/signature.ts sets `.is-lit` on each word).
+ * Words wrapped in *asterisks* in the copy light up in gold.
+ */
+import type { Lang } from '@/data/routes';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const copy = {
+  cs: {
+    eyebrow: '(00) — MANIFEST',
+    text: 'Navrhujeme weby, které *prodávají,* AI, která *zvedne telefon,* když vy nemůžete, a automatizace, které vám vracejí *hodiny.* Každý detail má svůj důvod, stejně jako mezera mezi dvěma písmeny. Vy se věnujete svému řemeslu. *O zbytek se postaráme my.*',
+    foot: ['WEB', 'AI', 'AUTOMATIZACE'],
+    sign: 'MD KERN®',
+  },
+  en: {
+    eyebrow: '(00) — MANIFESTO',
+    text: 'We design websites that *sell,* AI that *picks up the phone* when you can’t, and automations that give you back *hours.* Every detail has a reason, like the space between two letters. You focus on your craft. *We take care of the rest.*',
+    foot: ['WEB', 'AI', 'AUTOMATION'],
+    sign: 'MD KERN®',
+  },
+}[lang];
+
+// Split into words; *…* marks a highlighted run that may span several words.
+let highlight = false;
+const words = copy.text.split(' ').map((raw) => {
+  const opens = raw.startsWith('*');
+  if (opens) highlight = true;
+  const word = raw.replace(/\*/g, '');
+  const gold = highlight;
+  if (raw.endsWith('*') || raw.endsWith('*.') || raw.endsWith('*,')) highlight = false;
+  return { word, gold };
+});
+const plain = copy.text.replace(/\*/g, '');
+---
+
+<section class="manifesto" aria-labelledby="manifesto-title">
+  <div class="wrap manifesto__inner">
+    <p class="manifesto__eyebrow" id="manifesto-title">{copy.eyebrow}</p>
+    <p class="manifesto__text" data-manifesto aria-label={plain}>
+      {words.map((w, i) => (
+        <span class:list={['mw', { 'mw--gold': w.gold }]} aria-hidden="true" style={`--i:${i}`}>{w.word}</span>
+      ))}
+    </p>
+    <div class="manifesto__foot">
+      <span class="manifesto__tags">
+        {copy.foot.map((tag) => <span>{tag}</span>)}
+      </span>
+      <span class="manifesto__sign">— {copy.sign}</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .manifesto {
+    position: relative;
+    padding-block: clamp(5rem, 12vw, 10rem) clamp(2rem, 4vw, 3.5rem);
+    background: transparent;
+    color: #f3eee6;
+  }
+
+  .manifesto__inner {
+    display: grid;
+    gap: clamp(1.6rem, 3vw, 2.6rem);
+  }
+
+  .manifesto__eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+  }
+
+  .manifesto__text {
+    max-width: 22ch;
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 5.6vw, 5.4rem);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+
+  .mw {
+    display: inline;
+    color: rgba(243, 238, 230, 0.14);
+    transition: color 0.5s ease;
+  }
+
+  .mw + .mw::before {
+    content: ' ';
+  }
+
+  .mw:global(.is-lit) {
+    color: #f3eee6;
+  }
+
+  .mw--gold:global(.is-lit) {
+    color: var(--accent-2);
+  }
+
+  /* Without JS everything is readable. */
+  :global(html.no-js) .mw {
+    color: #f3eee6;
+  }
+
+  .manifesto__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+    color: #8f897f;
+  }
+
+  .manifesto__tags {
+    display: flex;
+    gap: 1.4rem;
+  }
+
+  .manifesto__tags span + span::before {
+    content: '×';
+    margin-right: 1.4rem;
+    color: var(--accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mw {
+      transition: none;
+    }
+  }
+</style>

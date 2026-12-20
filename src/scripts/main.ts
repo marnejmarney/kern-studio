@@ -1,5 +1,7 @@
 import Lenis from 'lenis';
-import { initHeroCanvas } from './hero-canvas';
+import { initHeroGlass } from './hero-glass';
+import { initSignature } from './signature';
+import { initScrollFx } from './scroll-fx';
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -282,8 +284,9 @@ function initCursor(): void {
 
   const dot = cursor.querySelector<HTMLElement>('.cursor__dot');
   const ring = cursor.querySelector<HTMLElement>('.cursor__ring');
+  const frame = cursor.querySelector<HTMLElement>('.cursor__frame');
   const label = cursor.querySelector<HTMLElement>('.cursor__label');
-  if (!dot || !ring || !label) return;
+  if (!dot || !ring || !frame || !label) return;
 
   document.documentElement.classList.add('has-cursor');
 
@@ -291,14 +294,38 @@ function initCursor(): void {
   let mouseY = window.innerHeight / 2;
   let ringX = mouseX;
   let ringY = mouseY;
+  // The viewfinder frame eases towards the hovered element's box.
+  const box = { x: mouseX, y: mouseY, w: 0, h: 0 };
+  let linkEl: Element | null = null;
   let visible = false;
   let raf = 0;
+  const PAD = 7;
 
   const render = () => {
-    ringX += (mouseX - ringX) * 0.18;
-    ringY += (mouseY - ringY) * 0.18;
+    ringX += (mouseX - ringX) * 0.2;
+    ringY += (mouseY - ringY) * 0.2;
     dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
     ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+
+    let tx = mouseX;
+    let ty = mouseY;
+    let tw = 0;
+    let th = 0;
+    if (linkEl) {
+      const r = linkEl.getBoundingClientRect();
+      tx = r.left - PAD;
+      ty = r.top - PAD;
+      tw = r.width + PAD * 2;
+      th = r.height + PAD * 2;
+    }
+    const k = linkEl ? 0.24 : 0.32;
+    box.x += (tx - box.x) * k;
+    box.y += (ty - box.y) * k;
+    box.w += (tw - box.w) * k;
+    box.h += (th - box.h) * k;
+    frame.style.transform = `translate3d(${box.x}px, ${box.y}px, 0)`;
+    frame.style.width = `${box.w}px`;
+    frame.style.height = `${box.h}px`;
     raf = requestAnimationFrame(render);
   };
 
@@ -312,17 +339,20 @@ function initCursor(): void {
         visible = true;
         ringX = mouseX;
         ringY = mouseY;
+        box.x = mouseX;
+        box.y = mouseY;
         cursor.classList.add('is-active');
         if (!raf) raf = requestAnimationFrame(render);
       }
 
       const target = event.target as Element | null;
       const viewTarget = target?.closest<HTMLElement>('[data-cursor="view"]');
-      const linkTarget = target?.closest('a, button, [role="button"], [data-cursor="link"]');
+      const linkTarget = target?.closest('a, button, [role="button"], [data-cursor="link"], summary, label');
       const formTarget = target?.closest('input, textarea, select');
 
+      linkEl = linkTarget && !viewTarget ? linkTarget : null;
       cursor.classList.toggle('is-view', Boolean(viewTarget));
-      cursor.classList.toggle('is-link', Boolean(linkTarget && !viewTarget));
+      cursor.classList.toggle('is-link', Boolean(linkEl));
       cursor.classList.toggle('is-hidden', Boolean(formTarget));
 
       if (viewTarget) {
@@ -334,6 +364,7 @@ function initCursor(): void {
 
   document.addEventListener('pointerleave', () => {
     visible = false;
+    linkEl = null;
     cursor.classList.remove('is-active');
     if (raf) {
       cancelAnimationFrame(raf);
@@ -346,8 +377,8 @@ function initCursor(): void {
     cursor.classList.remove('is-active');
   });
 
-  document.addEventListener('pointerdown', () => ring.classList.add('is-pressed'));
-  document.addEventListener('pointerup', () => ring.classList.remove('is-pressed'));
+  document.addEventListener('pointerdown', () => cursor.classList.add('is-pressed'));
+  document.addEventListener('pointerup', () => cursor.classList.remove('is-pressed'));
 }
 
 /* -------------------------------------------------------------------------- */
@@ -554,7 +585,9 @@ function init(): void {
   initMagnetic();
   initTilt();
   initPageTransitions();
-  initHeroCanvas();
+  initHeroGlass();
+  initSignature();
+  initScrollFx();
 
   // Hero text entrance — starts once fonts are ready (or after a short fallback)
   const start = () => document.documentElement.classList.add('is-ready');

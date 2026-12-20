@@ -99,7 +99,15 @@ const serviceLinks = [
 
   <div class="site-footer__mega" aria-hidden="true">
     <div class="wrap">
-      <BrandLogo class="site-footer__wordmark" />
+      {/* The logo is cut into MDK · E · R · N (at the gaps between the letters);
+          the pieces start apart and kern together as the page reaches its end. */}
+      <div class="site-footer__pieces" data-footer-mega>
+        {[0, 1, 2, 3].map((i) => (
+          <span class={`site-footer__piece site-footer__piece--${i}`}>
+            <BrandLogo class="site-footer__wordmark" />
+          </span>
+        ))}
+      </div>
     </div>
   </div>
 </footer>
@@ -443,11 +451,48 @@ const serviceLinks = [
     user-select: none;
   }
 
+  .site-footer__pieces {
+    position: relative;
+    opacity: calc(1 - var(--fk, 0) * 0.55);
+  }
+
+  .site-footer__piece {
+    display: block;
+    translate: calc(var(--fk, 0) * var(--s) * 9vw) 0;
+    will-change: translate;
+  }
+
+  .site-footer__piece:not(:first-child) {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Cut positions measured on the artwork (1054 px wide): 547, 705, 875. */
+  .site-footer__piece--0 {
+    --s: -0.7;
+    clip-path: inset(0 48.1% 0 0);
+  }
+
+  .site-footer__piece--1 {
+    --s: 0.6;
+    clip-path: inset(0 33.11% 0 51.9%);
+  }
+
+  .site-footer__piece--2 {
+    --s: 1.5;
+    clip-path: inset(0 16.98% 0 66.89%);
+  }
+
+  .site-footer__piece--3 {
+    --s: 2.5;
+    clip-path: inset(0 0 0 83.02%);
+  }
+
   /* Giant faded brand logo across the full width at the very bottom. */
   .site-footer__mega :global(.site-footer__wordmark) {
     height: auto;
     padding-bottom: clamp(1.2rem, 3vw, 2.6rem);
-    opacity: 0.22;
+    opacity: 0.3;
     -webkit-mask-image: linear-gradient(180deg, #000 10%, rgba(0, 0, 0, 0.25) 95%);
     mask-image: linear-gradient(180deg, #000 10%, rgba(0, 0, 0, 0.25) 95%);
   }

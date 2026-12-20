@@ -12,9 +12,7 @@ const t = copy[lang];
 const w = t.work;
 
 const cards = w.cards;
-const leftCards = [cards[0], cards[2]];
-const rightCards = [cards[1], cards[3]];
-const orderMap: Record<string, number> = { restaurant: 1, automotive: 2, 'real-estate': 3, 'ai-voice': 4 };
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <section class="section work" id="work" data-spy="work" aria-labelledby="work-title">
@@ -32,54 +30,60 @@ const orderMap: Record<string, number> = { restaurant: 1, automotive: 2, 'real-e
       </div>
     </header>
 
-    <div class="work__columns">
-      {[leftCards, rightCards].map((column, colIndex) => (
-        <div class:list={['work__col', `work__col--${colIndex === 0 ? 'left' : 'right'}`]}>
-          {column.map((card) => {
-            const href = routes.project(lang, card.slug as any);
-            return (
-              <article
-                class:list={['work-card', `work-card--${card.slug}`]}
-                data-reveal="fade"
-                style={`order:${orderMap[card.slug] ?? 1}`}
+  </div>
+
+  <!-- Desktop: the section pins and the cards travel sideways while you scroll down.
+       Mobile: a swipeable row that snaps card by card. -->
+  <div class="work__pin" data-hscroll>
+    <div class="work__sticky">
+      <div class="work__track" data-hscroll-track>
+        {cards.map((card, i) => {
+          const href = routes.project(lang, card.slug as any);
+          return (
+            <article class:list={['work-card', `work-card--${card.slug}`]}>
+              <a
+                class="work-card__link"
+                href={href}
+                data-cursor="view"
+                data-cursor-label={t.work.view}
+                aria-label={`${card.title} — ${card.category}. ${t.work.detail}`}
               >
-                <a
-                  class="work-card__link"
-                  href={href}
-                  data-cursor="view"
-                  data-cursor-label={t.work.view}
-                  aria-label={`${card.title} — ${card.category}. ${t.work.detail}`}
-                >
-                  <div class="work-card__head">
-                    <span class="work-card__index">({cards.indexOf(card) + 1 < 10 ? '0' : ''}{cards.indexOf(card) + 1})</span>
-                    <span class="work-card__badge"><i aria-hidden="true" />{w.notice}</span>
-                    <span class="work-card__cat">{card.category}</span>
-                  </div>
+                <div class="work-card__head">
+                  <span class="work-card__index">({pad(i + 1)})</span>
+                  <span class="work-card__badge"><i aria-hidden="true" />{w.notice}</span>
+                  <span class="work-card__cat">{card.category}</span>
+                </div>
 
-                  <div class="work-card__media" data-tilt="1.7">
-                    <ProjectPreview slug={card.slug as any} />
-                  </div>
+                <div class="work-card__media" data-tilt="1.7">
+                  <ProjectPreview slug={card.slug as any} />
+                </div>
 
-                  <div class="work-card__meta">
-                    <div class="work-card__text">
-                      <h3 class="work-card__title display">{card.title}</h3>
-                      <p class="work-card__desc">{card.desc}</p>
-                    </div>
-                    <span class="work-card__more">
-                      <span>{w.detail}</span>
-                      <span class="work-card__more-icon" aria-hidden="true">
-                        <svg viewBox="0 0 12 12" fill="none"><path d="M2.2 9.8 9.8 2.2M3.6 2.2h6.2v6.2" stroke="currentColor" stroke-width="1.3" /></svg>
-                      </span>
+                <div class="work-card__meta">
+                  <div class="work-card__text">
+                    <h3 class="work-card__title display">{card.title}</h3>
+                    <p class="work-card__desc">{card.desc}</p>
+                  </div>
+                  <span class="work-card__more">
+                    <span>{w.detail}</span>
+                    <span class="work-card__more-icon" aria-hidden="true">
+                      <svg viewBox="0 0 12 12" fill="none"><path d="M2.2 9.8 9.8 2.2M3.6 2.2h6.2v6.2" stroke="currentColor" stroke-width="1.3" /></svg>
                     </span>
-                  </div>
-                </a>
-              </article>
-            );
-          })}
-        </div>
-      ))}
+                  </span>
+                </div>
+              </a>
+            </article>
+          );
+        })}
+      </div>
+      <div class="work__progress wrap" aria-hidden="true">
+        <span class="work__count"><b data-hscroll-index>01</b> / {pad(cards.length)}</span>
+        <span class="work__bar"><i data-hscroll-bar /></span>
+        <span class="work__hint">SCROLL →</span>
+      </div>
     </div>
+  </div>
 
+  <div class="wrap">
     <div class="work__foot" data-reveal="fade">
       <span class="work__foot-label">* NOTE</span>
       <p class="work__footnote">{w.footnote}</p>
@@ -107,22 +111,107 @@ const orderMap: Record<string, number> = { restaurant: 1, automotive: 2, 'real-e
     max-width: 62ch;
   }
 
-  .work__columns {
-    display: grid;
-    grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
-    align-items: start;
-    gap: clamp(1.1rem, 2.4vw, 2.4rem);
+  .work__pin {
+    position: relative;
+    margin-top: clamp(1rem, 2vw, 2rem);
   }
 
-  .work__col {
+  .work__sticky {
+    position: relative;
+  }
+
+  .work__track {
     display: flex;
-    flex-direction: column;
-    gap: clamp(1.1rem, 2.4vw, 2.4rem);
-    min-width: 0;
+    gap: clamp(1rem, 2vw, 2rem);
+    padding-inline: max(var(--pad), calc((100vw - var(--maxw)) / 2 + var(--pad)));
   }
 
-  .work__col--right {
-    margin-top: clamp(2.6rem, 7vw, 7.4rem);
+  .work__track > .work-card {
+    flex: none;
+  }
+
+  .work__progress {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin-top: clamp(1rem, 2vh, 1.6rem);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+    color: #8d877e;
+  }
+
+  .work__count b {
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  .work__bar {
+    position: relative;
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+  }
+
+  .work__bar i {
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform: scaleX(var(--hp, 0.25));
+    transform-origin: left;
+  }
+
+  /* Horizontal scroll (desktop with enough height). JS sets the pin height. */
+  @media (min-width: 961px) and (min-height: 640px) {
+    .work__sticky {
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+    }
+
+    .work__track {
+      width: max-content;
+      align-items: center;
+      will-change: transform;
+    }
+
+    .work__track > .work-card {
+      width: min(56vw, calc((100svh - 300px) * 1.4), 860px);
+    }
+
+    .work__track > .work-card .work-card__media {
+      aspect-ratio: 16 / 10.5;
+    }
+  }
+
+  /* Swipe row (tablet and phone, or short screens). */
+  @media (max-width: 960px), (max-height: 639px) {
+    .work__track {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--pad);
+      scrollbar-width: none;
+      padding-bottom: 0.4rem;
+    }
+
+    .work__track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .work__track > .work-card {
+      width: min(86vw, 560px);
+      scroll-snap-align: start;
+    }
+
+    .work__hint {
+      display: none;
+    }
   }
 
   .work-card {
@@ -204,10 +293,6 @@ const orderMap: Record<string, number> = { restaurant: 1, automotive: 2, 'real-e
     transition: transform 0.5s var(--ease);
   }
 
-  .work-card--automotive .work-card__media,
-  .work-card--ai-voice .work-card__media {
-    aspect-ratio: 4 / 4.7;
-  }
 
   .work-card__meta {
     display: flex;
@@ -300,28 +385,6 @@ const orderMap: Record<string, number> = { restaurant: 1, automotive: 2, 'real-e
     font-size: 0.84rem;
     line-height: 1.65;
     color: var(--muted);
-  }
-
-  @media (max-width: 960px) {
-    /* One column: dissolve the two column wrappers so the cards' `order`
-       (01, 02, 03, 04) applies across both columns. */
-    .work__columns {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .work__col {
-      display: contents;
-    }
-
-    .work__col--right {
-      margin-top: 0;
-    }
-
-    .work-card--automotive .work-card__media,
-    .work-card--ai-voice .work-card__media {
-      aspect-ratio: 16 / 11;
-    }
   }
 
   @media (max-width: 560px) {

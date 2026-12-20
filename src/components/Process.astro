@@ -26,6 +26,9 @@ const p = t.process;
       </div>
     </header>
 
+    <!-- On desktop the widget pins and the steps change with the scroll
+         (scripts/scroll-fx.ts sets the pin height); elsewhere it is plain tabs. -->
+    <div class="process__pin" data-process-pin>
     <div class="process__widget" data-process data-active="0" data-reveal="fade">
       <div class="process__rail" aria-hidden="true">
         <span class="process__rail-base"></span>
@@ -100,6 +103,7 @@ const p = t.process;
         }
       </div>
     </div>
+    </div>
   </div>
 </section>
 
@@ -121,6 +125,34 @@ const p = t.process;
 
   .process__aside {
     max-width: 62ch;
+  }
+
+  .process__pin {
+    position: relative;
+  }
+
+  /* Scroll-driven mode: the card sticks under the header, every step shares
+     one grid cell (constant height) and the rail tracks the scroll exactly. */
+  .process__widget[data-scroll-driven] {
+    position: sticky;
+    top: calc(var(--header-h) + 0.6rem);
+  }
+
+  .process__widget[data-scroll-driven] .process__panels {
+    display: grid;
+  }
+
+  .process__widget[data-scroll-driven] .process-panel {
+    grid-area: 1 / 1;
+  }
+
+  .process__widget[data-scroll-driven] .process-panel[hidden] {
+    display: block;
+    visibility: hidden;
+  }
+
+  .process__widget[data-scroll-driven] .process__rail-fill {
+    transition: none;
   }
 
   .process__widget {
@@ -451,7 +483,8 @@ const p = t.process;
         }
       });
       root.dataset.active = String(index);
-      if (fill) {
+      // While the scroll drives the widget, the rail follows the scroll itself.
+      if (fill && !root.hasAttribute('data-scroll-driven')) {
         const ratio = (index + 1) / tabs.length;
         fill.style.transform = `scaleX(${ratio})`;
       }
@@ -459,7 +492,14 @@ const p = t.process;
     };
 
     tabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('click', () => {
+        // Scroll-driven: jump to that step's scroll position instead of fighting it.
+        if (root.hasAttribute('data-scroll-driven')) {
+          root.dispatchEvent(new CustomEvent('process:goto', { detail: i }));
+          return;
+        }
+        select(i);
+      });
       tab.addEventListener('keydown', (event) => {
         let next = i;
         if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (i + 1) % tabs.length;
@@ -468,8 +508,18 @@ const p = t.process;
         else if (event.key === 'End') next = tabs.length - 1;
         else return;
         event.preventDefault();
+        if (root.hasAttribute('data-scroll-driven')) {
+          root.dispatchEvent(new CustomEvent('process:goto', { detail: next }));
+          tabs[next]?.focus();
+          return;
+        }
         select(next, true);
       });
+    });
+
+    root.addEventListener('process:select', (event) => {
+      const index = (event as CustomEvent<number>).detail;
+      if (String(index) !== root.dataset.active) select(index);
     });
 
     select(0);
