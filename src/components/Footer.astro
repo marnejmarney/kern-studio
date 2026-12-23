@@ -390,7 +390,7 @@ const serviceLinks = [
     font-size: 0.58rem;
     line-height: 1.6;
     letter-spacing: 0.05em;
-    color: rgba(255, 255, 255, 0.42);
+    color: rgba(255, 255, 255, 0.54);
   }
 
   .site-footer__copy {
@@ -409,7 +409,15 @@ const serviceLinks = [
   }
 
   .site-footer__legal a {
+    position: relative;
     transition: color 0.3s ease;
+  }
+
+  .site-footer__legal a::before,
+  .site-footer__top::before {
+    content: '';
+    position: absolute;
+    inset: -0.75rem -0.6rem;
   }
 
   .site-footer__legal a:hover {
@@ -417,6 +425,7 @@ const serviceLinks = [
   }
 
   .site-footer__top {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;

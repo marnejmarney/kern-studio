@@ -1,7 +1,15 @@
 ---
 import { Image, getImage } from 'astro:assets';
+import Stage from '@/components/Stage.astro';
 import { routes, type Lang } from '@/data/routes';
-import estateHero from '@/assets/images/estate-hero.jpg';
+import { HOLD, STOPS, STOP_HOURS, clock } from '@/three/real-estate/stops';
+import posterWide from '@/assets/posters/real-estate-wide.jpg';
+import posterPortrait from '@/assets/posters/real-estate-portrait.jpg';
+import stillArrival from '@/assets/posters/real-estate-arrival.jpg';
+import stillTerrace from '@/assets/posters/real-estate-terrace.jpg';
+import stillPool from '@/assets/posters/real-estate-pool.jpg';
+import stillLiving from '@/assets/posters/real-estate-living.jpg';
+import stillDusk from '@/assets/posters/real-estate-dusk.jpg';
 import estateHouse1 from '@/assets/images/estate-house-1.jpg';
 import estateHouse2 from '@/assets/images/estate-house-2.jpg';
 import estateFront from '@/assets/images/estate-front.jpg';
@@ -28,7 +36,24 @@ const content = {
       cta1: 'Prohlédnout kolekci',
       cta2: 'Náš přístup',
       stat: [['Aktuálně', '6 nemovitostí'], ['Lokalita', 'Praha a okolí'], ['Přístup', 'Osobní prohlídka']],
-      imageAlt: 'Světlý moderní dům s velkými okny v teplém denním světle',
+    },
+    visit: {
+      caption: 'Dům na svahu — Troja',
+      alt: 'Dům na svahu: vila z travertinu a skla s bazénem nad údolím v ranním světle',
+      hint: 'Tažením se rozhlédnete',
+      hintKeys: 'Z klávesnice šipkami vlevo a vpravo.',
+      light: 'Světlo během dne',
+      hour: 'Denní doba',
+      times: { morning: 'Ráno', dusk: 'Soumrak', night: 'Noc' },
+      title: 'Procházka kolem domu',
+      skip: 'Přeskočit procházku kolem domu',
+      stops: [
+        { name: 'Příjezd', text: 'Dům začíná o\u00a0patro níž. Z\u00a0předjezdu vede k\u00a0terase dvacet kamenných schodů.', alt: 'Předjezd s kamenným schodištěm a krytým stáním' },
+        { name: 'Terasa', text: 'Horní patro přesahuje terasu o\u00a0čtyři metry. V\u00a0poledne stíní, večer z\u00a0ní dělá pokoj pod střechou.', alt: 'Terasa s bazénem pod dřevěným podhledem horního patra' },
+        { name: 'Bazén', text: 'Dvanáct metrů vody v\u00a0jedné rovině s\u00a0dlažbou. Přední hrana mizí, za ní začíná údolí.', alt: 'Dům v podvečerním slunci nad přelivnou hranou bazénu' },
+        { name: 'Obytná úroveň', text: 'Kuchyň, jídelna a\u00a0obývací pokoj jsou jeden prostor. Od zahrady ho dělí jen sklo.', alt: 'Obývací pokoj, jídelní stůl a\u00a0kuchyň v\u00a0jednom prostoru, za sklem terasa, bazén a\u00a0světla v\u00a0údolí' },
+        { name: 'Soumrak', text: 'Když se setmí, dům se rozsvítí zevnitř. Voda ho ukáže ještě jednou.', alt: 'Dům za soumraku, rozsvícená okna se odrážejí v\u00a0bazénu' },
+      ],
     },
     marquee: ['Architektura', 'Světlo', 'Materiál', 'Klid', 'Výhled', 'Domov'],
     collection: {
@@ -65,7 +90,7 @@ const content = {
         area: '284 m²',
         rooms: '5 + 2',
         year: '1936 / 2024',
-        desc: 'Funkcionalistická vila po citlivé rekonstrukci. Zachované původní prvky, nová světlá přístavba a zahrada s mature trees.',
+        desc: 'Funkcionalistická vila po citlivé rekonstrukci. Zachované původní prvky, nová světlá přístavba a zahrada se vzrostlými stromy.',
         long: 'Vila stojí na klidné ulici pod Břevnovským klášterem. Původní dispozice zůstala zachována, nová část přináší otevřený obytný prostor orientovaný do zahrady. Materiály jsou přiznané: bílá omítka, dub, terazzo.',
         features: ['Zahrada 620 m²', 'Garáž pro 2 vozy', 'Původní detaily', 'Tepelné čerpadlo'],
       },
@@ -91,7 +116,7 @@ const content = {
         area: '412 m²',
         rooms: '6 + 3',
         year: '2019',
-        desc: 'Současná architektura zapuštěná do svahu. Beton, sklo a výhled do údolí Vltavy.',
+        desc: 'Současná architektura zapuštěná do svahu. Travertin, sklo a výhled do údolí Vltavy.',
         long: 'Dům je navržen ve třech úrovních, které kopírují terén. Hlavní obytná úroveň je prosklená do zahrady, ložnice jsou orientované do klidného dvora. Bazén je součástí terasy, ne samostatným prvkem.',
         features: ['Bazén 12 m', 'Výhled do údolí', 'Sklep na víno', 'Inteligentní dům'],
       },
@@ -195,7 +220,24 @@ const content = {
       cta1: 'View the collection',
       cta2: 'Our approach',
       stat: [['Currently', '6 properties'], ['Location', 'Prague & beyond'], ['Approach', 'Private viewing']],
-      imageAlt: 'A bright modern house with large windows in warm daylight',
+    },
+    visit: {
+      caption: 'Hillside House — Troja',
+      alt: 'Hillside House: a villa in travertine and glass with a pool above the valley, in morning light',
+      hint: 'Drag to look around',
+      hintKeys: 'On a keyboard, use the left and right arrows.',
+      light: 'Light through the day',
+      hour: 'Time of day',
+      times: { morning: 'Morning', dusk: 'Dusk', night: 'Night' },
+      title: 'A walk around the house',
+      skip: 'Skip the walk around the house',
+      stops: [
+        { name: 'Arrival', text: 'The house begins one floor below. Twenty stone steps lead from the forecourt to the terrace.', alt: 'The forecourt with stone steps and a covered parking space' },
+        { name: 'Terrace', text: 'The upper floor reaches four metres over the terrace. It gives shade at noon and makes a room of it in the evening.', alt: 'The terrace and the pool under the timber soffit of the upper floor' },
+        { name: 'Pool', text: 'Twelve metres of water, level with the paving. The front edge disappears and the valley begins.', alt: 'The house in evening sun above the infinity edge of the pool' },
+        { name: 'Living floor', text: 'Kitchen, dining and living share one space. Only glass stands between it and the garden.', alt: 'Sofa, dining table and kitchen in one room; behind the glass the terrace, the pool and the lights of the valley' },
+        { name: 'Dusk', text: 'After sunset the house lights up from within. The water shows it a second time.', alt: 'The house at dusk with lit windows reflected in the pool' },
+      ],
     },
     marquee: ['Architecture', 'Light', 'Material', 'Calm', 'Prospect', 'Home'],
     collection: {
@@ -258,7 +300,7 @@ const content = {
         area: '412 m²',
         rooms: '6 + 3',
         year: '2019',
-        desc: 'Contemporary architecture set into the slope. Concrete, glass and a view over the Vltava valley.',
+        desc: 'Contemporary architecture set into the slope. Travertine, glass and a view over the Vltava valley.',
         long: 'The house is arranged over three levels that follow the terrain. The main living floor is glazed towards the garden; bedrooms face a quiet courtyard. The pool is part of the terrace, not a separate feature.',
         features: ['12 m pool', 'Valley view', 'Wine cellar', 'Smart home'],
       },
@@ -359,7 +401,7 @@ const t = content[lang];
 const imageMap = {
   'vila-brevnov': estateHouse1,
   'atelier-vinohrady': estateInterior3,
-  'dum-na-svahu': estateHouse2,
+  'dum-na-svahu': stillDusk,
   'loft-karlin': estateInterior1,
   'vila-troja': estatePool,
   'byt-letna': estateInterior2,
@@ -368,29 +410,38 @@ const imageMap = {
 const galleryMap = {
   'vila-brevnov': [estateHouse1, estateInterior1, estateInterior4],
   'atelier-vinohrady': [estateInterior3, estateInterior2, estateFront],
-  'dum-na-svahu': [estateHouse2, estatePool, estateInterior4],
+  'dum-na-svahu': [stillDusk, stillLiving, stillPool, stillTerrace, stillArrival],
   'loft-karlin': [estateInterior1, estateInterior2, estateFront],
   'vila-troja': [estatePool, estateHouse1, estateInterior4],
   'byt-letna': [estateInterior2, estateInterior3, estateHouse2],
 } as const;
 
+const stills = [stillArrival, stillTerrace, stillPool, stillLiving, stillDusk];
+
 const uniqueImages = Array.from(
-  new Set([estateHero, estateHouse1, estateHouse2, estateFront, estateInterior1, estateInterior2, estateInterior3, estateInterior4, estatePool]),
+  new Set([estateHouse1, estateHouse2, estateFront, estateInterior1, estateInterior2, estateInterior3, estateInterior4, estatePool, ...stills]),
 );
 
 const fullList = await Promise.all(
-  uniqueImages.map((img) => getImage({ src: img, width: 1800, format: 'webp', quality: 82 })),
+  uniqueImages.map((img) => getImage({ src: img, width: Math.min(1800, img.width), format: 'webp', quality: 82 })),
 );
+const thumbList = await Promise.all(uniqueImages.map((img) => getImage({ src: img, width: 420, format: 'webp', quality: 76 })));
 const fullSrc = new Map(uniqueImages.map((img, i) => [img.src, fullList[i].src]));
+const thumbSrc = new Map(uniqueImages.map((img, i) => [img.src, thumbList[i].src]));
+/** The pictures of our own house say what they show; the others carry the name of the property. */
+const stillAlt = new Map<string, string>(stills.map((img, i) => [img.src, t.visit.stops[i].alt]));
 
 const properties = t.properties.map((p) => ({
   ...p,
   image: imageMap[p.id as keyof typeof imageMap],
   gallery: galleryMap[p.id as keyof typeof galleryMap].map((img) => ({
-    src: img.src,
+    src: thumbSrc.get(img.src) ?? img.src,
     full: fullSrc.get(img.src) ?? img.src,
+    alt: stillAlt.get(img.src) ?? '',
   })),
 }));
+
+const hillside = properties.find((p) => p.id === 'dum-na-svahu')!;
 
 const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} — ${p.location}` }));
 ---
@@ -423,45 +474,101 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
   </header>
 
   <main id="top">
-    <section class="forma-hero">
-      <div class="forma-wrap forma-hero__grid">
-        <div class="forma-hero__copy">
-          <p class="forma-kicker">{t.hero.kicker}</p>
-          <h1 class="forma-display forma-hero__title">
-            <span>{t.hero.line1}</span>
-            <em>{t.hero.line2}</em>
-          </h1>
-          <p class="forma-hero__lead">{t.hero.lead}</p>
-          <div class="forma-hero__actions">
-            <a class="forma-btn forma-btn--dark" href="#collection">{t.hero.cta1} <span aria-hidden="true">↗</span></a>
-            <a class="forma-link" href="#approach">{t.hero.cta2} <span aria-hidden="true">→</span></a>
+    <section class="forma-visit" data-forma-visit data-tone="light" style={`--hold: ${HOLD}`}>
+      <script is:inline>
+        document.currentScript.parentElement.classList.add('is-walk');
+      </script>
+      <div class="forma-hero">
+        <div class="forma-wrap forma-hero__copy">
+          <div class="forma-hero__head">
+            <p class="forma-kicker">{t.hero.kicker}</p>
+            <h1 class:list={['forma-display', 'forma-hero__title', lang === 'en' && 'is-short']}>
+              <span>{t.hero.line1}</span>
+              <em>{t.hero.line2}</em>
+            </h1>
           </div>
-
-          <dl class="forma-hero__stats">
-            {t.hero.stat.map(([label, value]) => (
-              <div>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
+          <div class="forma-hero__rest">
+            <p class="forma-hero__lead">{t.hero.lead}</p>
+            <div class="forma-hero__actions">
+              <a class="forma-btn forma-btn--dark" href="#collection">{t.hero.cta1} <span aria-hidden="true">↗</span></a>
+              <a class="forma-link" href="#approach">{t.hero.cta2} <span aria-hidden="true">→</span></a>
+            </div>
+            <dl class="forma-hero__stats">
+              {t.hero.stat.map(([label, value]) => (
+                <div>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
+      </div>
 
-        <figure class="forma-hero__figure">
-          <Image
-            src={estateHero}
-            alt={t.hero.imageAlt}
-            widths={[700, 1000, 1400, 1800]}
-            sizes="(max-width: 900px) 92vw, 48vw"
-            loading="eager"
-            fetchpriority="high"
-          />
-          <figcaption>
-            <span aria-hidden="true">01</span>
-            {lang === 'cs' ? 'Dům na svahu — Troja' : 'Hillside House — Troja'}
-          </figcaption>
+      <div class="forma-visit__rail">
+        <figure class="forma-visit__pin">
+          <Stage
+            id="forma-stage"
+            class="forma-visit__stage"
+            poster={posterWide}
+            portrait={posterPortrait}
+            alt={t.visit.alt}
+            sizes="max(100vw, 200vh)"
+            eager
+            interactive
+          >
+            <div class="forma-visit__veil" aria-hidden="true"></div>
+          </Stage>
+          <div class="forma-plate forma-view">
+            <figcaption class="forma-view__caption"><span aria-hidden="true">01</span>{t.visit.caption}</figcaption>
+            <p class="forma-view__hint">{t.visit.hint}<span class="concept-sr-only"> {t.visit.hintKeys}</span></p>
+            <div class="forma-hours" role="group" aria-label={t.visit.light}>
+              <span class="forma-hours__clock" data-forma-clock aria-hidden="true">{clock(STOP_HOURS[0])}</span>
+              <input
+                class="forma-hours__dial"
+                type="range"
+                min="0"
+                max="100"
+                step="1"
+                value="0"
+                aria-label={t.visit.hour}
+                aria-valuetext={clock(STOP_HOURS[0])}
+                data-forma-dial
+              />
+              {(['morning', 'dusk', 'night'] as const).map((id, i) => (
+                <button type="button" class="forma-hours__time" data-forma-time={id} aria-pressed={i === 0 ? 'true' : 'false'}>
+                  {t.visit.times[id]}
+                </button>
+              ))}
+            </div>
+          </div>
         </figure>
       </div>
+
+      <div class="forma-walk">
+        <a class="forma-skip" href="#collection">{t.visit.skip}</a>
+        <h2 class="concept-sr-only">{t.visit.title}</h2>
+        <ol class="forma-walk__stops">
+          {t.visit.stops.map((stop, i) => (
+            <li class="forma-stop" style={`--p: ${STOPS[i + 1]}`} data-forma-stop>
+              <Image class="forma-stop__still" src={stills[i]} alt={stop.alt} widths={[700, 1100, 1600]} sizes="(max-width: 800px) 92vw, 60vw" loading="lazy" />
+              <div class="forma-stop__hold">
+                <div class="forma-plate forma-stop__plate">
+                  <h3 class="forma-stop__name"><span>{clock(STOP_HOURS[i + 1])}</span>{stop.name}</h3>
+                  <p class="forma-stop__text">{stop.text}</p>
+                  {i === t.visit.stops.length - 1 && (
+                    <div class="forma-stop__more">
+                      <p>{hillside.area}<i>·</i>{hillside.rooms}<i>·</i>{`${hillside.price}\u00a0Kč`}</p>
+                      <button type="button" class="forma-link" data-forma-open={hillside.id}>{t.collection.view} <span aria-hidden="true">→</span></button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="forma-visit__track" data-forma-track aria-hidden="true"></div>
     </section>
 
     <div class="forma-marquee" aria-hidden="true">
@@ -529,7 +636,7 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
                   alt={`${p.name} — ${p.location}`}
                   widths={[520, 760, 1000]}
                   sizes="(max-width: 760px) 92vw, (max-width: 1200px) 45vw, 31vw"
-                  loading={i < 3 ? 'eager' : 'lazy'}
+                  loading="lazy"
                 />
                 <span class="forma-card__type">{t.collection.typeLabels[p.type as keyof typeof t.collection.typeLabels]}</span>
                 <span class="forma-card__arrow" aria-hidden="true">↗</span>
@@ -772,6 +879,7 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
     --forma-line: rgba(5, 5, 5, 0.16);
     --forma-paper: #f4f4f4;
     --forma-ink: #0a0a0a;
+    --forma-head: 77px; /* height of the header */
     background: var(--forma-paper);
     color: var(--forma-ink);
   }
@@ -881,9 +989,7 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
     top: 0;
     z-index: 50;
     border-bottom: 1px solid transparent;
-    transition:
-      background-color 0.4s ease,
-      border-color 0.4s ease;
+    color: var(--forma-on);
   }
 
   .forma-header.is-scrolled,
@@ -892,6 +998,30 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
     border-bottom-color: var(--forma-line);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
+  }
+
+  /* over the house at dusk */
+  .forma-header[data-tone='dark'].is-scrolled:not(.is-open) {
+    background: rgba(12, 16, 25, 0.86);
+    border-bottom-color: transparent;
+  }
+
+  .forma-header[data-tone='dark']:not(.is-open) .forma-nav a {
+    opacity: 1;
+  }
+
+  .forma-header[data-tone='dark']:not(.is-open) .forma-header__cta,
+  .forma-header[data-tone='dark']:not(.is-open) .forma-burger {
+    border-color: rgba(244, 244, 244, 0.5);
+  }
+
+  .forma-header[data-tone='dark']:not(.is-open) .forma-header__cta:hover {
+    background: var(--forma-on);
+    color: var(--forma-plate);
+  }
+
+  .forma-header[data-tone='dark']:not(.is-open) .forma-burger span {
+    background: var(--forma-on);
   }
 
   .forma-header__inner {
@@ -931,8 +1061,8 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
     font-size: 0.55rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(5, 5, 5, 0.62);
-    transition: color 0.3s ease;
+    opacity: 0.78;
+    transition: opacity 0.3s ease;
   }
 
   .forma-nav a::after {
@@ -949,7 +1079,7 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
   }
 
   .forma-nav a:hover {
-    color: var(--forma-ink);
+    opacity: 1;
   }
 
   .forma-nav a:hover::after {
@@ -1008,36 +1138,206 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
     transform: translateY(-2.5px) rotate(-45deg);
   }
 
-  /* Hero ------------------------------------------------------------------- */
+  /* Colours of day and dusk; typed, so that they can change over time */
 
-  .forma-hero {
-    padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(3.5rem, 7vw, 6.5rem);
+  @property --forma-plate {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #f4f4f4;
   }
 
-  .forma-hero__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
-    gap: clamp(2rem, 5vw, 5rem);
+  @property --forma-on {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #0a0a0a;
+  }
+
+  @property --forma-on-soft {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: rgba(5, 5, 5, 0.8);
+  }
+
+  @property --forma-rule {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: rgba(5, 5, 5, 0.2);
+  }
+
+  /* Hero and walk: one pinned picture of the house; text and captions pass over it */
+
+  .forma-visit {
+    --walk: 560svh; /* scroll length of the walk */
+    --lead: 0svh; /* extra way before it starts */
+    --plate-h: 17.4rem; /* room for the highest caption */
+    --foot: 0px;
+    position: relative;
+    margin-top: calc(var(--forma-head) * -1); /* the sky runs up under the header */
+    background: var(--forma-plate);
+    color: var(--forma-on);
+    isolation: isolate;
+  }
+
+  .forma-visit,
+  .forma-header {
+    --forma-plate: #f4f4f4;
+    --forma-on: #0a0a0a;
+    --forma-on-soft: rgba(5, 5, 5, 0.8);
+    --forma-rule: rgba(5, 5, 5, 0.2);
+    /* The paper fades evenly and the ink turns over halfway, so that no text ever stands on its own colour */
+    transition:
+      --forma-plate 0.4s linear,
+      --forma-rule 0.4s linear,
+      --forma-on 0.4s steps(2, jump-none),
+      --forma-on-soft 0.4s steps(2, jump-none),
+      background-color 0.4s linear,
+      border-color 0.4s linear;
+  }
+
+  /* hover effects pause meanwhile */
+  .is-turning :is(.forma-btn, .forma-link, .forma-hours__time, .forma-header__cta) {
+    transition: none;
+  }
+
+  .forma-visit[data-tone='dark'],
+  .forma-header[data-tone='dark']:not(.is-open) {
+    --forma-plate: #0c1019;
+    --forma-on: #f4f4f4;
+    --forma-on-soft: rgba(244, 244, 244, 0.86);
+    --forma-rule: rgba(244, 244, 244, 0.26);
+  }
+
+  .forma-visit__rail {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .forma-visit__pin {
+    position: relative;
+    height: 100svh;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .forma-visit.is-walk .forma-visit__pin {
+    position: sticky;
+    top: 0;
+  }
+
+  .forma-visit :global(.forma-visit__stage) {
+    position: absolute;
+    inset: 0;
+    background: #f4f4f4;
+  }
+
+  .forma-visit__veil {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--copy, 1);
+  }
+
+  .forma-visit__veil::before,
+  .forma-visit__veil::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transition: opacity 0.4s linear;
+  }
+
+  /* White behind a mask, and pure black: browsers dither the colours of a gradient but not its opacity,
+     which leaves fine vertical stripes in a smooth sky. */
+  .forma-visit__veil::before {
+    --veil: linear-gradient(90deg, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.33) 20%, transparent 44%);
+    background: #fff;
+    -webkit-mask-image: var(--veil);
+    mask-image: var(--veil);
+  }
+
+  .forma-visit__veil::after {
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.4) 5rem, rgba(0, 0, 0, 0) 13rem),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.54) 27%, rgba(0, 0, 0, 0) 59%);
+    opacity: 0;
+  }
+
+  .forma-visit[data-tone='dark'] .forma-visit__veil::before {
+    opacity: 0;
+  }
+
+  .forma-visit[data-tone='dark'] .forma-visit__veil::after {
+    opacity: 1;
+  }
+
+  /* once the sky itself is dark the text needs less help */
+  .forma-visit[data-tone='dark'][data-deep] .forma-visit__veil::after {
+    opacity: var(--deep, 0.66);
+  }
+
+  .forma-visit__track {
+    position: absolute;
+    inset: auto 0 0;
+    height: calc(var(--walk) + 100svh);
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .forma-plate {
+    background: var(--forma-plate);
+    color: var(--forma-on);
+  }
+
+  .forma-hero {
+    position: relative;
+    z-index: 1;
+    display: flex;
     align-items: center;
+    min-height: calc(100svh - var(--bar-h));
+    padding-block: calc(var(--forma-head) + 1.4rem) 2rem;
+    pointer-events: none;
+  }
+
+  .forma-hero__copy {
+    opacity: var(--copy, 1);
+  }
+
+  .forma-hero__copy:focus-within {
+    opacity: 1;
+  }
+
+  .forma-hero__head > *,
+  .forma-hero__rest > * {
+    max-width: min(46vw, 44rem);
+    pointer-events: auto;
+  }
+
+  .forma-hero .forma-kicker {
+    color: var(--forma-on-soft);
   }
 
   .forma-hero__title {
     display: flex;
     flex-direction: column;
-    margin-top: 1.6rem;
-    font-size: clamp(3.4rem, 8.6vw, 8.6rem);
+    margin-top: 1.4rem;
+    font-size: clamp(3.4rem, min(8.6vw, 14svh), 8.6rem);
   }
 
   .forma-hero__title em {
     padding-left: 0.06em;
   }
 
-  .forma-hero__lead {
+  /* two lines in English; in the fallback font it would take three and jump */
+  .forma-hero__title.is-short {
+    white-space: nowrap;
+  }
+
+  .forma-hero__rest > .forma-hero__lead {
     max-width: 40ch;
-    margin-top: clamp(1.4rem, 3vw, 2rem);
+    margin-top: clamp(1.3rem, 2.6vw, 2rem);
     font-size: clamp(0.95rem, 1.15vw, 1.06rem);
-    line-height: 1.75;
-    color: rgba(5, 5, 5, 0.66);
+    line-height: 1.7;
+    color: var(--forma-on-soft);
   }
 
   .forma-hero__actions {
@@ -1045,24 +1345,45 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
     flex-wrap: wrap;
     align-items: center;
     gap: 1rem 1.8rem;
-    margin-top: clamp(1.6rem, 3vw, 2.2rem);
+    margin-top: clamp(1.4rem, 2.6vw, 2rem);
+  }
+
+  .forma-hero .forma-btn--dark {
+    background: var(--forma-on);
+    border-color: var(--forma-on);
+    color: var(--forma-plate);
+  }
+
+  .forma-hero .forma-btn--dark:hover {
+    background: transparent;
+    color: var(--forma-on);
+  }
+
+  .forma-visit .forma-link {
+    border-color: var(--forma-on-soft);
+  }
+
+  .forma-visit .forma-link:hover {
+    border-color: currentColor;
   }
 
   .forma-hero__stats {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-    margin-top: clamp(2.2rem, 4vw, 3.2rem);
-    padding-top: 1.2rem;
-    border-top: 1px solid var(--forma-line);
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: 1rem clamp(1.2rem, 2vw, 2.4rem);
+    width: fit-content;
+    margin-top: clamp(1.8rem, 3.4vw, 2.8rem);
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--forma-rule);
   }
 
   .forma-hero__stats dt {
     font-family: var(--font-mono);
-    font-size: 0.48rem;
+    font-size: 0.52rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(5, 5, 5, 0.45);
+    color: var(--forma-on-soft);
   }
 
   .forma-hero__stats dd {
@@ -1071,33 +1392,559 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
     font-weight: 600;
   }
 
-  .forma-hero__figure {
-    position: relative;
-    margin: 0;
-  }
+  /* Caption of the picture and the time of day, cut out of its lower right corner */
 
-  .forma-hero__figure :global(img) {
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    filter: saturate(1.05) contrast(1.02);
-    border: 1px solid var(--forma-line);
-  }
-
-  .forma-hero__figure figcaption {
+  .forma-view {
+    position: absolute;
+    right: 0;
+    bottom: var(--fold, var(--bar-h));
     display: flex;
     align-items: center;
-    gap: 0.7rem;
-    padding-top: 0.75rem;
-    font-family: var(--font-mono);
-    font-size: 0.5rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: rgba(5, 5, 5, 0.5);
+    gap: clamp(1.2rem, 2.2vw, 2.2rem);
+    min-height: 4rem;
+    padding: 0.35rem var(--forma-pad) 0.35rem 1.6rem;
   }
 
-  .forma-hero__figure figcaption span {
-    color: var(--forma-ink);
+  .forma-view__caption,
+  .forma-view__hint,
+  .forma-hours__clock,
+  .forma-hours__time {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--forma-on-soft);
+  }
+
+  .forma-view__caption {
+    display: flex;
+    gap: 0.7rem;
+  }
+
+  .forma-view__caption span {
+    color: var(--forma-on);
+  }
+
+  .forma-hours {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .forma-hours__clock {
+    width: 3.1rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--forma-on);
+  }
+
+  /* The thumb is a line of 5 x 21 px in the middle of a box as large as a finger (older iPhones move it only when touched exactly).
+     The dial reaches 20 px beyond its track at either end, so the line still travels from one end to the other. */
+  .forma-hours__dial {
+    --track: linear-gradient(var(--forma-on-soft), var(--forma-on-soft)) center / calc(100% - 40px) 1px no-repeat;
+    --thumb: linear-gradient(var(--forma-on), var(--forma-on)) center / 5px 21px no-repeat;
+
+    appearance: none;
+    width: calc(clamp(6rem, 11vw, 11rem) + 40px);
+    height: 2.75rem;
+    margin: 0 calc(0.8rem - 20px) 0 -20px;
+    padding: 0;
+    background: transparent;
+    cursor: ew-resize;
+  }
+
+  .forma-hours__dial:focus-visible {
+    outline-offset: -7px;
+  }
+
+  .forma-hours__dial::-webkit-slider-runnable-track {
+    height: 1px;
+    background: var(--track);
+  }
+
+  .forma-hours__dial::-moz-range-track {
+    height: 1px;
+    background: var(--track);
+  }
+
+  .forma-hours__dial::-webkit-slider-thumb {
+    appearance: none;
+    width: 45px;
+    height: 45px;
+    margin-top: -22px;
+    border: 0;
+    border-radius: 0;
+    background: var(--thumb);
+  }
+
+  .forma-hours__dial::-moz-range-thumb {
+    width: 45px;
+    height: 45px;
+    border: 0;
+    border-radius: 0;
+    background: var(--thumb);
+  }
+
+  .forma-hours__time {
+    position: relative;
+    min-height: 2.75rem;
+    padding: 0 0.55rem;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+
+  .forma-hours__time::after {
+    content: '';
+    position: absolute;
+    top: calc(50% + 0.66em);
+    right: 0.55rem;
+    left: 0.55rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .forma-hours__time[aria-pressed='true'] {
+    color: var(--forma-on);
+  }
+
+  .forma-hours__time[aria-pressed='true']::after {
+    opacity: 1;
+  }
+
+  /* fainter than the chosen hour, and not on phones, which keep the hover on the button after a tap */
+  @media (hover: hover) {
+    .forma-hours__time:hover {
+      color: var(--forma-on);
+    }
+
+    .forma-hours__time:not([aria-pressed='true']):hover::after {
+      opacity: 0.35;
+    }
+  }
+
+  /* The hours and the drag exist only with the live scene. While it loads their place stays free, so that nothing moves when they appear. */
+  .forma-visit:not(.is-walk) .forma-hours,
+  .forma-visit:not(.is-walk) .forma-view__hint {
+    display: none;
+  }
+
+  .forma-hours,
+  .forma-view__hint {
+    transition:
+      opacity 0.6s ease,
+      visibility 0.6s;
+  }
+
+  .forma-visit:not(.is-ready) .forma-hours,
+  .forma-visit:not(.is-ready) .forma-view__hint {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  /* Walk: five captions, each held for a while at its place of the scroll */
+
+  .forma-walk {
+    position: relative;
+    z-index: 1;
+  }
+
+  .forma-walk__stops {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .forma-skip {
+    position: absolute;
+    left: var(--forma-pad);
+    top: -4rem;
+    padding: 0.8rem 1rem;
+    background: var(--forma-plate);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--forma-on);
+  }
+
+  .forma-skip:not(:focus) {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .forma-stop__name {
+    display: flex;
+    gap: 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--forma-on);
+  }
+
+  .forma-stop__name span {
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--forma-on-soft);
+  }
+
+  .forma-stop__text {
+    max-width: 25ch;
+    margin-top: 0.9rem;
+    font-family: var(--font-newsreader);
+    font-size: clamp(1.3rem, 1.75vw, 1.7rem);
+    line-height: 1.2;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+
+  .forma-stop__more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem 1.4rem;
+    margin-top: 1.3rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--forma-rule);
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .forma-stop__more i {
+    margin-inline: 0.5rem;
+    font-style: normal;
+    color: var(--forma-on-soft);
+  }
+
+  .forma-visit .forma-stop__more .forma-link {
+    padding: 0.5rem 0 0.2rem;
+    border-width: 0 0 1px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .is-walk .forma-walk {
+    height: calc(var(--lead) + var(--walk));
+    pointer-events: none;
+  }
+
+  .is-walk .forma-stop__plate a,
+  .is-walk .forma-stop__plate button,
+  .is-walk .forma-skip:focus {
+    pointer-events: auto;
+  }
+
+  .is-walk .forma-stop {
+    --rest: calc(var(--hold) + 0.012); /* how long a caption stays, as a part of the walk */
+    --t: calc(100svh - var(--plate-h) - var(--foot));
+    position: absolute;
+    left: 0;
+    top: calc(var(--lead) + (var(--p) - var(--rest)) * var(--walk) - 100svh + var(--t));
+    width: min(100%, calc(var(--forma-pad) + 25rem));
+    height: calc(2 * var(--rest) * var(--walk) + var(--plate-h));
+  }
+
+  .is-walk .forma-stop:last-child {
+    bottom: 0;
+    height: auto;
+  }
+
+  .is-walk .forma-stop__still {
+    display: none;
+  }
+
+  /* a frame of fixed height rests above the lower edge; the plate in it is as high as its text */
+  .is-walk .forma-stop__hold {
+    position: sticky;
+    top: var(--t);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: var(--plate-h);
+  }
+
+  .is-walk .forma-stop__plate {
+    padding: 1.7rem 2rem 1.7rem var(--forma-pad);
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 0.7s var(--ease);
+  }
+
+  .is-walk .forma-stop.is-on .forma-stop__plate,
+  .is-walk .forma-stop__plate:focus-within {
+    clip-path: inset(0);
+  }
+
+  /* Without the live scene the walk is a short photo story */
+  .forma-visit:not(.is-walk) .forma-walk {
+    background: var(--forma-paper);
+  }
+
+  .forma-visit:not(.is-walk) .forma-walk__stops {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2.4rem, 5vw, 4.5rem) clamp(1rem, 2vw, 2rem);
+    max-width: 1600px;
+    margin-inline: auto;
+    padding: clamp(3rem, 7vw, 6rem) var(--forma-pad);
+  }
+
+  .forma-visit:not(.is-walk) .forma-stop:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .forma-visit:not(.is-walk) .forma-stop :global(img) {
+    width: 100%;
+    margin-bottom: 1.1rem;
+    filter: none;
+  }
+
+  .forma-visit:not(.is-walk) .forma-stop__text {
+    max-width: 34ch;
+  }
+
+  /* Low laptop windows: the headline and the gaps give way step by step, so that the facts stay above the lower edge */
+  @media (min-width: 1000px) and (max-height: 880px) {
+    .forma-hero {
+      --low: calc(min(880px - 100svh, 230px) / 160); /* 0 at 880 px, 1px at 720 px */
+      padding-block: calc(var(--forma-head) + 1.4rem - var(--low) * 9) calc(2rem - var(--low) * 13);
+    }
+
+    .forma-hero__title {
+      margin-top: calc(1.4rem - var(--low) * 8);
+      font-size: clamp(3.4rem, min(8.6vw, 14svh) - var(--low) * 9, 8.6rem);
+    }
+
+    .forma-hero__rest > .forma-hero__lead {
+      margin-top: calc(clamp(1.3rem, 2.6vw, 2rem) - var(--low) * 12);
+    }
+
+    .forma-hero__actions {
+      margin-top: calc(clamp(1.4rem, 2.6vw, 2rem) - var(--low) * 9);
+    }
+
+    .forma-hero__stats {
+      column-gap: 1.2rem;
+      margin-top: calc(clamp(1.8rem, 3.4vw, 2.8rem) - var(--low) * 13);
+      padding-top: calc(1.1rem - var(--low) * 5);
+    }
+  }
+
+  /* the bar with the hours must not reach under the captions of the walk */
+  @media (max-width: 1270px) {
+    .forma-view__hint {
+      display: none;
+    }
+  }
+
+  @media (max-width: 1080px) {
+    .forma-hours__dial {
+      width: calc(5rem + 40px);
+    }
+
+    .is-walk .forma-stop {
+      width: min(100%, calc(var(--forma-pad) + 24rem));
+    }
+  }
+
+  @media (max-width: 1180px) {
+    .forma-visit {
+      --deep: 0.88;
+    }
+
+    /* the lines end before the leaves of the tree on the terrace, the facts before the hedge */
+    .forma-hero__rest > .forma-hero__lead {
+      max-width: 31ch;
+    }
+
+    .forma-hero__stats {
+      grid-template-columns: repeat(2, auto);
+    }
+  }
+
+  /* the facts take two rows there, so the gaps start to give way earlier */
+  @media (min-width: 1000px) and (max-width: 1180px) and (max-height: 880px) {
+    .forma-hero {
+      --low: calc(min(940px - 100svh, 230px) / 160);
+    }
+  }
+
+  /* Upright screens: the first screen is the headline, the whole house and the time of day; the rest follows on a sheet of paper */
+  @media (max-aspect-ratio: 1/1) {
+    .forma-visit {
+      --walk: 500svh;
+      --lead: 60svh;
+      --plate-h: 15rem;
+      --foot: calc(5.7rem + env(safe-area-inset-bottom, 0px));
+      --deep: 0.62;
+    }
+
+    .forma-visit__veil::before {
+      display: none;
+    }
+
+    .forma-visit__veil::after {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.42) 34%, rgba(0, 0, 0, 0) 52%);
+    }
+
+    .forma-hero {
+      display: block;
+      min-height: 0;
+      padding: 0;
+    }
+
+    .forma-hero__copy {
+      padding: 0;
+      opacity: 1;
+    }
+
+    .forma-hero__head {
+      min-height: calc(100svh - var(--bar-h));
+      padding: calc(var(--forma-head) + 1.2rem) var(--forma-pad) 0;
+    }
+
+    .forma-hero__head > *,
+    .forma-hero__rest > *,
+    .forma-hero__rest > .forma-hero__lead {
+      max-width: none;
+    }
+
+    .forma-hero__title {
+      margin-top: 1rem;
+      font-size: clamp(2.8rem, min(13.5vw, 8.2svh), 7rem);
+    }
+
+    .forma-hero__stats {
+      grid-template-columns: repeat(3, auto);
+    }
+
+    .forma-hero__rest {
+      display: flow-root;
+      padding: 0.9rem var(--forma-pad) 2.2rem;
+      background: var(--forma-plate);
+      pointer-events: auto;
+    }
+
+    .forma-view {
+      left: 0;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0 1rem;
+      min-height: var(--foot);
+      padding: 0.85rem var(--forma-pad) calc(0.35rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .forma-view__hint {
+      display: block;
+    }
+
+    .forma-view__caption,
+    .forma-view__hint {
+      font-size: 0.54rem;
+      letter-spacing: 0.06em;
+    }
+
+    .forma-hours {
+      width: 100%;
+    }
+
+    .forma-hours__dial {
+      flex: 1;
+      width: 6.5rem;
+      min-width: 5.5rem;
+    }
+
+    .is-walk .forma-stop {
+      width: 100%;
+    }
+
+    .is-walk .forma-stop__plate {
+      padding: 1.3rem var(--forma-pad) 1.1rem;
+      border-bottom: 1px solid var(--forma-rule);
+    }
+
+    .forma-stop__text {
+      max-width: 30ch;
+      margin-top: 0.7rem;
+    }
+
+    .forma-stop__more {
+      margin-top: 1rem;
+      padding-top: 0.7rem;
+    }
+  }
+
+  /* Low phones: the headline stays clear of the trees */
+  @media (max-aspect-ratio: 1/1) and (max-height: 780px) {
+    .forma-hero__head {
+      padding-top: calc(var(--forma-head) + 0.4rem);
+    }
+
+    .forma-hero__title {
+      margin-top: 0.8rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .forma-hero__stats {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+      width: 100%;
+    }
+
+    .forma-hero__stats div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px dotted var(--forma-rule);
+    }
+
+    .forma-visit:not(.is-walk) .forma-walk__stops {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Phones on their side: little height, so everything gets lower */
+  @media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+    .forma-visit {
+      --plate-h: 13rem;
+    }
+
+    .forma-view__caption {
+      display: none;
+    }
+
+    .forma-view {
+      min-height: 2.75rem;
+      padding-block: 0;
+    }
+
+    .is-walk .forma-stop {
+      width: min(52%, 24rem);
+    }
+
+    .is-walk .forma-stop__plate {
+      padding-block: 1rem 0.8rem;
+    }
+
+    .forma-stop__text {
+      margin-top: 0.5rem;
+      font-size: 1.08rem;
+    }
+
+    .forma-stop__more {
+      margin-top: 0.8rem;
+      padding-top: 0.5rem;
+    }
   }
 
   /* Marquee ---------------------------------------------------------------- */
@@ -1195,7 +2042,7 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
     font-size: 0.48rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: rgba(5, 5, 5, 0.45);
+    color: rgba(5, 5, 5, 0.6);
   }
 
   .forma-search__field {
@@ -1275,7 +2122,7 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
     font-size: 0.52rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: rgba(5, 5, 5, 0.48);
+    color: rgba(5, 5, 5, 0.6);
     white-space: nowrap;
   }
 
@@ -1397,7 +2244,7 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
   .forma-card__loc {
     margin-top: 0.2rem;
     font-size: 0.78rem;
-    color: rgba(5, 5, 5, 0.55);
+    color: rgba(5, 5, 5, 0.58);
   }
 
   .forma-card__meta {
@@ -1411,7 +2258,7 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
     font-size: 0.48rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: rgba(5, 5, 5, 0.55);
+    color: rgba(5, 5, 5, 0.58);
   }
 
   .forma-card__bottom {
@@ -1440,7 +2287,7 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
     font-weight: 500;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: rgba(5, 5, 5, 0.42);
+    color: rgba(5, 5, 5, 0.6);
   }
 
   .forma-empty {
@@ -1498,7 +2345,7 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
     font-size: 0.48rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: rgba(5, 5, 5, 0.45);
+    color: rgba(5, 5, 5, 0.62);
   }
 
   .forma-approach__title {
@@ -1589,7 +2436,7 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
     font-size: 0.46rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(5, 5, 5, 0.45);
+    color: rgba(5, 5, 5, 0.6);
   }
 
   .forma-specialist__name {
@@ -1603,14 +2450,14 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
     font-family: var(--font-mono);
     font-size: 0.5rem;
     letter-spacing: 0.06em;
-    color: rgba(5, 5, 5, 0.55);
+    color: rgba(5, 5, 5, 0.58);
   }
 
   .forma-specialist__note {
     margin-top: 0.6rem;
     font-size: 0.72rem;
     line-height: 1.55;
-    color: rgba(5, 5, 5, 0.45);
+    color: rgba(5, 5, 5, 0.6);
   }
 
   .forma-contact__address {
@@ -1644,7 +2491,7 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
     font-size: 0.5rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(5, 5, 5, 0.55);
+    color: rgba(5, 5, 5, 0.58);
   }
 
   .forma-form__legend span {
@@ -1673,13 +2520,13 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
     font-size: 0.48rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: rgba(5, 5, 5, 0.55);
+    color: rgba(5, 5, 5, 0.58);
   }
 
   .forma-field label span {
     letter-spacing: 0;
     text-transform: none;
-    color: rgba(5, 5, 5, 0.35);
+    color: rgba(5, 5, 5, 0.58);
   }
 
   .forma-field input,
@@ -1825,7 +2672,7 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
     margin-top: 1rem;
     font-size: 0.72rem;
     line-height: 1.7;
-    color: rgba(255, 255, 255, 0.42);
+    color: rgba(255, 255, 255, 0.52);
   }
 
   .forma-footer__logo {
@@ -1848,7 +2695,7 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
     font-size: 0.47rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(255, 255, 255, 0.52);
   }
 
   .forma-footer__grid li {
@@ -1873,7 +2720,7 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
     font-size: 0.48rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.38);
+    color: rgba(255, 255, 255, 0.52);
   }
 
   .forma-footer__links {
@@ -1975,7 +2822,7 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
 
   .forma-dialog__thumbs {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
     gap: 0.5rem;
   }
 
@@ -2017,7 +2864,7 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
     font-size: 0.52rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: rgba(5, 5, 5, 0.5);
+    color: rgba(5, 5, 5, 0.6);
   }
 
   .forma-dialog__desc {
@@ -2041,7 +2888,7 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
     font-size: 0.43rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: rgba(5, 5, 5, 0.42);
+    color: rgba(5, 5, 5, 0.6);
   }
 
   .forma-dialog__facts dd {
@@ -2080,19 +2927,10 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .forma-hero__grid,
     .forma-approach__grid,
     .forma-contact__grid {
       grid-template-columns: 1fr;
       gap: 2.2rem;
-    }
-
-    .forma-hero__figure {
-      max-width: 680px;
-    }
-
-    .forma-hero__figure :global(img) {
-      aspect-ratio: 4 / 3.2;
     }
 
     .forma-approach__figure {
@@ -2148,24 +2986,6 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
   }
 
   @media (max-width: 720px) {
-    .forma-hero__title {
-      font-size: clamp(3rem, 13.5vw, 5.4rem);
-    }
-
-    .forma-hero__stats {
-      grid-template-columns: 1fr;
-      gap: 0.6rem;
-    }
-
-    .forma-hero__stats div {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1rem;
-      padding-bottom: 0.35rem;
-      border-bottom: 1px dotted rgba(5, 5, 5, 0.16);
-    }
-
     .forma-grid {
       grid-template-columns: 1fr;
       max-width: 560px;
@@ -2215,10 +3035,18 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
     .forma-marquee__track {
       animation: none !important;
     }
+
+    .forma-visit * {
+      transition: none !important;
+    }
   }
 </style>
 
 <script>
+  import { bootStage } from '@/three/boot';
+  import type { VillaApi } from '@/three/real-estate/scene';
+  import { HOLD, STOPS, clock } from '@/three/real-estate/stops';
+
   const header = document.querySelector<HTMLElement>('[data-forma-header]');
   const burger = document.querySelector<HTMLButtonElement>('[data-forma-menu]');
   const nav = document.querySelector<HTMLElement>('#forma-nav');
@@ -2239,6 +3067,116 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
     nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
     window.addEventListener('resize', () => {
       if (window.innerWidth > 1000) setOpen(false);
+    });
+  }
+
+  /* The house: one live scene for the hero and the walk --------------------- */
+  const visit = document.querySelector<HTMLElement>('[data-forma-visit]');
+  const stageEl = document.querySelector<HTMLElement>('#forma-stage');
+  const track = document.querySelector<HTMLElement>('[data-forma-track]');
+
+  if (visit && stageEl && track) {
+    const hero = visit.querySelector<HTMLElement>('.forma-hero');
+    const stops = Array.from(visit.querySelectorAll<HTMLElement>('[data-forma-stop]'));
+    const clockEl = visit.querySelector<HTMLElement>('[data-forma-clock]');
+    const dial = visit.querySelector<HTMLInputElement>('[data-forma-dial]');
+    const times = Array.from(visit.querySelectorAll<HTMLButtonElement>('[data-forma-time]'));
+    const clamp = (x: number) => Math.min(1, Math.max(0, x));
+
+    /* The slider gives the evening more room than noon: position 0..100, hour */
+    const DIAL = [[0, 7.33], [16, 12], [32, 17], [48, 19.2], [66, 20.35], [82, 20.95], [100, 22.6]];
+    const along = (from: 0 | 1, x: number) => {
+      const i = Math.max(1, DIAL.findIndex((d) => x <= d[from]));
+      const [a, b] = [DIAL[i - 1], DIAL[i]];
+      return a[1 - from] + (b[1 - from] - a[1 - from]) * clamp((x - a[from]) / (b[from] - a[from]));
+    };
+
+    /* Dark text by day, light text once the sky has darkened */
+    let tone = 'light';
+    const turn = (el: HTMLElement, next: string) => {
+      if (el.dataset.tone === next) return;
+      el.dataset.tone = next;
+      el.classList.add('is-turning');
+      window.setTimeout(() => el.classList.remove('is-turning'), 600);
+    };
+    const paint = () => {
+      turn(visit, tone);
+      if (header) turn(header, visit.getBoundingClientRect().bottom > 60 ? tone : 'light');
+    };
+
+    const place = () => {
+      const height = window.innerHeight;
+      /* only a pinned picture has a lower edge that moves; without live 3D it scrolls away with the page */
+      if (visit.classList.contains('is-walk')) visit.style.setProperty('--fold', `${Math.max(0, visit.getBoundingClientRect().top)}px`);
+      else visit.style.removeProperty('--fold');
+      const gone = hero ? 1 - hero.getBoundingClientRect().bottom / height : 0;
+      visit.style.setProperty('--copy', (1 - clamp((gone - 0.08) / 0.34)).toFixed(3));
+      const t = track.getBoundingClientRect();
+      const progress = clamp(-t.top / Math.max(1, t.height - height));
+      stops.forEach((stop, i) => {
+        const last = i === stops.length - 1;
+        const away = progress - STOPS[i + 1];
+        stop.classList.toggle('is-on', away > -HOLD && (last || away < HOLD));
+      });
+      paint();
+    };
+    let queued = 0;
+    const onMove = () => {
+      queued ||= requestAnimationFrame(() => {
+        queued = 0;
+        place();
+      });
+    };
+    place();
+    window.addEventListener('scroll', onMove, { passive: true });
+    window.addEventListener('resize', onMove);
+
+    bootStage<VillaApi>(stageEl, {
+      scene: () => import('@/three/real-estate/scene'),
+      interactive: true,
+      track,
+    }).then((stage) => {
+      if (!stage) {
+        // The walk turns into a photo story below the first screen. Hidden for a moment, its captions do not count as a layout shift.
+        const walk = visit.querySelector<HTMLElement>('.forma-walk');
+        if (walk) walk.style.visibility = 'hidden';
+        visit.classList.remove('is-walk');
+        place();
+        requestAnimationFrame(() => requestAnimationFrame(() => walk?.style.removeProperty('visibility')));
+        return;
+      }
+      visit.classList.add('is-ready');
+      const { api } = stage;
+      const named = { morning: 7.33, dusk: 20.95, night: 22.6 };
+      let touched = 0;
+
+      dial?.addEventListener('input', () => {
+        touched = performance.now();
+        api.time(along(0, Number(dial.value)), 0.35);
+      });
+      times.forEach((button) => {
+        button.addEventListener('click', () => api.time(button.dataset.formaTime as keyof typeof named));
+      });
+
+      let shown = '';
+      api.onChange(({ hour }) => {
+        const next = hour < 19.65 ? 'light' : 'dark';
+        visit.toggleAttribute('data-deep', hour > 20.7);
+        if (next !== tone) {
+          tone = next;
+          paint();
+        }
+        const text = clock(hour);
+        if (text === shown) return;
+        shown = text;
+        if (clockEl) clockEl.textContent = text;
+        dial?.setAttribute('aria-valuetext', text);
+        if (dial && performance.now() - touched > 700) dial.value = String(Math.round(along(1, hour)));
+        times.forEach((button) => {
+          const at = named[button.dataset.formaTime as keyof typeof named];
+          button.setAttribute('aria-pressed', String(Math.abs(hour - at) < 0.1));
+        });
+      });
     });
   }
 
@@ -2342,7 +3280,7 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
       const slide = data.gallery[index];
       if (!slide) return;
       main.src = slide.full;
-      main.alt = data.name;
+      main.alt = slide.alt || data.name;
       if (counterEl) {
         counterEl.textContent = `${String(index + 1).padStart(2, '0')} / ${String(data.gallery.length).padStart(2, '0')}`;
       }
@@ -2353,10 +3291,11 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
       const data = dialogData[currentId];
       if (!thumbs || !data) return;
       thumbs.innerHTML = '';
+      thumbs.style.setProperty('--n', String(data.gallery.length));
       data.gallery.forEach((slide, i) => {
         const button = document.createElement('button');
         button.type = 'button';
-        button.setAttribute('aria-label', `${data.name} — ${i + 1}`);
+        button.setAttribute('aria-label', `${slide.alt || data.name} — ${i + 1}`);
         const img = document.createElement('img');
         img.src = slide.src;
         img.alt = '';
@@ -2484,7 +3423,7 @@ const propertyOptions = properties.map((p) => ({ value: p.id, label: `${p.name} 
       year: string;
       price: string;
       features: string[];
-      gallery: { src: string; full: string }[];
+      gallery: { src: string; full: string; alt: string }[];
     }
   > = JSON.parse(document.querySelector<HTMLScriptElement>('[data-forma-data]')?.textContent ?? '{}');
 </script>

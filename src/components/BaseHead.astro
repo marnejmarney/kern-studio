@@ -22,7 +22,7 @@ const {
   altPath,
   currentPath = Astro.url.pathname,
   ogImage = '/og-image.jpg',
-  ogImageAlt = 'MD KERN® — We build what’s next.',
+  ogImageAlt = lang === 'cs' ? 'MD KERN® — Papíry nám. Večery vám.' : 'MD KERN® — Take your evenings back.',
   ogType = 'website',
   noindex = false,
   jsonLd,
@@ -45,7 +45,7 @@ const structuredData = jsonLd
 ---
 
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />

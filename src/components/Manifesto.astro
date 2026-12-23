@@ -15,19 +15,20 @@ const { lang } = Astro.props;
 const copy = {
   cs: {
     eyebrow: '(00) — MANIFEST',
-    text: 'Navrhujeme weby, které *prodávají,* AI, která *zvedne telefon,* když vy nemůžete, a automatizace, které vám vracejí *hodiny.* Každý detail má svůj důvod, stejně jako mezera mezi dvěma písmeny. Vy se věnujete svému řemeslu. *O zbytek se postaráme my.*',
+    text: 'Firmu jste nezaložili *kvůli papírům.* Přesto vám berou večery. Stavíme weby, které *přivádějí zákazníky,* AI, která *zvedne telefon,* když máte plné ruce, a automatizace, které přepisování, rezervace a připomínky *vyřídí za vás.* Vám zůstane čas na zákazníky, na firmu *a na život po práci.*',
     foot: ['WEB', 'AI', 'AUTOMATIZACE'],
     sign: 'MD KERN®',
   },
   en: {
     eyebrow: '(00) — MANIFESTO',
-    text: 'We design websites that *sell,* AI that *picks up the phone* when you can’t, and automations that give you back *hours.* Every detail has a reason, like the space between two letters. You focus on your craft. *We take care of the rest.*',
+    text: 'You didn’t start a business *for the paperwork.* It takes your evenings anyway. We build websites that *bring customers in,* AI that *picks up the phone* when your hands are full, and automations that do the retyping, bookings and reminders *for you.* You keep the time for your customers, your company *and a life after work.*',
     foot: ['WEB', 'AI', 'AUTOMATION'],
     sign: 'MD KERN®',
   },
 }[lang];
 
 // Split into words; *…* marks a highlighted run that may span several words.
+// One-letter words (a, i, v, …) stay on the same line as the word that follows.
 let highlight = false;
 const words = copy.text.split(' ').map((raw) => {
   const opens = raw.startsWith('*');
@@ -44,9 +45,7 @@ const plain = copy.text.replace(/\*/g, '');
   <div class="wrap manifesto__inner">
     <p class="manifesto__eyebrow" id="manifesto-title">{copy.eyebrow}</p>
     <p class="manifesto__text" data-manifesto aria-label={plain}>
-      {words.map((w, i) => (
-        <span class:list={['mw', { 'mw--gold': w.gold }]} aria-hidden="true" style={`--i:${i}`}>{w.word}</span>
-      ))}
+      {words.map((w, i) => <><span class:list={['mw', { 'mw--gold': w.gold }]} aria-hidden="true" style={`--i:${i}`}>{w.word}</span>{w.word.length === 1 ? '\u00a0' : ' '}</>)}
     </p>
     <div class="manifesto__foot">
       <span class="manifesto__tags">
@@ -90,10 +89,6 @@ const plain = copy.text.replace(/\*/g, '');
     display: inline;
     color: rgba(243, 238, 230, 0.14);
     transition: color 0.5s ease;
-  }
-
-  .mw + .mw::before {
-    content: ' ';
   }
 
   .mw:global(.is-lit) {

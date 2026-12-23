@@ -1,14 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import type { Lang } from '@/data/routes';
-import restaurantAmbience from '@/assets/images/restaurant-ambience.jpg';
-import autoFront from '@/assets/images/auto-front.jpg';
-import estateHero from '@/assets/images/estate-hero.jpg';
-import restaurantDish from '@/assets/images/restaurant-dish-1.jpg';
-import autoGarage from '@/assets/images/auto-garage.jpg';
-import estateInterior from '@/assets/images/estate-interior-2.jpg';
-import restaurantPlating from '@/assets/images/restaurant-plating.jpg';
-import estateFront from '@/assets/images/estate-front.jpg';
+import noirGlass from '@/assets/images/scene-noir-glass.jpg';
+import vantaLamp from '@/assets/images/scene-vanta-lamp.jpg';
+import formaDusk from '@/assets/images/scene-forma-dusk.jpg';
+import voiceDial from '@/assets/images/scene-voice-dial.jpg';
+import vantaWheel from '@/assets/images/scene-vanta-wheel.jpg';
+import formaLiving from '@/assets/images/scene-forma-living.jpg';
+import noirBar from '@/assets/images/scene-noir-bar.jpg';
+import voiceWave from '@/assets/images/scene-voice-wave.jpg';
 
 interface Props {
   lang: Lang;
@@ -16,10 +16,11 @@ interface Props {
 
 const { lang } = Astro.props;
 
-// Decorative photo lattice — two interlocking rows of rotated tiles that drift
+// Decorative picture lattice — two interlocking rows of rotated tiles that drift
 // in opposite directions. Purely visual, hidden from assistive tech.
-const rowA = [restaurantAmbience, autoFront, estateHero, restaurantDish];
-const rowB = [autoGarage, estateInterior, restaurantPlating, estateFront];
+// The pictures are close-ups of the four 3D scenes, taken by scripts/3d-lab/tiles.mjs.
+const rowA = [noirGlass, vantaLamp, formaDusk, voiceDial];
+const rowB = [vantaWheel, formaLiving, noirBar, voiceWave];
 const label = lang === 'cs' ? 'MD KERN® — vizuální mozaika prací' : 'MD KERN® — visual mosaic of our work';
 ---
 

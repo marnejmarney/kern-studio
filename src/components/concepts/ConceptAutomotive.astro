@@ -1,6 +1,12 @@
 ---
 import { Image, getImage } from 'astro:assets';
+import Stage from '@/components/Stage.astro';
 import { routes, type Lang } from '@/data/routes';
+import stageWide from '@/assets/posters/automotive-wide.jpg';
+import stagePortrait from '@/assets/posters/automotive-portrait.jpg';
+import stillDiagnostics from '@/assets/posters/automotive-diagnostics.jpg';
+import stillDetailing from '@/assets/posters/automotive-detailing.jpg';
+import stillPerformance from '@/assets/posters/automotive-performance.jpg';
 import autoHero from '@/assets/images/auto-hero.jpg';
 import autoGarage from '@/assets/images/auto-garage.jpg';
 import autoFront from '@/assets/images/auto-front.jpg';
@@ -19,8 +25,8 @@ const content = {
     hero: {
       kicker: 'Auto atelier — Praha',
       line1: 'Přesnost',
-      line2: 'v pohybu.',
-      lead: 'Servis, který se dívá na auto jako na celek. Diagnostika, detailing a úpravy pod jednou střechou — bez kompromisů a bez zbytečných slov.',
+      line2: 'v pohybu.',
+      lead: 'Servis, který se dívá na auto jako na celek. Diagnostika, detailing a úpravy pod jednou střechou — bez kompromisů a bez zbytečných slov.',
       cta1: 'Objednat termín',
       cta2: 'Prohlédnout služby',
       meta: [
@@ -28,30 +34,43 @@ const content = {
         ['Adresa', 'Průmyslová 8, Praha 10'],
         ['Telefon', '+420 272 000 440'],
       ],
-      imageAlt: 'Tmavý automobil v teplém ateliérovém světle',
+      stageAlt: 'Černé sportovní kupé ve tmavém ateliéru, jeho tvar kreslí pruhy světla',
+    },
+    dock: {
+      label: 'Ovládání 3D modelu vozu',
+      hint: 'Tažením vůz otočíte',
+      paint: 'Lak',
+      paints: { black: 'Hluboká černá', graphite: 'Grafitová', silver: 'Stříbrná', garnet: 'Granátová', matt: 'Matná šedá' },
+      lights: 'Světla',
+      view: 'Pohled',
+      views: { front: 'Zepředu', side: 'Z boku', rear: 'Zezadu', wheel: 'Kolo' },
     },
     strip: ['Diagnostika', 'Detailing', 'Keramická ochrana', 'PPF fólie', 'Lakování', 'Servis'],
     services: {
       eyebrow: '(01) — Služby',
       title1: 'Co děláme',
-      title2: 's vaším vozem.',
+      title2: 's vaším vozem.',
       lead: 'Každý vůz prochází stejnou cestou: nejdřív měříme, potom rozhodujeme. Žádná práce navíc, žádné dohady.',
       items: [
-        { num: '01', title: 'Diagnostika & servis', text: 'Kompletní kontrola, výměna kapalin, brzdy, podvozek. Pracujeme s originálními díly a přesnými momenty.', tag: 'MECHANIKA' },
-        { num: '02', title: 'Detailing & ochrana', text: 'Dvoufázové mytí, korekce laku, keramická ochrana a PPF fólie. Výsledek, který vydrží roky.', tag: 'PÉČE O LAK' },
-        { num: '03', title: 'Performance & úpravy', text: 'Podvozek, výfuk, kola a brzdy. Úpravy, které respektují charakter vozu i legislativu.', tag: 'TUNING' },
+        { num: '01', title: 'Diagnostika & servis', text: 'Kompletní kontrola, výměna kapalin, brzdy, podvozek. Pracujeme s originálními díly a přesnými momenty.', tag: 'MECHANIKA' },
+        { num: '02', title: 'Detailing & ochrana', text: 'Dvoufázové mytí, korekce laku, keramická ochrana a PPF fólie. Výsledek, který vydrží roky.', tag: 'PÉČE O LAK' },
+        { num: '03', title: 'Performance & úpravy', text: 'Podvozek, výfuk, kola a brzdy. Úpravy, které respektují charakter vozu i legislativu.', tag: 'TUNING' },
       ],
-      imageAlt: 'Detail přední masky automobilu v tmavém ateliéru',
+      imageAlts: [
+        'Kupé, kterým prochází světelná rovina: před ní je vidět motor, podvozek a brzdy, za ní karoserie',
+        'Detail kapoty s odrazy světelných trubic a kapkami vody na laku',
+        'Detail předního kola s rozžhaveným brzdovým kotoučem',
+      ],
     },
     pricing: {
       eyebrow: '(02) — Ceník',
       title1: 'Balíčky',
       title2: 'péče.',
-      lead: 'Transparentní ceny za jasně definovaný rozsah. Ceny jsou ilustrativní — finální nabídku potvrdíme po prohlídce vozu.',
+      lead: 'Transparentní ceny za jasně definovaný rozsah. Ceny jsou ilustrativní — finální nabídku potvrdíme po prohlídce vozu.',
       popular: 'NEJVYŠŠÍ PÉČE',
       from: 'od',
       cta: 'Vybrat balíček',
-      note: 'Ceny jsou ukázkové a nezahrnují materiál nad rámec balíčku. Doba realizace 1–3 dny podle rozsahu.',
+      note: 'Ceny jsou ukázkové a nezahrnují materiál nad rámec balíčku. Doba realizace 1–3 dny podle rozsahu.',
       packages: [
         {
           id: 'essential',
@@ -64,8 +83,8 @@ const content = {
           id: 'signature',
           name: 'Signature',
           price: '7 900',
-          desc: 'Nejčastější volba. Lesk, ochrana a jistota.',
-          features: ['Vše z balíčku Essential', 'Korekce laku jednostupňová', 'Keramická ochrana 2 roky', 'Čištění motoru', 'Ošetření kůže', 'Fotodokumentace'],
+          desc: 'Nejčastější volba. Lesk, ochrana a jistota.',
+          features: ['Vše z balíčku Essential', 'Korekce laku jednostupňová', 'Keramická ochrana 2 roky', 'Čištění motoru', 'Ošetření kůže', 'Fotodokumentace'],
           featured: true,
         },
         {
@@ -73,7 +92,7 @@ const content = {
           name: 'Atelier',
           price: '14 900',
           desc: 'Kompletní transformace vozu do prvotřídního stavu.',
-          features: ['Vše z balíčku Signature', 'Korekce laku třístupňová', 'Keramická ochrana 5 let', 'PPF na přední části', 'Renovace disků', 'Ochrana skel'],
+          features: ['Vše z balíčku Signature', 'Korekce laku třístupňová', 'Keramická ochrana 5 let', 'PPF na přední části', 'Renovace disků', 'Ochrana skel'],
         },
       ],
     },
@@ -86,7 +105,7 @@ const content = {
     book: {
       eyebrow: '(04) — Objednávka',
       title1: 'Objednejte', title2: 'si termín.',
-      lead: 'Vyberte službu, datum a čas. Ukázkový formulář ukazuje, jak by objednávka probíhala — nic se neodesílá ani neukládá.',
+      lead: 'Vyberte službu, datum a čas. Ukázkový formulář ukazuje, jak by objednávka probíhala — nic se neodesílá ani neukládá.',
       hoursLabel: 'Otevírací doba',
       hours: [['Pondělí — Pátek', '08:00 — 18:00'], ['Sobota', '09:00 — 13:00'], ['Neděle', 'Zavřeno']],
       contactLabel: 'Kontakt',
@@ -113,7 +132,7 @@ const content = {
         },
         demoTitle: 'Toto je ukázková objednávka.',
         demoText: 'Nic nebylo odesláno ani uloženo. Takto by vypadalo potvrzení:',
-        demoHint: 'Pro skutečnou objednávku byste v tomto konceptu zavolali na uvedené číslo.',
+        demoHint: 'Pro skutečnou objednávku byste v tomto konceptu zavolali na uvedené číslo.',
         at: 'v',
       },
     },
@@ -130,7 +149,7 @@ const content = {
       kicker: 'Auto atelier — Prague',
       line1: 'Precision',
       line2: 'in motion.',
-      lead: 'A workshop that sees the car as a whole. Diagnostics, detailing and tuning under one roof — no compromises, no wasted words.',
+      lead: 'A workshop that sees the car as a whole. Diagnostics, detailing and tuning under one roof — no compromises, no wasted words.',
       cta1: 'Book a service',
       cta2: 'Explore services',
       meta: [
@@ -138,7 +157,16 @@ const content = {
         ['Address', 'Průmyslová 8, Prague 10'],
         ['Phone', '+420 272 000 440'],
       ],
-      imageAlt: 'A dark car under warm studio light',
+      stageAlt: 'A black sports coupé in a dark studio, its shape drawn by bands of light',
+    },
+    dock: {
+      label: '3D car model controls',
+      hint: 'Drag to turn the car',
+      paint: 'Paint',
+      paints: { black: 'Deep black', graphite: 'Graphite', silver: 'Silver', garnet: 'Garnet', matt: 'Matt grey' },
+      lights: 'Lights',
+      view: 'View',
+      views: { front: 'Front', side: 'Side', rear: 'Rear', wheel: 'Wheel' },
     },
     strip: ['Diagnostics', 'Detailing', 'Ceramic coating', 'PPF film', 'Paintwork', 'Servicing'],
     services: {
@@ -151,7 +179,11 @@ const content = {
         { num: '02', title: 'Detailing & protection', text: 'Two-stage wash, paint correction, ceramic coating and PPF film. A result that lasts for years.', tag: 'PAINT CARE' },
         { num: '03', title: 'Performance & tuning', text: 'Suspension, exhaust, wheels and brakes. Upgrades that respect the car’s character and the law.', tag: 'TUNING' },
       ],
-      imageAlt: 'Detail of a car’s front grille in a dark atelier',
+      imageAlts: [
+        'A coupé crossed by a plane of light: engine, suspension and brakes show in front of it, the bodywork behind it',
+        'Close-up of a bonnet with reflected light tubes and water beads on the paint',
+        'Close-up of a front wheel with a glowing brake disc',
+      ],
     },
     pricing: {
       eyebrow: '(02) — Pricing',
@@ -238,6 +270,15 @@ const content = {
 
 const t = content[lang];
 
+/** One scene of the 3D stage and one still image for every service in the list. */
+const scenes = [
+  { name: 'diagnostics', still: stillDiagnostics },
+  { name: 'detailing', still: stillDetailing },
+  { name: 'performance', still: stillPerformance },
+];
+const paints = Object.entries(t.dock.paints);
+const views = Object.entries(t.dock.views);
+
 const galleryImages = [
   { img: autoHero, caption: t.gallery.captions[0], alt: lang === 'cs' ? 'Automobil v tmavém ateliéru VANTA' : 'A car in the dark VANTA atelier' },
   { img: autoFront, caption: t.gallery.captions[1], alt: lang === 'cs' ? 'Přední maska vozu' : 'The front grille of a car' },
@@ -293,101 +334,120 @@ const serviceOptions = [
   </header>
 
   <main id="top">
-    <section class="vanta-hero">
-      <div class="vanta-hero__bg">
-        <Image
-          src={autoHero}
-          alt={t.hero.imageAlt}
-          widths={[900, 1400, 2000, 2400]}
-          sizes="100vw"
-          loading="eager"
-          fetchpriority="high"
-        />
+    <div class="vanta-show" data-vanta-show>
+      <div class="vanta-show__pin">
+        <Stage id="vanta-stage" class="vanta-stage" poster={stageWide} portrait={stagePortrait} alt={t.hero.stageAlt} eager interactive />
       </div>
-      <div class="vanta-hero__grid" aria-hidden="true"></div>
-      <div class="vanta-hero__shade" aria-hidden="true"></div>
 
-      <div class="vanta-wrap vanta-hero__inner">
-        <div class="vanta-hero__topline">
-          <p class="vanta-kicker">{t.hero.kicker}</p>
-          <p class="vanta-hero__index" aria-hidden="true">EST. 2026 / ATELIER 01</p>
-        </div>
-
-        <h1 class="vanta-hero__title">
-          <span>{t.hero.line1}</span>
-          <span class="vanta-hero__outline">{t.hero.line2}</span>
-        </h1>
-
-        <div class="vanta-hero__bottom">
-          <p class="vanta-hero__lead">{t.hero.lead}</p>
-          <div class="vanta-hero__actions">
-            <a class="vanta-btn vanta-btn--solid" href="#book">{t.hero.cta1} <span aria-hidden="true">↗</span></a>
-            <a class="vanta-btn" href="#services">{t.hero.cta2}</a>
+      <section class="vanta-hero">
+        <span class="vanta-hero__shade" aria-hidden="true"></span>
+        <div class="vanta-wrap vanta-hero__inner">
+          <div class="vanta-hero__topline">
+            <p class="vanta-kicker">{t.hero.kicker}</p>
+            <p class="vanta-hero__index" aria-hidden="true">EST. 2026 / ATELIER 01</p>
           </div>
-        </div>
 
-        <dl class="vanta-hero__meta">
-          {t.hero.meta.map(([label, value]) => (
-            <div>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
+          <h1 class="vanta-hero__title">
+            <span>{t.hero.line1}</span>
+            <span class="vanta-hero__outline">{t.hero.line2}</span>
+          </h1>
+
+          <div class="vanta-dock" role="group" aria-label={t.dock.label} data-vanta-dock>
+            <p class="vanta-dock__hint" data-vanta-hint>
+              <svg viewBox="0 0 24 8" aria-hidden="true"><path d="M4.5 1 1.5 4l3 3M1.5 4h21m-3-3 3 3-3 3" /></svg>
+              {t.dock.hint}
+            </p>
+            <div class="vanta-dock__bar">
+              <div class="vanta-dock__group" role="group" aria-label={t.dock.paint}>
+                {paints.map(([id, name], i) => (
+                  <button type="button" class={`vanta-swatch vanta-swatch--${id}`} data-paint={id} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={name} title={name}>
+                    <i aria-hidden="true"></i>
+                  </button>
+                ))}
+                <span class="vanta-dock__name" data-vanta-paint aria-hidden="true">{paints[0][1]}</span>
+              </div>
+              <button type="button" class="vanta-dock__lights" data-lights aria-pressed="true">
+                <svg viewBox="0 0 24 16" aria-hidden="true"><path d="M10 2h1.5a6 6 0 0 1 0 12H10c-2.6 0-3.5-2.6-3.5-6S7.4 2 10 2Z" /><path class="rays" d="M0 3.5h3.5M0 8h3.5M0 12.500h3.5" /></svg>
+                {t.dock.lights}
+              </button>
+              <div class="vanta-dock__group vanta-dock__views" role="group" aria-label={t.dock.view}>
+                {views.map(([id, name]) => (
+                  <button type="button" data-view={id} aria-pressed="false">{name}</button>
+                ))}
+              </div>
             </div>
-          ))}
-        </dl>
-      </div>
-
-      <span class="vanta-hero__side" aria-hidden="true">PRECISION / CARE / DETAIL</span>
-    </section>
-
-    <div class="vanta-strip" aria-hidden="true">
-      <div class="vanta-strip__track">
-        {[...t.strip, ...t.strip, ...t.strip].map((item) => (
-          <span>{item}<i>◆</i></span>
-        ))}
-      </div>
-    </div>
-
-    <section class="vanta-section vanta-services" id="services">
-      <div class="vanta-wrap">
-        <header class="vanta-head">
-          <div>
-            <p class="vanta-eyebrow">{t.services.eyebrow}</p>
-            <h2 class="vanta-display vanta-head__title">
-              <span>{t.services.title1}</span>
-              <em>{t.services.title2}</em>
-            </h2>
           </div>
-          <p class="vanta-head__lead">{t.services.lead}</p>
-        </header>
 
-        <div class="vanta-services__grid">
-          <figure class="vanta-services__figure">
-            <Image
-              src={autoFront}
-              alt={t.services.imageAlt}
-              widths={[600, 900, 1200]}
-              sizes="(max-width: 900px) 92vw, 38vw"
-              loading="lazy"
-            />
-            <figcaption aria-hidden="true">FIG. 01 — FRONT END</figcaption>
-          </figure>
+          <div class="vanta-hero__bottom">
+            <p class="vanta-hero__lead" data-no-drag>{t.hero.lead}</p>
+            <div class="vanta-hero__actions">
+              <a class="vanta-btn vanta-btn--solid" href="#book">{t.hero.cta1} <span aria-hidden="true">↗</span></a>
+              <a class="vanta-btn" href="#services">{t.hero.cta2}</a>
+            </div>
+          </div>
 
-          <ol class="vanta-services__list">
-            {t.services.items.map((item) => (
-              <li class="vanta-service">
-                <div class="vanta-service__top">
-                  <span class="vanta-service__num" aria-hidden="true">{item.num}</span>
-                  <span class="vanta-service__tag">{item.tag}</span>
-                </div>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-                <span class="vanta-service__line" aria-hidden="true"></span>
-              </li>
+          <dl class="vanta-hero__meta" data-no-drag>
+            {t.hero.meta.map(([label, value]) => (
+              <div>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
             ))}
-          </ol>
+          </dl>
+        </div>
+
+        <span class="vanta-hero__side" aria-hidden="true">PRECISION / CARE / DETAIL</span>
+      </section>
+
+      <div class="vanta-strip" aria-hidden="true">
+        <div class="vanta-strip__track">
+          {[...t.strip, ...t.strip, ...t.strip].map((item) => (
+            <span>{item}<i>◆</i></span>
+          ))}
         </div>
       </div>
-    </section>
+
+      <section class="vanta-section vanta-services" id="services">
+        <div class="vanta-wrap vanta-services__inner">
+          <header class="vanta-head">
+            <div>
+              <p class="vanta-eyebrow">{t.services.eyebrow}</p>
+              <h2 class="vanta-display vanta-head__title">
+                <span>{t.services.title1}</span>
+                <em>{t.services.title2}</em>
+              </h2>
+            </div>
+            <p class="vanta-head__lead">{t.services.lead}</p>
+          </header>
+
+          <div class="vanta-services__track" data-vanta-track>
+            <ol class="vanta-services__list" data-vanta-services>
+              {t.services.items.map((item, i) => (
+                <li class="vanta-service" data-scene={scenes[i].name} style={`--i: ${i}`}>
+                  <Image
+                    class="vanta-service__still"
+                    src={scenes[i].still}
+                    alt={t.services.imageAlts[i]}
+                    widths={[480, 800, 1200]}
+                    sizes="(max-width: 720px) 92vw, 34vw"
+                    loading="lazy"
+                  />
+                  <div class="vanta-service__text">
+                    <div class="vanta-service__top">
+                      <span class="vanta-service__num" aria-hidden="true">{item.num}</span>
+                      <span class="vanta-service__tag">{item.tag}</span>
+                    </div>
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
+                  </div>
+                  <span class="vanta-service__line" aria-hidden="true"></span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+    </div>
 
     <section class="vanta-section vanta-pricing" id="pricing">
       <div class="vanta-wrap">
@@ -694,10 +754,29 @@ const serviceOptions = [
     text-transform: uppercase;
   }
 
+  /* Outlined lines. The font builds P, A, R, D and K from overlapping parts, and a plain stroke
+     shows the seams. So the line is drawn double and the letter's own fill covers its inner half. */
+  .vanta-display em,
+  .vanta-hero__outline {
+    --line: 0.8px;
+    color: var(--ground, var(--k-black));
+    -webkit-text-stroke: calc(2 * var(--line)) rgba(255, 255, 255, 0.7);
+    paint-order: stroke fill;
+  }
+
   .vanta-display em {
     font-style: normal;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.55);
+    letter-spacing: 0;
+  }
+
+  .vanta-head__title em:lang(cs),
+  .vanta-book__title em:lang(cs) {
+    margin-top: 0.16em; /* room for the accents under the line above */
+  }
+
+  .vanta-pricing em,
+  .vanta-gallery em {
+    letter-spacing: 0.036em; /* KA and YW stand closer than all other pairs */
   }
 
   .vanta-btn {
@@ -872,63 +951,146 @@ const serviceOptions = [
     transform: translateY(-2.5px) rotate(-45deg);
   }
 
+  /* 3D stage ---------------------------------------------------------------
+     One canvas stays in place behind the hero, the strip and the services.
+       .has-3d     the scene is on its way or running
+       .is-live    it runs
+       .is-static  no 3D: the hero keeps its still image, every service gets one */
+
+  .vanta-show {
+    position: relative;
+    margin-top: -74px;
+  }
+
+  .vanta-show__pin {
+    position: absolute;
+    inset: 0;
+  }
+
+  .vanta-show__pin > :global(.vanta-stage) {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100lvh;
+    background: var(--k-black);
+  }
+
+  .vanta-show.is-static :global(.vanta-stage) {
+    position: relative;
+    -webkit-mask-image: linear-gradient(#000 78%, transparent);
+    mask-image: linear-gradient(#000 78%, transparent);
+  }
+
+  /* A tablet on its side cuts more off the still picture: the tail may go, the nose must not end up behind the buttons. */
+  @media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) {
+    .vanta-show :global(.stage__poster img) {
+      object-position: 34% 50%;
+    }
+
+    .vanta-show.is-static .vanta-hero__side {
+      display: none;
+    }
+  }
+
+  .vanta-show :global(.vanta-stage.is-cut .stage__canvas) {
+    opacity: 0;
+    transition-duration: 0.16s;
+  }
+
+  /* While the scene loads, a band of light already searches for the car. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .vanta-show:not(.is-static) :global(.stage__poster) {
+      -webkit-mask-image: linear-gradient(102deg, transparent 38%, #000 50%, transparent 62%), linear-gradient(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.12));
+      mask-image: linear-gradient(102deg, transparent 38%, #000 50%, transparent 62%), linear-gradient(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.12));
+      -webkit-mask-size: 260% 100%, 100% 100%;
+      mask-size: 260% 100%, 100% 100%;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      animation: vanta-search 3.4s ease-in-out infinite;
+    }
+
+    .vanta-show.is-live :global(.stage.is-live .stage__poster) {
+      visibility: hidden;
+      animation: none;
+      transition: visibility 0s 1.2s;
+    }
+
+    /* The graphics are gone for a while (a phone back from the background): the still picture stands in at once. */
+    .vanta-show.is-live :global(.stage:not(.is-live) .stage__poster) {
+      -webkit-mask-image: none;
+      mask-image: none;
+      animation: vanta-return 1.1s ease;
+    }
+  }
+
+  @keyframes vanta-return {
+    from {
+      opacity: 0.12;
+    }
+  }
+
+  @keyframes vanta-search {
+    from {
+      -webkit-mask-position: 100% 0, 0 0;
+      mask-position: 100% 0, 0 0;
+    }
+
+    to {
+      -webkit-mask-position: 0% 0, 0 0;
+      mask-position: 0% 0, 0 0;
+    }
+  }
+
   /* Hero ------------------------------------------------------------------- */
 
+  /* No z-index here or on the services: a layer of its own would keep the outlined line from blending. */
   .vanta-hero {
     position: relative;
     display: flex;
     min-height: calc(100svh - var(--bar-h));
-    margin-top: -74px;
-    padding-top: 74px;
-    overflow: hidden;
-    isolation: isolate;
   }
 
-  .vanta-hero__bg {
+  /* Keeps the texts readable whatever the car and the light do behind them. */
+  .vanta-hero::before {
+    content: '';
     position: absolute;
     inset: 0;
-    z-index: -3;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 33% 54% at 0% 84%, rgba(11, 10, 9, 0.88), rgba(11, 10, 9, 0.66) 60%, transparent),
+      linear-gradient(0deg, rgba(11, 10, 9, 0.86), transparent 15%);
   }
 
-  .vanta-hero__bg :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 55%;
-    filter: saturate(1.06) contrast(1.08) brightness(0.8);
-    transform: scale(1.02);
-  }
-
-  .vanta-hero__grid {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    background-image:
-      linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-      linear-gradient(0deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-    background-size: 25% 100%, 100% 25%;
-    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), transparent 80%);
-  }
-
+  /* The wheel fills the picture with bodywork: a shade from above keeps the words readable on light paint. */
   .vanta-hero__shade {
     position: absolute;
     inset: 0;
-    z-index: -1;
     background:
-      linear-gradient(180deg, rgba(5, 5, 5, 0.75) 0%, rgba(5, 5, 5, 0.15) 30%, rgba(5, 5, 5, 0.55) 68%, var(--k-black) 100%),
-      linear-gradient(90deg, rgba(5, 5, 5, 0.72) 0%, transparent 60%);
+      radial-gradient(ellipse 38% 46% at 0% 66%, rgba(11, 10, 9, 0.75), transparent),
+      linear-gradient(180deg, rgba(11, 10, 9, 0.8), rgba(11, 10, 9, 0.6) 32%, rgba(11, 10, 9, 0.4) 46%, transparent 64%);
+    opacity: 0;
+    transition: opacity 0.9s ease;
+    pointer-events: none;
+  }
+
+  .vanta-hero.is-wheel .vanta-hero__shade {
+    opacity: 1;
   }
 
   .vanta-hero__inner {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    flex: 1;
-    padding-top: clamp(3rem, 9vh, 7rem);
-    padding-bottom: clamp(2rem, 5vh, 3.5rem);
+    position: relative;
+    display: grid;
+    grid-template:
+      'top top' auto
+      'title title' auto
+      'copy .' 1fr
+      'meta dock' auto / minmax(0, 1fr) auto;
+    padding-top: calc(74px + clamp(0.9rem, 3vh, 2.4rem));
+    padding-bottom: clamp(0.9rem, 2vh, 1.5rem);
   }
 
   .vanta-hero__topline {
+    grid-area: top;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -940,15 +1102,27 @@ const serviceOptions = [
     font-family: var(--font-mono);
     font-size: 0.5rem;
     letter-spacing: 0.16em;
-    color: rgba(255, 255, 255, 0.45);
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  /* Arial, as wide as the headline's own font: nothing jumps when that one arrives. */
+  @font-face {
+    font-family: 'Vanta Headline Fallback';
+    src: local('Arial Bold'), local('Arial-BoldMT');
+    font-weight: 700 900;
+    size-adjust: 98%;
+    ascent-override: 99%;
+    descent-override: 24.6%;
+    line-gap-override: 0%;
   }
 
   .vanta-hero__title {
+    grid-area: title;
     display: flex;
     flex-direction: column;
-    margin-top: clamp(2rem, 6vh, 4.5rem);
-    font-family: var(--font-sans);
-    font-size: clamp(4rem, 12.6vw, 12.5rem);
+    margin-top: clamp(1.4rem, 4.6vh, 3.2rem);
+    font-family: 'Inter Tight Variable', 'Inter Tight', 'Vanta Headline Fallback', var(--font-sans);
+    font-size: clamp(3.4rem, min(10.3vw, 16.6svh), 14rem);
     font-weight: 800;
     line-height: 0.82;
     letter-spacing: -0.07em;
@@ -956,73 +1130,443 @@ const serviceOptions = [
   }
 
   .vanta-hero__outline {
+    --line: clamp(1px, 0.12vw, 2px);
     align-self: flex-end;
-    color: transparent;
-    -webkit-text-stroke: clamp(1px, 0.12vw, 2px) rgba(255, 255, 255, 0.75);
+    letter-spacing: calc(4 * var(--line) - 0.045em); /* two lines of air in the closest pair, HY */
+    color: #000;
+    mix-blend-mode: screen; /* over the live picture only the line remains */
   }
 
   .vanta-hero__bottom {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1.5rem 3rem;
-    margin-top: clamp(1.8rem, 4.5vh, 3rem);
-    padding-top: 1.4rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    grid-area: copy;
+    align-self: end;
+    max-width: 23rem;
+    margin-block: 1.6rem clamp(1.4rem, 4vh, 2.6rem);
+  }
+
+  /* These texts can be selected with the mouse; everywhere else a drag turns the car. */
+  .vanta-show [data-no-drag] {
+    cursor: auto;
   }
 
   .vanta-hero__lead {
-    max-width: 42ch;
-    font-size: clamp(0.9rem, 1.05vw, 1rem);
+    font-size: clamp(0.88rem, 1vw, 1rem);
     line-height: 1.7;
-    color: rgba(255, 255, 255, 0.78);
+    color: rgba(255, 255, 255, 0.82);
   }
 
   .vanta-hero__actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.6rem;
+    margin-top: 1.4rem;
   }
 
   .vanta-hero__meta {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-    margin-top: clamp(1.6rem, 3.5vh, 2.6rem);
-    padding-top: 1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    grid-area: meta;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem clamp(1.4rem, 3vw, 3rem);
+    padding-top: clamp(0.8rem, 1.8vh, 1.2rem);
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
   }
 
   .vanta-hero__meta dt {
     font-family: var(--font-mono);
-    font-size: 0.49rem;
+    font-size: 0.5rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.45);
+    color: rgba(255, 255, 255, 0.6);
   }
 
   .vanta-hero__meta dd {
-    margin-top: 0.3rem;
-    font-size: 0.82rem;
-    color: rgba(255, 255, 255, 0.9);
+    margin-top: 0.15rem;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.92);
   }
 
   .vanta-hero__side {
     position: absolute;
-    right: var(--vanta-pad);
-    top: 50%;
+    right: calc(var(--vanta-pad) * 0.36);
+    top: 56%;
     font-family: var(--font-mono);
     font-size: 0.48rem;
     letter-spacing: 0.22em;
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(255, 255, 255, 0.6);
     writing-mode: vertical-rl;
     transform: translateY(-50%);
+    pointer-events: none;
   }
+
+  /* Control strip under the car */
+
+  .vanta-dock {
+    grid-area: dock;
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    padding-top: clamp(0.8rem, 1.8vh, 1.2rem);
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    transition:
+      opacity 0.9s ease 2.4s,
+      visibility 0s linear 2.4s;
+  }
+
+  .vanta-show:not(.is-live) .vanta-dock {
+    visibility: hidden;
+    opacity: 0;
+    transition: none;
+  }
+
+  .vanta-dock__bar,
+  .vanta-dock__group {
+    display: flex;
+    align-items: center;
+  }
+
+  .vanta-dock__bar {
+    gap: clamp(0.9rem, 1.8vw, 1.7rem);
+  }
+
+  .vanta-dock button,
+  .vanta-dock__name,
+  .vanta-dock__hint {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .vanta-dock button {
+    min-height: 2.75rem;
+    color: rgba(255, 255, 255, 0.9);
+    transition: color 0.3s ease;
+  }
+
+  .vanta-dock button:hover,
+  .vanta-dock button[aria-pressed='true'] {
+    color: var(--k-white);
+  }
+
+  .vanta-dock button:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .vanta-dock__name {
+    min-width: 7.6rem;
+    margin-left: 0.8rem;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  /* Painted sample plates, as they hang in a paint shop: a band of light runs across each. */
+  .vanta-swatch {
+    display: grid;
+    width: 2.1rem;
+    place-items: center;
+  }
+
+  .vanta-swatch i {
+    width: 1.7rem;
+    height: 1.05rem;
+    background: linear-gradient(112deg, var(--deep) 26%, var(--light) 44%, var(--deep) 60%);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.36);
+    transition:
+      height 0.4s var(--ease),
+      box-shadow 0.35s ease;
+  }
+
+  .vanta-swatch:hover i {
+    height: 1.35rem;
+  }
+
+  .vanta-swatch[aria-pressed='true'] i {
+    height: 1.7rem;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.36),
+      0 5px 0 -1px var(--k-black),
+      0 7px 0 -1px var(--k-accent);
+  }
+
+  .vanta-swatch--black {
+    --light: #6b6e74;
+    --deep: #08080a;
+  }
+
+  .vanta-swatch--graphite {
+    --light: #a9adb4;
+    --deep: #3a3d43;
+  }
+
+  .vanta-swatch--silver {
+    --light: #ffffff;
+    --deep: #a9adb3;
+  }
+
+  .vanta-swatch--garnet {
+    --light: #d8414c;
+    --deep: #5c0a13;
+  }
+
+  .vanta-swatch--matt {
+    --light: #63666b;
+    --deep: #4a4c50;
+  }
+
+  .vanta-dock__lights {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-inline: clamp(0.9rem, 1.8vw, 1.7rem);
+    border-inline: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .vanta-dock svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+  }
+
+  .vanta-dock__lights svg {
+    width: 1.35rem;
+    height: 0.9rem;
+  }
+
+  .vanta-dock__lights .rays {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .vanta-dock__lights[aria-pressed='true'] .rays {
+    stroke: var(--k-accent-light);
+    opacity: 1;
+  }
+
+  .vanta-dock__views {
+    gap: clamp(0.8rem, 1.4vw, 1.3rem);
+  }
+
+  .vanta-dock__views button {
+    position: relative;
+  }
+
+  .vanta-dock__views button::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0.55rem;
+    height: 1px;
+    background: var(--k-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease);
+  }
+
+  .vanta-dock__views button[aria-pressed='true']::after {
+    transform: scaleX(1);
+  }
+
+  .vanta-dock__hint {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.8rem);
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: rgba(255, 255, 255, 0.95);
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+  }
+
+  .vanta-dock__hint svg {
+    width: 1.5rem;
+    height: 0.5rem;
+    animation: vanta-nudge 2.6s ease-in-out infinite;
+  }
+
+  .vanta-show.is-turned .vanta-dock__hint {
+    opacity: 0;
+  }
+
+  @keyframes vanta-nudge {
+    50% {
+      transform: translateX(0.35rem);
+    }
+  }
+
+  .vanta-show.is-static .vanta-dock {
+    display: none;
+  }
+
+  .vanta-show.is-static .vanta-hero__meta {
+    grid-column: 1 / -1;
+  }
+
+  /* Tall screens: the car above, the words below it. */
+  @media (max-aspect-ratio: 1/1) {
+    .vanta-hero::before {
+      background: linear-gradient(180deg, transparent 40lvh, rgba(11, 10, 9, 0.7) 54lvh, var(--k-black) 82lvh);
+    }
+
+    .vanta-hero__shade {
+      background:
+        radial-gradient(ellipse 80% 9lvh at 0% 48lvh, rgba(11, 10, 9, 0.85), rgba(11, 10, 9, 0.6) 55%, transparent),
+        linear-gradient(180deg, rgba(11, 10, 9, 0.8), rgba(11, 10, 9, 0.72) 14lvh, transparent 28lvh);
+    }
+
+    .vanta-hero__inner {
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 2.4rem;
+    }
+
+    .vanta-hero__topline {
+      align-items: flex-start;
+      min-height: calc(46lvh - 74px - clamp(0.9rem, 3vh, 2.4rem));
+    }
+
+    .vanta-dock {
+      order: 1;
+      justify-content: flex-start;
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .vanta-dock__hint {
+      right: auto;
+      left: 0;
+    }
+
+    .vanta-hero__title {
+      order: 2;
+      margin-top: 0.44em;
+      font-size: clamp(3.3rem, 15vw, 9rem);
+    }
+
+    .vanta-hero__bottom {
+      order: 3;
+      align-self: stretch;
+      max-width: 34rem;
+      margin-block: 1.4rem 2rem;
+    }
+
+    .vanta-hero__meta {
+      order: 4;
+    }
+
+    .vanta-hero__side {
+      display: none;
+    }
+  }
+
+  @media (max-aspect-ratio: 1/1) and (max-width: 720px) {
+    .vanta-dock__bar {
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0 0.5rem;
+      width: 100%;
+    }
+
+    .vanta-dock__name {
+      display: none;
+    }
+
+    .vanta-swatch {
+      width: 2.6rem;
+    }
+
+    .vanta-swatch:first-child {
+      margin-left: -0.4rem;
+    }
+
+    .vanta-swatch i {
+      width: 1.85rem;
+    }
+
+    .vanta-dock__lights {
+      padding-inline: 0.4rem;
+      border: 0;
+    }
+
+    .vanta-dock__views {
+      flex: 1 0 100%;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .vanta-dock button {
+      font-size: 0.8rem;
+    }
+
+    .vanta-dock__views button {
+      min-width: 2.75rem;
+    }
+  }
+
+  /* Landscape without room for everything in one row */
+  @media (min-aspect-ratio: 1/1) and (max-width: 1240px) {
+    .vanta-dock__name {
+      display: none;
+    }
+  }
+
+  /* Up to 1300 px the words keep to a narrow column, clear of the car's nose. */
+  @media (min-aspect-ratio: 1/1) and (max-width: 1300px) {
+    .vanta-hero__lead {
+      max-width: 15em;
+      text-wrap: pretty;
+    }
+  }
+
+  @media (min-aspect-ratio: 1/1) and (max-width: 1400px) {
+    .vanta-hero__actions {
+      gap: 0.5rem;
+    }
+
+    .vanta-hero__actions .vanta-btn {
+      gap: 0.8rem;
+      padding-inline: 0.85rem;
+    }
+  }
+
+  /* Above 1300 px they get the room the car leaves: its nose starts at 50 % of the width minus 32.75 % of the height. */
+  @media (min-aspect-ratio: 1/1) and (min-width: 1301px) {
+    .vanta-hero__lead {
+      max-width: max(12em, min(50vw, 50rem) - 32.75vh - var(--vanta-pad) - 1.75rem);
+      text-wrap: pretty;
+    }
+  }
+
+  @media (min-aspect-ratio: 1/1) and (max-height: 520px) {
+    .vanta-hero__bottom {
+      max-width: 15.5rem;
+    }
+  }
+
+  @media (min-aspect-ratio: 1/1) and (max-width: 1080px) {
+    .vanta-hero__inner {
+      grid-template:
+        'top' auto
+        'title' auto
+        'copy' 1fr
+        'dock' auto
+        'meta' auto / minmax(0, 1fr);
+    }
+
+    .vanta-hero__bottom {
+      max-width: 21.5rem;
+    }
+
+    .vanta-hero__side {
+      display: none;
+    }
+  }
+
 
   /* Strip ------------------------------------------------------------------ */
 
   .vanta-strip {
+    position: relative;
     overflow: hidden;
     border-block: 1px solid var(--vanta-line);
     background: var(--k-dark);
@@ -1090,40 +1634,17 @@ const serviceOptions = [
 
   /* Services --------------------------------------------------------------- */
 
-  .vanta-services__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: clamp(2rem, 5vw, 5rem);
-    align-items: start;
-  }
-
-  .vanta-services__figure {
+  .vanta-services,
+  .vanta-services__inner {
     position: relative;
-    margin: 0;
-    overflow: hidden;
-    border: 1px solid var(--vanta-line);
   }
 
-  .vanta-services__figure :global(img) {
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    filter: saturate(1.06) contrast(1.08) brightness(0.86);
-    transition: transform 1.4s var(--ease);
+  .vanta-services .vanta-head {
+    mix-blend-mode: screen;
   }
 
-  .vanta-services__figure:hover :global(img) {
-    transform: scale(1.04);
-  }
-
-  .vanta-services__figure figcaption {
-    position: absolute;
-    left: 0.8rem;
-    bottom: 0.7rem;
-    font-family: var(--font-mono);
-    font-size: 0.46rem;
-    letter-spacing: 0.13em;
-    color: rgba(255, 255, 255, 0.65);
+  .vanta-services em {
+    --ground: #000;
   }
 
   .vanta-services__list {
@@ -1133,15 +1654,29 @@ const serviceOptions = [
 
   .vanta-service {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: clamp(1.4rem, 5vw, 5rem);
     padding-block: clamp(1.4rem, 2.6vw, 2.2rem);
     border-top: 1px solid var(--vanta-line);
   }
 
   .vanta-service:last-child {
     border-bottom: 1px solid var(--vanta-line);
+  }
+
+  .vanta-service :global(.vanta-service__still) {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    filter: none;
+  }
+
+  .vanta-service__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
   }
 
   .vanta-service__top {
@@ -1151,18 +1686,12 @@ const serviceOptions = [
     gap: 1rem;
   }
 
-  .vanta-service__num {
-    font-family: var(--font-mono);
-    font-size: 0.56rem;
-    letter-spacing: 0.1em;
-    color: rgba(255, 255, 255, 0.4);
-  }
-
+  .vanta-service__num,
   .vanta-service__tag {
     font-family: var(--font-mono);
-    font-size: 0.47rem;
-    letter-spacing: 0.14em;
-    color: rgba(255, 255, 255, 0.42);
+    font-size: 0.54rem;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.62);
   }
 
   .vanta-service h3 {
@@ -1179,7 +1708,7 @@ const serviceOptions = [
     max-width: 46ch;
     font-size: 0.88rem;
     line-height: 1.7;
-    color: rgba(255, 255, 255, 0.56);
+    color: rgba(255, 255, 255, 0.72);
   }
 
   .vanta-service__line {
@@ -1202,9 +1731,313 @@ const serviceOptions = [
     transform: translateX(0.35rem);
   }
 
+  /* With 3D the pictures give way to the stage behind the list, and scrolling leads through it. */
+  .has-3d .vanta-services {
+    padding-block: 0;
+  }
+
+  .has-3d .vanta-service :global(.vanta-service__still) {
+    display: none;
+  }
+
+  .has-3d .vanta-services__list {
+    position: sticky;
+    top: 74px;
+    height: calc(100svh - 74px);
+  }
+
+  .has-3d .vanta-service__num,
+  .has-3d .vanta-service__tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.74);
+  }
+
+  .vanta-service :global(.vanta-service__btn) {
+    display: block;
+    width: 100%;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    text-transform: inherit;
+  }
+
+  .vanta-service :global(.vanta-service__btn span) {
+    display: block;
+    transition: transform 0.5s var(--ease);
+  }
+
+  .has-3d .vanta-service:hover h3 {
+    transform: none; /* it would tie the area below to the title */
+  }
+
+  /* The whole row belongs to the button. */
+  .vanta-service :global(.vanta-service__btn)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  /* The frame goes around the whole text, not only around the title. The script sets the class: older versions of Firefox do not know :has. */
+  .vanta-service.is-focused :global(.vanta-service__btn) {
+    outline: none;
+  }
+
+  .vanta-service.is-focused .vanta-service__text {
+    outline: 2px solid var(--k-accent-light);
+    outline-offset: 6px;
+  }
+
+  /* On phones the title and the services take turns under the car, like captions under a film … */
+  @media not all and (min-width: 1001px) and (min-height: 600px) and (min-aspect-ratio: 1/1) {
+    .vanta-show {
+      --caption: calc(min(62svh, 100svh - 18rem) - 74px);
+    }
+
+    .has-3d :global(.vanta-stage)::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, var(--k-black) 18%, rgba(11, 10, 9, 0.8) 36%, transparent 52%);
+      opacity: 0;
+      transition: opacity 0.9s ease;
+      pointer-events: none;
+    }
+
+    .has-3d.is-serving :global(.vanta-stage)::after {
+      opacity: 1;
+    }
+
+    .has-3d .vanta-services__inner {
+      max-width: none;
+      padding-inline: 0;
+    }
+
+    .has-3d .vanta-services .vanta-head {
+      position: sticky;
+      top: 74px;
+      display: block;
+      height: calc(100svh - 74px);
+      margin: 0;
+      padding: var(--caption) var(--vanta-pad) 0;
+    }
+
+    .has-3d .vanta-services .vanta-head__title {
+      margin-top: 1rem;
+      font-size: clamp(2.3rem, 11vw, 5rem);
+    }
+
+    .has-3d .vanta-services .vanta-head__lead {
+      margin-top: 1.1rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .has-3d .vanta-services__track {
+      height: calc(100svh - 74px + 200svh);
+    }
+
+    .has-3d .vanta-service {
+      --part: calc((100% - 2 * var(--vanta-pad) - 1rem) / 3);
+      position: absolute;
+      inset: var(--caption) 0 auto;
+      display: block;
+      padding: 1.5rem var(--vanta-pad) 0;
+      border: 0;
+    }
+
+    .has-3d .vanta-service p {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    .has-3d .vanta-service__text {
+      position: relative;
+      gap: 0.7rem;
+      transition:
+        opacity 0.45s ease 0.12s,
+        transform 0.7s var(--ease) 0.12s;
+    }
+
+    /* Three marks above the caption show how far one is. */
+    .has-3d .vanta-service::before,
+    .has-3d .vanta-service__line {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: auto;
+      left: calc(var(--vanta-pad) + var(--i) * (var(--part) + 0.5rem));
+      width: var(--part);
+      height: 2px;
+      background: rgba(255, 255, 255, 0.24);
+      transition: opacity 0.45s ease;
+    }
+
+    .has-3d .vanta-service__line {
+      background: var(--k-accent);
+      transform: scaleX(var(--p, 0));
+    }
+
+    .has-3d .vanta-services .vanta-head > * {
+      transition:
+        opacity 0.45s ease,
+        transform 0.7s var(--ease);
+    }
+
+    .has-3d.is-listing .vanta-services .vanta-head > *,
+    .has-3d:not(.is-listing) .vanta-service__text,
+    .has-3d .vanta-service:not(.is-active) .vanta-service__text {
+      opacity: 0;
+      transform: translateY(0.9rem);
+      transition-delay: 0s;
+    }
+
+    .has-3d:not(.is-listing) .vanta-service::before,
+    .has-3d:not(.is-listing) .vanta-service__line {
+      opacity: 0;
+    }
+
+    .has-3d .vanta-service:not(.is-active),
+    .has-3d.is-listing .vanta-services .vanta-head {
+      pointer-events: none;
+    }
+  }
+
+  /* … beside it when the screen is wide but low … */
+  @media (min-aspect-ratio: 1/1) and (max-width: 1000px), (min-aspect-ratio: 1/1) and (max-height: 599px) {
+    .vanta-show {
+      --caption: clamp(0.8rem, 7svh, 4rem);
+    }
+
+    .has-3d :global(.vanta-stage)::after {
+      background: linear-gradient(90deg, transparent 38%, rgba(11, 10, 9, 0.86) 62%);
+    }
+
+    .has-3d .vanta-services .vanta-head {
+      padding-left: 54%;
+    }
+
+    .has-3d .vanta-services .vanta-head__title {
+      margin-top: 0.8rem;
+      font-size: clamp(1.8rem, 5vw, 3.4rem);
+    }
+
+    .has-3d .vanta-services .vanta-head__lead {
+      margin-top: 0.8rem;
+    }
+
+    .has-3d .vanta-service {
+      --part: calc((100% - var(--vanta-pad) - 1rem) / 3);
+      left: 54%;
+      padding-left: 0;
+    }
+
+    .has-3d .vanta-service::before,
+    .has-3d .vanta-service__line {
+      left: calc(var(--i) * (var(--part) + 0.5rem));
+    }
+  }
+
+  /* … and on computers the whole list stands beside it. */
+  @media (min-width: 1001px) and (min-height: 600px) and (min-aspect-ratio: 1/1) {
+    .has-3d .vanta-services {
+      --column: clamp(24rem, 37vw, 37rem);
+    }
+
+    .has-3d .vanta-services::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 64%;
+      background: linear-gradient(90deg, transparent, rgba(11, 10, 9, 0.62) 22%, rgba(11, 10, 9, 0.93) 44%);
+      -webkit-mask-image: linear-gradient(transparent, #000 50vh);
+      mask-image: linear-gradient(transparent, #000 50vh);
+      pointer-events: none;
+    }
+
+    .has-3d .vanta-services__inner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      max-width: 1600px;
+      padding-inline: var(--vanta-pad);
+    }
+
+    .has-3d .vanta-services .vanta-head {
+      display: block;
+      width: var(--column);
+      margin: 0;
+      padding: 24vh 0 14vh;
+      background: none;
+    }
+
+    .has-3d .vanta-services .vanta-head__title {
+      font-size: clamp(2.6rem, 4.5vw, 4.5rem);
+    }
+
+    .has-3d .vanta-services .vanta-head__lead {
+      margin-top: 1.4rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .has-3d .vanta-services__track {
+      width: var(--column);
+      height: calc(100svh + 190vh);
+    }
+
+    .has-3d .vanta-services__list {
+      justify-content: center;
+    }
+
+    .has-3d .vanta-service {
+      display: block;
+      padding-block: clamp(1.1rem, 2.8vh, 1.9rem);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .has-3d .vanta-service:last-child {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .has-3d .vanta-service h3 {
+      font-size: clamp(1.5rem, 2.2vw, 2.2rem);
+      color: rgba(255, 255, 255, 0.62);
+      transition: color 0.5s ease;
+    }
+
+    .has-3d .vanta-service p {
+      color: rgba(255, 255, 255, 0.64);
+      transition: color 0.5s ease;
+    }
+
+    .has-3d .vanta-service.is-active h3 {
+      color: var(--k-white);
+    }
+
+    .has-3d .vanta-service.is-active :global(.vanta-service__btn span) {
+      transform: translateX(0.5rem);
+    }
+
+    .has-3d .vanta-service.is-active p {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .has-3d .vanta-service.is-active .vanta-service__num {
+      color: var(--k-accent-light);
+    }
+
+    /* Fills up while the visitor scrolls through the service. */
+    .has-3d .vanta-service__line {
+      background: var(--k-accent);
+      transform: scaleX(var(--p, 0));
+      transition: transform 0.25s linear;
+    }
+  }
+
+
   /* Pricing ---------------------------------------------------------------- */
 
   .vanta-pricing {
+    --ground: var(--k-dark);
     background: var(--k-dark);
     border-block: 1px solid var(--vanta-line);
   }
@@ -1288,7 +2121,7 @@ const serviceOptions = [
     font-weight: 500;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.42);
+    color: rgba(255, 255, 255, 0.52);
   }
 
   .vanta-package__price span {
@@ -1330,7 +2163,7 @@ const serviceOptions = [
     font-size: 0.52rem;
     line-height: 1.7;
     letter-spacing: 0.03em;
-    color: rgba(255, 255, 255, 0.38);
+    color: rgba(255, 255, 255, 0.52);
   }
 
   /* Gallery ---------------------------------------------------------------- */
@@ -1353,7 +2186,7 @@ const serviceOptions = [
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0.25em;
-    font-size: clamp(2.8rem, 6.4vw, 6.4rem);
+    font-size: max(min(2.8rem, 11.6vw), min(6.4vw, 6.4rem));
   }
 
   .vanta-gallery__grid {
@@ -1465,6 +2298,7 @@ const serviceOptions = [
   /* Booking ---------------------------------------------------------------- */
 
   .vanta-book {
+    --ground: var(--k-dark);
     background: var(--k-dark);
     border-top: 1px solid var(--vanta-line);
   }
@@ -1480,7 +2314,13 @@ const serviceOptions = [
     display: flex;
     flex-direction: column;
     margin-top: 1.3rem;
-    font-size: clamp(2.8rem, 6vw, 5.8rem);
+    font-size: max(min(2.8rem, 11.6vw), min(6vw, 5.8rem));
+  }
+
+  @media (min-width: 1001px) {
+    .vanta-book__title:lang(en) {
+      font-size: min(5.2vw, 5rem); /* the longer word would reach into the form */
+    }
   }
 
   .vanta-book__lead {
@@ -1506,7 +2346,7 @@ const serviceOptions = [
     font-size: 0.5rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.42);
+    color: rgba(255, 255, 255, 0.52);
   }
 
   .vanta-book__hours li {
@@ -1536,7 +2376,7 @@ const serviceOptions = [
     margin-top: 0.6rem;
     font-family: var(--font-mono);
     font-size: 0.47rem;
-    color: rgba(255, 255, 255, 0.32);
+    color: rgba(255, 255, 255, 0.52);
   }
 
   .vanta-form {
@@ -1601,7 +2441,7 @@ const serviceOptions = [
   .vanta-field label span {
     letter-spacing: 0;
     text-transform: none;
-    color: rgba(255, 255, 255, 0.32);
+    color: rgba(255, 255, 255, 0.52);
   }
 
   .vanta-field input,
@@ -1628,7 +2468,7 @@ const serviceOptions = [
 
   .vanta-field input::placeholder,
   .vanta-field textarea::placeholder {
-    color: rgba(255, 255, 255, 0.3);
+    color: rgba(255, 255, 255, 0.52);
   }
 
   .vanta-field input:focus,
@@ -1741,7 +2581,7 @@ const serviceOptions = [
     margin-top: 1rem;
     font-size: 0.72rem;
     line-height: 1.7;
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(255, 255, 255, 0.52);
   }
 
   .vanta-footer__logo {
@@ -1764,7 +2604,7 @@ const serviceOptions = [
     font-size: 0.49rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(255, 255, 255, 0.52);
   }
 
   .vanta-footer__grid li {
@@ -1789,7 +2629,7 @@ const serviceOptions = [
     font-size: 0.49rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.38);
+    color: rgba(255, 255, 255, 0.52);
   }
 
   .vanta-footer__links {
@@ -1935,18 +2775,9 @@ const serviceOptions = [
     }
 
     .vanta-head,
-    .vanta-services__grid,
     .vanta-book__grid {
       grid-template-columns: 1fr;
       gap: 1.8rem;
-    }
-
-    .vanta-services__figure {
-      max-width: 560px;
-    }
-
-    .vanta-services__figure :global(img) {
-      aspect-ratio: 4 / 3;
     }
 
     .vanta-pricing__grid {
@@ -1956,15 +2787,6 @@ const serviceOptions = [
   }
 
   @media (max-width: 720px) {
-    .vanta-hero__title {
-      font-size: clamp(3.4rem, 15vw, 6.4rem);
-    }
-
-    .vanta-hero__bottom {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
     .vanta-hero__meta {
       grid-template-columns: 1fr;
       gap: 0.55rem;
@@ -2058,6 +2880,9 @@ const serviceOptions = [
 </style>
 
 <script>
+  import { bootStage, may3d } from '@/three/boot';
+  import type { VantaApi } from '@/three/automotive/scene';
+
   const header = document.querySelector<HTMLElement>('[data-vanta-header]');
   const burger = document.querySelector<HTMLButtonElement>('[data-vanta-menu]');
   const nav = document.querySelector<HTMLElement>('#vanta-nav');
@@ -2080,6 +2905,187 @@ const serviceOptions = [
       if (window.innerWidth > 1000) setOpen(false);
     });
   }
+
+  /* 3D stage --------------------------------------------------------------- */
+  const show = document.querySelector<HTMLElement>('[data-vanta-show]');
+  const stageEl = show?.querySelector<HTMLElement>('.vanta-stage');
+
+  if (show && stageEl) {
+    show.classList.add(may3d() ? 'has-3d' : 'is-static');
+    void direct(show, stageEl);
+  }
+
+  /** The page directs the scene: control strip, scrolling and the list of services. */
+  async function direct(show: HTMLElement, el: HTMLElement): Promise<void> {
+    const stage = await bootStage<VantaApi>(el, {
+      scene: () => import('@/three/automotive/scene'),
+      interactive: true,
+      surface: show,
+      track: show,
+    });
+    if (!stage) {
+      show.classList.remove('has-3d');
+      show.classList.add('is-static');
+      return;
+    }
+    const { api } = stage;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tall = window.matchMedia('(max-aspect-ratio: 1/1)');
+    show.classList.add('is-live');
+
+    /* Which picture is on: the hero (or a view chosen in the strip) or one of the services */
+    const section = show.querySelector<HTMLElement>('#services')!;
+    const track = show.querySelector<HTMLElement>('[data-vanta-track]')!;
+    const list = show.querySelector<HTMLElement>('[data-vanta-services]')!;
+    const services = Array.from(list.querySelectorAll<HTMLElement>('[data-scene]'));
+    const viewButtons = Array.from(show.querySelectorAll<HTMLButtonElement>('[data-view]'));
+    let chosen = 'hero';
+    let current = 'hero';
+    let scrolled = -1; // service reached by scrolling, -1 in the hero
+    let pointed = -1; // service under the pointer or with the focus
+
+    const fly = (name: string) => {
+      if (name === current) return;
+      const first = current === 'hero' || name === 'hero';
+      current = name;
+      if (!reduced) return api.view(name, first ? 2.4 : 2);
+      // Reduced motion: a short dip to black instead of a flight.
+      el.classList.add('is-cut');
+      window.setTimeout(() => {
+        api.view(current, 0);
+        el.classList.remove('is-cut');
+      }, 170);
+    };
+
+    const update = () => {
+      const active = scrolled < 0 ? -1 : pointed >= 0 ? pointed : scrolled;
+      services.forEach((item, i) => {
+        item.classList.toggle('is-active', i === active);
+        item.querySelector('button')?.setAttribute('aria-pressed', String(i === active));
+      });
+      fly(active < 0 ? chosen : (services[active].dataset.scene ?? 'hero'));
+    };
+
+    const choose = (view: string) => {
+      chosen = view;
+      show.querySelector('.vanta-hero')?.classList.toggle('is-wheel', view === 'wheel');
+      viewButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+    };
+
+    const measure = () => {
+      const height = window.innerHeight;
+      const r = track.getBoundingClientRect();
+      let next = -1;
+      // By now the hero has left with its car (on phones it is hidden behind the texts), and the camera is free for the first service.
+      if (section.getBoundingClientRect().top < height * (tall.matches ? 0.5 : 0.28)) {
+        const progress = Math.min(0.9999, Math.max(0, (74 - r.top) / Math.max(1, r.height - list.offsetHeight))) * services.length;
+        next = Math.floor(progress);
+        services.forEach((item, i) => item.style.setProperty('--p', Math.min(1, Math.max(0, progress - i)).toFixed(3)));
+      }
+      show.classList.toggle('is-serving', next >= 0);
+      show.classList.toggle('is-listing', r.top < 74 + height * 0.1); // on phones the services now replace the title
+      if (next === scrolled) return;
+      scrolled = next;
+      pointed = -1;
+      if (next >= 0) choose('hero');
+      update();
+    };
+
+    let queued = false;
+    const onMove = () => {
+      api.lift(Math.max(0, -show.getBoundingClientRect().top) / el.clientHeight);
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        measure();
+      });
+    };
+    window.addEventListener('scroll', onMove, { passive: true });
+    window.addEventListener('resize', onMove);
+
+    /* The titles become buttons; scrolling, pointing, focus and a click all lead to the same picture. */
+    services.forEach((item, i) => {
+      const title = item.querySelector('h3');
+      if (!title) return;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'vanta-service__btn';
+      const words = document.createElement('span');
+      words.append(...title.childNodes);
+      button.append(words);
+      button.setAttribute('aria-pressed', 'false');
+      title.append(button);
+      const point = () => {
+        if (scrolled < 0) return;
+        pointed = i;
+        update();
+      };
+      // Only a mouse that really moves counts: while the page scrolls, the list passes under a resting pointer.
+      let wait = 0;
+      let was = '';
+      const forget = () => {
+        window.clearTimeout(wait);
+        wait = 0;
+        was = '';
+      };
+      item.addEventListener('pointermove', (e) => {
+        const at = `${e.screenX} ${e.screenY}`;
+        const moved = was && was !== at;
+        was = at;
+        if (e.pointerType !== 'mouse' || !moved || wait || pointed === i) return;
+        wait = window.setTimeout(() => {
+          wait = 0;
+          point();
+        }, 140);
+      });
+      item.addEventListener('pointerleave', forget);
+      button.addEventListener('focus', () => {
+        if (!button.matches(':focus-visible')) return;
+        item.classList.add('is-focused');
+        point();
+      });
+      button.addEventListener('blur', () => item.classList.remove('is-focused'));
+      button.addEventListener('click', () => {
+        const r = track.getBoundingClientRect();
+        const step = (r.height - list.offsetHeight) / services.length;
+        window.scrollTo({ top: window.scrollY + r.top - 74 + step * (i + 0.4), behavior: reduced ? 'auto' : 'smooth' });
+        pointed = i;
+        update();
+      });
+    });
+
+    /* Control strip */
+    const name = show.querySelector<HTMLElement>('[data-vanta-paint]');
+    const paintButtons = Array.from(show.querySelectorAll<HTMLButtonElement>('[data-paint]'));
+    show.querySelector('[data-vanta-dock]')?.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest('button');
+      if (!button) return;
+      if (button.dataset.paint) {
+        paintButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        if (name) name.textContent = button.getAttribute('aria-label');
+        api.paint(button.dataset.paint as Parameters<VantaApi['paint']>[0]);
+      } else if (button.dataset.view) {
+        choose(button.dataset.view === chosen ? 'hero' : button.dataset.view);
+        update();
+      } else {
+        const on = button.getAttribute('aria-pressed') !== 'true';
+        button.setAttribute('aria-pressed', String(on));
+        api.lights(on);
+      }
+    });
+
+    /* The hint has done its work after the first turn. */
+    const turned = () => {
+      if (!show.classList.contains('is-dragging')) return;
+      show.classList.add('is-turned');
+      show.removeEventListener('pointermove', turned);
+    };
+    show.addEventListener('pointermove', turned, { passive: true });
+
+    onMove();
+  }
+
 
   /* Package → booking prefill ----------------------------------------------- */
   const serviceSelect = document.querySelector<HTMLSelectElement>('[data-vanta-service]');

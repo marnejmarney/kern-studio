@@ -91,6 +91,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
   </div>
 </section>
 
+<script>
+  import { bootGallery } from '@/three/gallery';
+
+  const work = document.querySelector<HTMLElement>('[data-hscroll]');
+  if (work) void bootGallery(work);
+</script>
+
 <style>
   .work {
     padding-top: clamp(3rem, 6vw, 5.5rem);

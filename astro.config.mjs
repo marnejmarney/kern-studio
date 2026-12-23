@@ -27,6 +27,13 @@ export default defineConfig({
     prefetchAll: true,
     defaultStrategy: 'hover',
   },
+  vite: {
+    build: {
+      // The oldest browsers the styles must work in. Without this the build drops the
+      // -webkit- spellings that Safari still needs (frosted glass, no text selection).
+      cssTarget: ['chrome111', 'edge111', 'firefox115', 'safari16.4', 'ios16.4'],
+    },
+  },
   devToolbar: {
     enabled: false,
   },

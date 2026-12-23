@@ -61,9 +61,13 @@ public/
   shots/               Desktop / mobile screenshots of the four concept sites
 scripts/
   screenshots.mjs      Playwright-core capture of concept screenshots + OG image
+  3d-lab/              Workshop for the 3D scenes: test page, screenshots, speed checks (own README)
+  models/              Blender scripts that build the 3D models, and the optimiser for the web
 server.mjs             Express: serves dist/ and handles POST /api/contact
 src/
   assets/images/       Source photography (Unsplash, displayed in full colour)
+  assets/models/       3D models (compressed .glb), made by the scripts in scripts/models
+  assets/posters/      Stills rendered from the 3D scenes
   components/          Homepage sections (Hero, Services, Work, Systems, DiamondStrip, AiSection,
                        AiDemo, WhyKern, Process, About, Contact, …), ProjectDetail, LegalPage,
                        BaseHead, Header, Footer
@@ -71,7 +75,8 @@ src/
   data/                i18n.ts (all CS/EN copy), projects.ts (case studies), legal.ts, routes.ts
   layouts/             BaseLayout (main site), ConceptLayout (standalone concepts)
   pages/               Routes (see table above), plus robots.txt.ts and site.webmanifest.ts
-  scripts/             main.ts, hero-canvas.ts, ai-demo.ts, contact.ts
+  scripts/             main.ts, hero-glass.ts, ai-demo.ts, contact.ts
+  three/               The 3D scenes (one folder per concept) and what they share (core/)
   styles/              global.css (design system), concept.css (shared concept reset)
 ```
 
@@ -83,6 +88,17 @@ clearly labelled as sample data, not client data) and an 11-module grid — Over
 Attendance, Assets, AI assistant, Revit agent, Tasks & maintenance, Documents, Customers,
 Employees and Company server. Its CTA prefills the contact form with the *Internal system /
 dashboard* project type (`custom-system`).
+
+### 3D scenes
+
+NOIR, VANTA, FORMA and MD KERN VOICE each have a real-time 3D scene (three.js / WebGL) on their
+concept page, and the same scenes run in the four portfolio cards on the homepage. All models are
+our own, built by scripts in Blender. The order on every page is: a still rendered from the scene
+shows at once, the 3D code is fetched after the page has loaded and only near the screen, then the
+live picture fades in over the still. Each device gets one of three quality levels, the resolution
+follows its speed, and devices without WebGL, with data saver or with a very slow graphics chip
+keep the still. `?stage=off|low|medium|high` in the address forces a level for testing. How to change
+a scene or a model is described in [`scripts/3d-lab/README.md`](./scripts/3d-lab/README.md).
 
 ### Design system
 

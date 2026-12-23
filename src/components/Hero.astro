@@ -11,23 +11,28 @@ const t = copy[lang];
 const h = t.hero;
 // Kerning headline: every letter is its own span with a spread factor (--s).
 // Letters start far apart and "kern" together; scrolling away spreads them again.
-let letterIndex = 0;
-const totalLetters = `${h.line1}${h.line2a}${h.line2b}`.replace(/\s/g, '').length;
+// The factor grows from the middle of the line outwards, so that neighbours never collide.
 const seeded = (n: number) => {
   const x = Math.sin(n * 91.17) * 43758.5453;
   return x - Math.floor(x);
 };
-const letters = (text: string) =>
-  text.split(' ').map((word) => ({
-    word,
-    chars: Array.from(word).map((char) => {
-      const i = letterIndex++;
-      const centre = (totalLetters - 1) / 2;
-      const spread = ((i - centre) / centre) * 0.9 + (seeded(i + 1) - 0.5) * 0.5;
-      return { char, i, spread: spread.toFixed(3) };
+let letterIndex = 0;
+const line = (...parts: string[]) => {
+  const centre = (parts.join(' ').length - 1) / 2;
+  let place = 0;
+  return parts.map((part) =>
+    part.split(' ').map((word) => {
+      const chars = Array.from(word).map((char) => {
+        const i = letterIndex++;
+        const spread = ((place++ - centre) / centre) * 0.85 + (seeded(i + 1) - 0.5) * 0.12;
+        return { char, i, spread: spread.toFixed(3) };
+      });
+      place += 1; // the space after the word
+      return { word, chars };
     }),
-  }));
-const titleLines = [letters(h.line1), letters(h.line2a), letters(h.line2b)];
+  );
+};
+const titleLines = [...line(h.line1), ...line(h.line2a, h.line2b)];
 
 const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 9.8 9.8 2.2M3.6 2.2h6.2v6.2" stroke="currentColor" stroke-width="1.3"/></svg>`;
 ---
@@ -178,21 +183,29 @@ const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="
     flex-direction: column;
     align-items: center;
     margin-block: auto;
+    padding-bottom: clamp(1.1rem, 2.8vh, 2rem); /* keeps the buttons off the line below */
     text-align: center;
   }
 
   .hero__eyebrow {
-    margin-bottom: clamp(1.4rem, 3.2vh, 2.4rem);
+    margin-bottom: clamp(1.1rem, 2.6vh, 2.4rem);
   }
 
   .hero__title {
     max-width: 100%;
-    font-size: clamp(3.05rem, 11.8vw, 11.6rem);
+    font-size: clamp(3.05rem, min(11.4vw, 19svh), 11.2rem);
     font-weight: 800;
     line-height: 0.86;
     letter-spacing: -0.055em;
     color: #ffffff;
     text-wrap: balance;
+  }
+
+  /* Czech capitals carry accents (Í, Č, Á) that need room above the line. */
+  .hero__title:lang(cs) {
+    margin-top: 0.05em;
+    font-size: clamp(3.05rem, min(11.4vw, 16.4svh), 11.2rem);
+    line-height: 1;
   }
 
   /* Kerning headline. --k is the intro spread, --ks the scroll spread;
@@ -208,7 +221,7 @@ const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="
 
   .hero__line {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap; /* the fallback font must not add a line while the font loads */
     justify-content: center;
     column-gap: 0.2em;
   }
@@ -229,10 +242,13 @@ const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="
     will-change: transform;
   }
 
+  /* The fill is painted over the inner half of the stroke, which hides the
+     lines where the strokes of a letter overlap (A, M, K). */
   .hero__outline {
     display: contents;
-    color: transparent;
-    -webkit-text-stroke: clamp(1.2px, 0.14vw, 2.6px) var(--accent);
+    color: #0d0c0a;
+    -webkit-text-stroke: clamp(2.4px, 0.28vw, 5px) var(--accent);
+    paint-order: stroke fill;
   }
 
   .hero__kern {
@@ -286,8 +302,20 @@ const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="
     max-width: 48ch;
     margin-top: clamp(0.9rem, 1.7vw, 1.3rem);
     font-size: clamp(0.95rem, 1.1vw, 1.08rem);
-    line-height: 1.7;
-    color: #a8a299;
+    line-height: 1.65;
+    color: #ddd7cd;
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* A soft shade, so that the bright edges of the glass never pass right behind the small text. */
+  .hero__support::before {
+    content: '';
+    position: absolute;
+    inset: -2.2rem -3.4rem;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgba(10, 9, 8, 0.86) 34%, rgba(10, 9, 8, 0.6) 62%, rgba(10, 9, 8, 0));
+    pointer-events: none;
   }
 
   .hero__ctas {
@@ -394,6 +422,14 @@ const arrow = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="
 
     .hero__title {
       font-size: clamp(2.9rem, 14.4vw, 6.6rem);
+    }
+
+    .hero__title:lang(cs) {
+      font-size: clamp(2.4rem, 13.2vw, 6.6rem);
+    }
+
+    .hero__title:lang(en) .hero__line {
+      flex-wrap: wrap;
     }
 
     .hero__side {

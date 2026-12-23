@@ -1,5 +1,8 @@
 ---
 import AiDemo from '@/components/AiDemo.astro';
+import Stage from '@/components/Stage.astro';
+import posterTall from '@/assets/posters/ai-voice-portrait.jpg';
+import posterWide from '@/assets/posters/ai-voice-wide.jpg';
 import { contactHref, routes, type Lang } from '@/data/routes';
 
 interface Props {
@@ -24,6 +27,19 @@ const content = {
         ['Jazyky', 'CZ / EN'],
         ['Předání člověku', 'Kdykoli'],
       ],
+    },
+    stage: {
+      alt: 'Stolní telefon z černého laku a mosazi. Sluchátko se samo zvedlo a vznáší se nad vidlicí, kolem se po kovových kolících šíří vlny hlasu.',
+      ring: 'Zazvonit',
+      states: {
+        idle: 'Čeká na hovor',
+        ringing: 'Zvoní',
+        answered: 'Zvedá',
+        listening: 'Mluví volající',
+        speaking: 'Mluví AI asistent',
+        paused: 'Pozastaveno',
+        ended: 'Hovor ukončen',
+      },
     },
     demo: {
       eyebrow: '(01) — Ukázka',
@@ -101,6 +117,19 @@ const content = {
         ['Languages', 'CZ / EN'],
         ['Handover', 'Any time'],
       ],
+    },
+    stage: {
+      alt: 'A desk telephone in black lacquer and brass. Its handset has lifted by itself and hovers above the cradle while waves of speech spread across a field of metal pins.',
+      ring: 'Ring it',
+      states: {
+        idle: 'Waiting for a call',
+        ringing: 'Ringing',
+        answered: 'Answering',
+        listening: 'Caller speaking',
+        speaking: 'AI assistant speaking',
+        paused: 'Paused',
+        ended: 'Call ended',
+      },
     },
     demo: {
       eyebrow: '(01) — Demo',
@@ -202,20 +231,21 @@ const caseUrl = routes.project(lang, 'ai-voice');
   </header>
 
   <main id="top">
-    <section class="kv-hero">
-      <div class="kv-hero__grid" aria-hidden="true"></div>
-      <div class="kv-hero__glow" aria-hidden="true"></div>
-
+    <!-- The phone stands behind the hero and stays on the screen until the end of the demo. -->
+    <div class="kv-act" data-kv-act>
+    <section class="kv-hero" data-kv-hero>
       <div class="kv-wrap kv-hero__inner">
-        <div class="kv-hero__topline">
-          <p class="kv-kicker">{c.hero.kicker}</p>
-          <span class="kv-hero__status"><i aria-hidden="true"></i>{lang === 'cs' ? 'SYSTÉM PŘIPRAVEN' : 'SYSTEM READY'}</span>
-        </div>
+        <div class="kv-hero__intro">
+          <div class="kv-hero__topline">
+            <p class="kv-kicker">{c.hero.kicker}</p>
+            <span class="kv-hero__status"><i aria-hidden="true"></i>{lang === 'cs' ? 'SYSTÉM PŘIPRAVEN' : 'SYSTEM READY'}</span>
+          </div>
 
-        <h1 class="kv-hero__title">
-          <span>{c.hero.line1}</span>
-          <span class="kv-hero__outline">{c.hero.line2}</span>
-        </h1>
+          <h1 class="kv-hero__title">
+            <span>{c.hero.line1}</span>
+            <span class="kv-hero__outline">{c.hero.line2}</span>
+          </h1>
+        </div>
 
         <div class="kv-hero__bottom">
           <div>
@@ -226,7 +256,7 @@ const caseUrl = routes.project(lang, 'ai-voice');
             </p>
           </div>
           <div class="kv-hero__actions">
-            <a class="kv-btn kv-btn--solid" href="#demo">{c.hero.cta1} <span aria-hidden="true">▶</span></a>
+            <a class="kv-btn kv-btn--solid" href="#demo" data-kv-call>{c.hero.cta1} <span aria-hidden="true">▶</span></a>
             <a class="kv-btn" href="#capabilities">{c.hero.cta2}</a>
           </div>
         </div>
@@ -241,6 +271,17 @@ const caseUrl = routes.project(lang, 'ai-voice');
         </dl>
       </div>
     </section>
+
+    <Stage class="kv-stage" poster={posterWide} portrait={posterTall} alt={c.stage.alt} eager interactive>
+      <div class="kv-hud" data-kv-hud data-state="speaking" hidden>
+        <p class="kv-hud__state">
+          <i aria-hidden="true"></i>
+          <span data-kv-state data-words={JSON.stringify(c.stage.states)}>{c.stage.states.speaking}</span>
+        </p>
+        <span class="kv-hud__time" data-kv-time>00:14</span>
+        <button class="kv-hud__ring" type="button" data-kv-ring>{c.stage.ring}</button>
+      </div>
+    </Stage>
 
     <section class="kv-section kv-demo" id="demo">
       <div class="kv-wrap">
@@ -260,6 +301,7 @@ const caseUrl = routes.project(lang, 'ai-voice');
         </div>
       </div>
     </section>
+    </div>
 
     <section class="kv-section kv-caps" id="capabilities">
       <div class="kv-wrap">
@@ -400,6 +442,7 @@ const caseUrl = routes.project(lang, 'ai-voice');
     --kv-pad: clamp(1.15rem, 4.2vw, 4rem);
     --kv-line: rgba(255, 255, 255, 0.14);
     --kv-accent: var(--k-accent);
+    --kv-face: var(--k-black); /* face of outlined letters: the colour behind them */
     background:
       radial-gradient(46% 34% at 82% 0%, rgba(201, 162, 102, 0.1), transparent 70%),
       var(--k-black);
@@ -441,13 +484,18 @@ const caseUrl = routes.project(lang, 'ai-voice');
     font-weight: 800;
     line-height: 0.9;
     letter-spacing: -0.055em;
+    word-spacing: 0.09em; /* the tight letters would run two words together */
     text-transform: uppercase;
   }
 
+  /* The face of the letters is painted over the inner half of the stroke,
+     which hides the lines where the strokes of a letter overlap (R, L, E, A). */
   .kv-display em {
     font-style: normal;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(201, 162, 102, 0.7);
+    letter-spacing: -0.035em;
+    color: var(--kv-face);
+    -webkit-text-stroke: 2px #94784b;
+    paint-order: stroke fill;
   }
 
   .kv-btn {
@@ -480,6 +528,7 @@ const caseUrl = routes.project(lang, 'ai-voice');
   .kv-btn--solid {
     background: var(--kv-accent);
     border-color: var(--kv-accent);
+    font-weight: 700; /* small dark letters on gold look thinner than white ones on black */
     color: #1a1409;
   }
 
@@ -633,42 +682,169 @@ const caseUrl = routes.project(lang, 'ai-voice');
     transform: translateY(-2.5px) rotate(-45deg);
   }
 
+  /* The phone: one pinned 3D stage behind the hero and the demo ------------- */
+
+  .kv-act {
+    --bar: 47px; /* concept bar above the header, with its line */
+    --head: 75px;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    isolation: isolate;
+    margin-top: calc(-1 * var(--head));
+  }
+
+  .kv-act > :global(.kv-stage) {
+    grid-area: 1 / 1 / 3 / 2;
+    position: sticky;
+    top: 0;
+    z-index: 0;
+    align-self: start;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    background: var(--k-black);
+  }
+
+  .kv-act > :global(.kv-stage .stage__poster img) {
+    object-position: 100% 50%;
+  }
+
+  /* Keeps the texts readable and lets the picture end in the black of the page */
+  .kv-act > :global(.kv-stage)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(0deg, var(--k-black) 0%, rgba(11, 10, 9, 0) 15%),
+      linear-gradient(90deg, rgba(11, 10, 9, 0.95) 0%, rgba(11, 10, 9, 0.88) max(34%, 26rem), rgba(11, 10, 9, 0) max(62%, 42rem));
+  }
+
+  /* Without WebGL the still image makes room for the call panel in the same way */
+  .kv-act > :global(.kv-stage.is-poster .stage__poster) {
+    transform: translateX(calc(var(--p, 0) * 12svh));
+  }
+
+  .kv-hud {
+    position: absolute;
+    z-index: 2;
+    right: calc((34 - 7 * var(--p, 0)) * 1svh);
+    bottom: calc(4rem + 12 * var(--p, 0) * 1svh);
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 2.7rem;
+    padding: 0.32rem 0.36rem 0.32rem 1.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: rgba(11, 10, 9, 0.84);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform: translateX(50%);
+    animation: kv-appear 0.9s ease both;
+  }
+
+  .kv-hud[hidden] {
+    display: none;
+  }
+
+  @keyframes kv-appear {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .kv-hud__state {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 10.4rem;
+    color: var(--k-white);
+  }
+
+  .kv-hud[data-state='speaking'] .kv-hud__state {
+    color: var(--k-light);
+  }
+
+  .kv-hud__state i {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--kv-accent);
+    transition: background-color 0.3s ease;
+  }
+
+  .kv-hud[data-state='idle'] .kv-hud__state i,
+  .kv-hud[data-state='ended'] .kv-hud__state i,
+  .kv-hud[data-state='paused'] .kv-hud__state i {
+    background: rgba(255, 255, 255, 0.4);
+  }
+
+  .kv-hud[data-state='listening'] .kv-hud__state i {
+    background: var(--k-white);
+  }
+
+  .kv-hud[data-state='ringing'] .kv-hud__state i {
+    animation: kv-blink 0.36s ease-in-out infinite;
+  }
+
+  .kv-hud__time {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .kv-hud__ring {
+    min-height: 2.05rem;
+    padding: 0 1rem;
+    border: 1px solid rgba(201, 162, 102, 0.55);
+    border-radius: 999px;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: var(--k-light);
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .kv-hud__ring:hover {
+    background: var(--kv-accent);
+    color: #1a1409;
+  }
+
+  .kv-hud[data-place='demo'] {
+    padding-right: 1.1rem;
+  }
+
+  .kv-hud[data-place='demo'] .kv-hud__ring {
+    display: none;
+  }
+
   /* Hero ------------------------------------------------------------------- */
 
   .kv-hero {
+    grid-area: 1 / 1;
     position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    border-bottom: 1px solid var(--kv-line);
+    z-index: 1;
+    pointer-events: none; /* the phone behind it wants to be touched */
   }
 
-  .kv-hero__grid {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    background-image:
-      linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-      linear-gradient(0deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-    background-size: 25% 100%, 100% 25%;
-    mask-image: linear-gradient(180deg, #000, transparent 88%);
-  }
-
-  .kv-hero__glow {
-    position: absolute;
-    z-index: -1;
-    top: -30%;
-    right: -10%;
-    width: min(70vw, 900px);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(201, 162, 102, 0.2), transparent 62%);
-    pointer-events: none;
+  .kv-hero :is(.kv-kicker, .kv-hero__status, .kv-hero__title span, .kv-hero__lead, .kv-hero__note, .kv-hero__actions a, .kv-hero__stats dt, .kv-hero__stats dd) {
+    pointer-events: auto;
   }
 
   .kv-hero__inner {
     display: flex;
     flex-direction: column;
-    padding-block: clamp(3rem, 7vw, 6.5rem) clamp(2.5rem, 5vw, 4.5rem);
+    min-height: calc(100vh - var(--bar));
+    min-height: calc(100svh - var(--bar));
+    padding-block: calc(var(--head) + clamp(1.6rem, 5svh, 3.6rem)) clamp(1.6rem, 4svh, 2.8rem);
   }
 
   .kv-hero__topline {
@@ -686,7 +862,7 @@ const caseUrl = routes.project(lang, 'ai-voice');
     font-family: var(--font-mono);
     font-size: 0.48rem;
     letter-spacing: 0.14em;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(255, 255, 255, 0.6);
   }
 
   .kv-hero__status i {
@@ -711,30 +887,37 @@ const caseUrl = routes.project(lang, 'ai-voice');
   .kv-hero__title {
     display: flex;
     flex-direction: column;
-    margin-top: clamp(2.2rem, 6vw, 4.5rem);
+    align-items: flex-start;
+    margin-top: clamp(1.5rem, 5svh, 3.2rem);
+    margin-left: -0.03em;
     font-family: var(--font-sans);
-    font-size: clamp(3.4rem, 11.4vw, 11.4rem);
+    font-size: clamp(2.6rem, min(8.7vw, 17svh), 10rem);
     font-weight: 800;
     line-height: 0.84;
-    letter-spacing: -0.07em;
+    letter-spacing: -0.065em;
+    word-spacing: 0.09em;
     text-transform: uppercase;
   }
 
   .kv-hero__outline {
-    align-self: flex-end;
-    color: transparent;
-    -webkit-text-stroke: clamp(1px, 0.11vw, 2px) rgba(226, 197, 146, 0.85);
+    letter-spacing: -0.045em;
+    color: var(--kv-face);
+    -webkit-text-stroke: clamp(2px, 0.2vw, 4px) #c9ae80;
+    paint-order: stroke fill;
+  }
+
+  /* Room for the hook over the Ě, which would cut into the line above */
+  .kv-hero__outline:lang(cs) {
+    margin-top: 0.16em;
   }
 
   .kv-hero__bottom {
     display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1.6rem 3rem;
-    margin-top: clamp(2rem, 4.5vw, 3.2rem);
-    padding-top: 1.5rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    flex-direction: column;
+    gap: 1.6rem;
+    max-width: 33rem;
+    margin-top: auto;
+    padding-top: clamp(2rem, 5svh, 3.2rem);
   }
 
   .kv-hero__lead {
@@ -754,7 +937,7 @@ const caseUrl = routes.project(lang, 'ai-voice');
     font-size: 0.5rem;
     line-height: 1.6;
     letter-spacing: 0.02em;
-    color: rgba(255, 255, 255, 0.42);
+    color: rgba(255, 255, 255, 0.6);
   }
 
   .kv-hero__note span {
@@ -781,7 +964,8 @@ const caseUrl = routes.project(lang, 'ai-voice');
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
-    margin-top: clamp(2rem, 4vw, 3rem);
+    max-width: 33rem;
+    margin-top: clamp(1.5rem, 3.6svh, 2.4rem);
     padding-top: 1rem;
     border-top: 1px solid rgba(255, 255, 255, 0.14);
   }
@@ -791,7 +975,7 @@ const caseUrl = routes.project(lang, 'ai-voice');
     font-size: 0.48rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.42);
+    color: rgba(255, 255, 255, 0.66);
   }
 
   .kv-hero__stats dd {
@@ -837,12 +1021,205 @@ const caseUrl = routes.project(lang, 'ai-voice');
   /* Demo ------------------------------------------------------------------- */
 
   .kv-demo {
-    background: var(--k-dark);
+    grid-area: 2 / 1;
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .kv-demo :is(.kv-eyebrow, .kv-head__title span, .kv-head__title em, .kv-head__lead) {
+    pointer-events: auto;
+  }
+
+  .kv-demo .kv-wrap {
+    padding-right: calc(var(--kv-pad) + min(33vw, 48svh));
+  }
+
+  .kv-demo .kv-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
   }
 
   .kv-demo__frame {
-    max-width: 1180px;
-    margin-inline: auto;
+    max-width: 1040px;
+    pointer-events: auto;
+  }
+
+  /* A phone lying on its side */
+  @media (min-aspect-ratio: 1/1) and (max-height: 480px) {
+    .kv-act > :global(.kv-stage .stage__poster) {
+      top: -11.5%;
+    }
+
+    .kv-hud {
+      right: var(--kv-pad);
+      bottom: calc(0.6rem + var(--bar) * (1 - var(--p, 0)));
+      min-height: 2.4rem;
+      transform: none;
+    }
+
+    .kv-hud__state {
+      min-width: 0;
+    }
+
+    .kv-hero__topline {
+      justify-content: flex-start;
+      gap: 0.6rem 2rem;
+    }
+  }
+
+  /* Low windows, as on most laptops: everything down to the facts fits on the
+     screen. At 850 px the sizes meet those of taller windows, so nothing jumps. */
+  @media (min-aspect-ratio: 1/1) and (min-height: 481px) and (max-height: 850px) {
+    .kv-hero__inner {
+      --gap: max(0.9rem, calc(10.2svh - 2.85rem));
+      padding-block: calc(var(--head) + var(--gap)) calc(0.8 * var(--gap));
+    }
+
+    .kv-hero__title {
+      margin-top: var(--gap);
+      font-size: min(8.7vw, calc(20svh - 2.7rem));
+    }
+
+    .kv-hero__bottom {
+      gap: calc(0.65 * var(--gap));
+      padding-top: var(--gap);
+    }
+
+    .kv-hero__note {
+      margin-top: calc(0.4 * var(--gap));
+    }
+
+    .kv-hero__stats {
+      margin-top: calc(0.75 * var(--gap));
+      padding-top: calc(0.4 * var(--gap));
+    }
+  }
+
+  /* Tall screens: the stage is a strip on top. The headline stands in its black
+     upper part; after that only the phone stays pinned and the page runs under it. */
+  @media (max-aspect-ratio: 1/1) {
+    .kv-act {
+      --strip: clamp(560px, max(70svh, 108vw), max(560px, 88svh));
+      --shown: clamp(230px, 36svh, 400px);
+    }
+
+    .kv-act > :global(.kv-stage) {
+      z-index: 2;
+      top: calc(var(--shown) - var(--strip));
+      height: var(--strip);
+      mask-image: linear-gradient(0deg, transparent 0, #000 26px);
+    }
+
+    .kv-act > :global(.kv-stage .stage__poster img) {
+      object-position: 50% 50%;
+    }
+
+    .kv-act > :global(.kv-stage)::after {
+      background: linear-gradient(0deg, var(--k-black) 26px, rgba(11, 10, 9, 0) 6.5rem);
+    }
+
+    .kv-act > :global(.kv-stage.is-poster .stage__poster) {
+      transform: none;
+    }
+
+    .kv-hud {
+      right: var(--kv-pad);
+      bottom: 1.9rem;
+      left: var(--kv-pad);
+      gap: 0.8rem;
+      padding: 0;
+      border: 0;
+      background: none;
+      transform: none;
+    }
+
+    .kv-hud__state {
+      min-width: 0;
+    }
+
+    .kv-hud__ring {
+      min-height: 2.6rem;
+      margin-left: auto;
+      background: rgba(11, 10, 9, 0.8);
+    }
+
+    /* The panel right below shows the time. Here it only says who is speaking. */
+    .kv-hud[data-place='demo'] {
+      min-height: 0;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .kv-hud[data-place='demo'] .kv-hud__time {
+      display: none;
+    }
+
+    /* No layer of their own (z-index counts for grid items even without a position):
+       the headline goes over the strip, everything else under it. */
+    .kv-hero,
+    .kv-demo {
+      position: static;
+      z-index: auto;
+      pointer-events: auto;
+    }
+
+    .kv-hero__inner {
+      min-height: 0;
+      padding-top: 0;
+    }
+
+    .kv-hero__intro {
+      position: relative;
+      z-index: 3;
+      min-height: var(--strip);
+      padding-top: calc(var(--head) + clamp(0.6rem, 1.6svh, 2.4rem));
+      pointer-events: none;
+    }
+
+    /* The header has no background here, so the headline is gone before it gets there. */
+    .kv-hero__topline {
+      gap: 0.6rem 1rem;
+      opacity: calc(1 - var(--p, 0) * 7);
+    }
+
+    /* As large as the longest word allows; its width in em, measured */
+    .kv-hero__title {
+      --longest: 5.45;
+      margin-top: clamp(1rem, 2.4svh, 2.4rem);
+      opacity: calc(1.4 - var(--p, 0) * 4.6);
+      font-size: calc((100vw - 2 * var(--kv-pad)) / var(--longest));
+    }
+
+    .kv-hero__title:lang(cs) {
+      --longest: 7.5;
+    }
+
+    .kv-hero__bottom,
+    .kv-hero__stats {
+      max-width: 40rem;
+    }
+
+    .kv-hero__bottom {
+      margin-top: 0;
+      padding-top: 0.6rem;
+    }
+
+    .kv-demo {
+      scroll-margin-top: calc(var(--shown) - 2.5rem);
+    }
+
+    .kv-demo .kv-wrap {
+      padding-right: var(--kv-pad);
+    }
+
+    .kv-header.is-clear:not(.is-open) {
+      background: none;
+      border-bottom-color: transparent;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
   }
 
   /* Capabilities ----------------------------------------------------------- */
@@ -910,6 +1287,7 @@ const caseUrl = routes.project(lang, 'ai-voice');
   /* How -------------------------------------------------------------------- */
 
   .kv-how {
+    --kv-face: var(--k-dark);
     background: var(--k-dark);
   }
 
@@ -960,7 +1338,7 @@ const caseUrl = routes.project(lang, 'ai-voice');
     font-size: 0.5rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.42);
+    color: rgba(255, 255, 255, 0.52);
   }
 
   .kv-integrations ul {
@@ -992,7 +1370,7 @@ const caseUrl = routes.project(lang, 'ai-voice');
     font-family: var(--font-mono);
     font-size: 0.49rem;
     line-height: 1.65;
-    color: rgba(255, 255, 255, 0.35);
+    color: rgba(255, 255, 255, 0.52);
   }
 
   /* Boundaries ------------------------------------------------------------- */
@@ -1086,7 +1464,7 @@ const caseUrl = routes.project(lang, 'ai-voice');
     font-family: var(--font-mono);
     font-size: 0.5rem;
     letter-spacing: 0.03em;
-    color: rgba(255, 255, 255, 0.35);
+    color: rgba(255, 255, 255, 0.52);
   }
 
   /* Footer ----------------------------------------------------------------- */
@@ -1148,7 +1526,7 @@ const caseUrl = routes.project(lang, 'ai-voice');
     margin-top: 1.2rem;
     font-size: 0.72rem;
     line-height: 1.7;
-    color: rgba(255, 255, 255, 0.38);
+    color: rgba(255, 255, 255, 0.52);
   }
 
   .kv-footer__bottom {
@@ -1164,7 +1542,7 @@ const caseUrl = routes.project(lang, 'ai-voice');
     font-size: 0.47rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.34);
+    color: rgba(255, 255, 255, 0.52);
   }
 
   /* Responsive ------------------------------------------------------------- */
@@ -1215,15 +1593,6 @@ const caseUrl = routes.project(lang, 'ai-voice');
   }
 
   @media (max-width: 720px) {
-    .kv-hero__title {
-      font-size: clamp(3rem, 14vw, 5.8rem);
-    }
-
-    .kv-hero__bottom {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
     .kv-hero__stats {
       grid-template-columns: 1fr;
       gap: 0.6rem;
@@ -1279,6 +1648,9 @@ const caseUrl = routes.project(lang, 'ai-voice');
 </style>
 
 <script>
+  import type { CallState, DemoLine, VoiceApi } from '@/three/ai-voice/scene';
+  import { bootStage } from '@/three/boot';
+
   const header = document.querySelector<HTMLElement>('[data-kv-header]');
   const burger = document.querySelector<HTMLButtonElement>('[data-kv-menu]');
   const nav = document.querySelector<HTMLElement>('#kv-nav');
@@ -1301,4 +1673,150 @@ const caseUrl = routes.project(lang, 'ai-voice');
       if (window.innerWidth > 1000) setOpen(false);
     });
   }
+
+  /* The phone ---------------------------------------------------------------- */
+
+  const clamp = (n: number, min = 0, max = 1) => Math.min(max, Math.max(min, n));
+  const clock = (n: number) => [Math.floor(n / 60), Math.floor(n % 60)].map((part) => String(part).padStart(2, '0')).join(':');
+
+  /** Scrolls like one long camera move; any input of the visitor stops it. */
+  function glide(to: number, ms: number): Promise<boolean> {
+    const jump = (top: number) => window.scrollTo({ top, behavior: 'instant' }); // the page scrolls smoothly by default
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      jump(to);
+      return Promise.resolve(true);
+    }
+    return new Promise((resolve) => {
+      const from = window.scrollY;
+      const started = performance.now();
+      const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+      let stopped = false;
+      const stop = () => {
+        stopped = true;
+      };
+      inputs.forEach((name) => window.addEventListener(name, stop, { passive: true }));
+      const step = (now: number) => {
+        const t = clamp((now - started) / ms);
+        const eased = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+        if (!stopped) jump(from + (to - from) * eased);
+        if (t < 1 && !stopped) {
+          requestAnimationFrame(step);
+          return;
+        }
+        inputs.forEach((name) => window.removeEventListener(name, stop));
+        resolve(!stopped);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  function setupPhone(act: HTMLElement): void {
+    const find = <T extends HTMLElement>(selector: string) => act.querySelector<T>(selector);
+    const stageEl = find('.kv-stage');
+    const hero = find('[data-kv-hero]');
+    const demo = find('[data-ai-demo]');
+    const hud = find('[data-kv-hud]');
+    const words = find('[data-kv-state]');
+    const time = find('[data-kv-time]');
+    const play = find<HTMLButtonElement>('[data-ai-play]');
+    const pause = find<HTMLButtonElement>('[data-ai-pause]');
+    const demoTime = find('[data-ai-time]');
+    if (!stageEl || !hero || !demo || !hud || !words || !time || !play || !pause || !demoTime) return;
+
+    let phone: VoiceApi | undefined;
+    let line: DemoLine | undefined;
+    let inDemo = false;
+    let calling = false; // from the click on "play the demo call" until the page has arrived
+
+    /** Between two calls: beside the headline the phone tells its own story, in the demo it waits. */
+    const settle = () => {
+      if (!inDemo) phone?.loop();
+      else if (line?.state === 'paused') phone?.follow(line);
+      else phone?.rest();
+    };
+
+    // The way of the camera from the hero to the demo follows the scroll.
+    let span = 1;
+    let end = 1;
+    let part = 1; // of the stage that stays on the screen
+    const measure = () => {
+      const height = stageEl.offsetHeight;
+      const hidden = Math.max(0, -(parseFloat(getComputedStyle(stageEl).top) || 0));
+      const top = act.getBoundingClientRect().top + window.scrollY;
+      part = (height - hidden) / height;
+      span = Math.max(1, hidden ? top + hidden : hero.offsetHeight * 0.85);
+      end = top + act.offsetHeight;
+      phone?.dock(hidden ? part : 1);
+      follow();
+    };
+    const follow = () => {
+      const progress = clamp(window.scrollY / span);
+      act.style.setProperty('--p', progress.toFixed(3));
+      header?.classList.toggle('is-clear', window.scrollY < end - 80);
+      phone?.travel(progress);
+      if (progress > 0.62 !== inDemo && Math.abs(progress - 0.62) > 0.08) {
+        inDemo = !inDemo;
+        hud.dataset.place = inDemo ? 'demo' : 'hero';
+        if (line?.state !== 'playing' && !calling) settle();
+      }
+    };
+    window.addEventListener('scroll', follow, { passive: true });
+    window.addEventListener('resize', measure);
+    document.fonts.ready.then(measure);
+    measure();
+
+    // The simulated call leads, the phone acts it out.
+    act.addEventListener('ai-demo', (event) => {
+      const before = line?.state;
+      line = (event as CustomEvent<DemoLine>).detail;
+      if (inDemo || line.state === 'playing') phone?.follow(line);
+      else if (before === 'playing') settle(); // it stops by itself when it leaves the screen
+    });
+
+    // "Play the demo call": the phone starts to ring, the page glides to the panel, somebody picks up.
+    find('[data-kv-call]')?.addEventListener('click', async (event) => {
+      if (!(event instanceof MouseEvent) || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      calling = true;
+      phone?.alarm();
+      const panel = demo.getBoundingClientRect();
+      const room = window.innerHeight - 75;
+      const to =
+        part < 0.98
+          ? demoTime.getBoundingClientRect().top - stageEl.offsetHeight * part - 18
+          : panel.top - 75 - clamp((room - panel.height) / 2, 16, 40);
+      const arrived = await glide(window.scrollY + to, 1600);
+      calling = false;
+      if (!arrived) {
+        if (line?.state !== 'playing') settle();
+        return;
+      }
+      if (!play.disabled) play.click();
+      pause.focus({ preventScroll: true });
+    });
+
+    const toggle = () => (play.disabled ? pause : play).click();
+
+    bootStage<VoiceApi>(stageEl, { scene: () => import('@/three/ai-voice/scene'), interactive: true }).then((stage) => {
+      if (!stage) return;
+      phone = stage.api;
+      const say = JSON.parse(words.dataset.words ?? '{}') as Record<CallState, string>;
+      const show = (state: CallState) => {
+        words.textContent = say[state];
+        hud.dataset.state = state;
+      };
+      show(phone.watch(show));
+      phone.onTap = () => (inDemo ? toggle() : phone?.ring());
+      find('[data-kv-ring]')?.addEventListener('click', () => phone?.ring());
+      setInterval(() => {
+        time.textContent = inDemo ? demoTime.textContent : clock(stage.api.seconds());
+      }, 200);
+      inDemo = false;
+      measure();
+      if (line?.state === 'playing') phone.follow(line);
+      hud.hidden = false;
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-kv-act]').forEach(setupPhone);
 </script>

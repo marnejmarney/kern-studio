@@ -161,8 +161,9 @@ function initDemos(): void {
   demos.forEach((d) => io.observe(d));
 }
 
-export function initSignature(): void {
-  const ready = runIntro();
+/** `after`: the intro and the headline start moving once this has resolved. */
+export function initSignature(after: Promise<void>): void {
+  const ready = after.then(runIntro);
   initKerning(ready);
   initManifesto();
   initDemos();

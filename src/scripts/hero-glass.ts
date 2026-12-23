@@ -100,7 +100,7 @@ void main() {
 
       vec3 L = normalize(vec3(uMouse.x * 0.9 - 0.35, -uMouse.y * 0.9 + 0.55, 0.85));
       float spec = pow(max(dot(reflect(-L, n), vec3(0.0, 0.0, 1.0)), 0.0), 36.0);
-      float fres = pow(1.0 - n.z, 1.6);
+      float fres = pow(max(1.0 - n.z, 0.0), 1.6);
 
       vec3 glass = refr * 1.35 + vec3(0.035, 0.033, 0.03);
       glass += spec * vec3(1.0, 0.97, 0.92) * 1.1;
@@ -114,7 +114,7 @@ void main() {
   }
 
   // Vignette and film grain.
-  float vig = smoothstep(1.25, 0.25, length(p * vec2(0.85, 1.1)));
+  float vig = 1.0 - smoothstep(0.25, 1.25, length(p * vec2(0.85, 1.1)));
   col *= mix(0.45, 1.0, vig);
   float grain = hash(vUv * uRes + fract(uTime) * 91.0) - 0.5;
   col += grain * 0.045;
@@ -122,20 +122,30 @@ void main() {
   gl_FragColor = vec4(col, 1.0);
 }`;
 
-function compile(gl: WebGLRenderingContext, type: number, src: string): WebGLShader | null {
-  const shader = gl.createShader(type);
-  if (!shader) return null;
-  gl.shaderSource(shader, src);
-  gl.compileShader(shader);
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    console.warn('[hero-glass]', gl.getShaderInfoLog(shader));
-    gl.deleteShader(shader);
-    return null;
+/** Compiles in the background where the browser can, so that the page does not freeze while it loads. */
+async function compile(gl: WebGLRenderingContext): Promise<WebGLProgram | null> {
+  const program = gl.createProgram();
+  if (!program) return null;
+  const shaders = ([[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]] as const).map(([type, source]) => {
+    const shader = gl.createShader(type)!;
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    gl.attachShader(program, shader);
+    return shader;
+  });
+  gl.linkProgram(program);
+  const background = gl.getExtension('KHR_parallel_shader_compile');
+  if (background) {
+    while (!gl.isContextLost() && !gl.getProgramParameter(program, background.COMPLETION_STATUS_KHR)) {
+      await new Promise(requestAnimationFrame);
+    }
   }
-  return shader;
+  if (gl.getProgramParameter(program, gl.LINK_STATUS)) return program;
+  if (!gl.isContextLost()) console.warn('[hero-glass]', shaders.map((shader) => gl.getShaderInfoLog(shader)).join('\n'));
+  return null;
 }
 
-export function initHeroGlass(): void {
+export async function initHeroGlass(): Promise<void> {
   const canvas = document.querySelector<HTMLCanvasElement>('[data-hero-canvas]');
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   if (!canvas || !hero) return;
@@ -143,15 +153,18 @@ export function initHeroGlass(): void {
   const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
   if (!gl) return;
 
-  const vs = compile(gl, gl.VERTEX_SHADER, VERT);
-  const fs = compile(gl, gl.FRAGMENT_SHADER, FRAG);
-  if (!vs || !fs) return;
-  const program = gl.createProgram();
+  // Phones may take the graphics memory away in the background: start again when it is back.
+  const life = new AbortController();
+  const { signal } = life;
+  canvas.addEventListener('webglcontextlost', (event) => {
+    event.preventDefault();
+    canvas.classList.remove('is-live');
+    life.abort();
+  }, { signal });
+  canvas.addEventListener('webglcontextrestored', () => void initHeroGlass(), { once: true });
+
+  const program = await compile(gl);
   if (!program) return;
-  gl.attachShader(program, vs);
-  gl.attachShader(program, fs);
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
   gl.useProgram(program);
 
   const buffer = gl.createBuffer();
@@ -189,7 +202,12 @@ export function initHeroGlass(): void {
     gl.uniform2f(uRes, width, height);
   };
   resize();
-  new ResizeObserver(resize).observe(canvas);
+  const sizes = new ResizeObserver(() => {
+    resize();
+    if (canvas.classList.contains('is-live')) draw(performance.now()); // a new size empties the canvas
+  });
+  sizes.observe(canvas);
+  signal.addEventListener('abort', () => sizes.disconnect());
 
   // Pointer (smoothed) and scroll progress through the hero.
   let mx = 0;
@@ -203,7 +221,7 @@ export function initHeroGlass(): void {
         tx = (e.clientX / window.innerWidth) * 2 - 1;
         ty = (e.clientY / window.innerHeight) * 2 - 1;
       },
-      { passive: true },
+      { passive: true, signal },
     );
   }
   const scrollProgress = () => {
@@ -215,6 +233,7 @@ export function initHeroGlass(): void {
   const img = new Image();
   img.decoding = 'async';
   img.onload = () => {
+    if (signal.aborted) return;
     const tex = gl.createTexture();
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -258,17 +277,22 @@ export function initHeroGlass(): void {
     raf = requestAnimationFrame(loop);
   };
   const sync = () => {
-    const run = onScreen && !document.hidden;
+    const run = onScreen && !document.hidden && !signal.aborted;
     if (run && !raf) raf = requestAnimationFrame(loop);
     if (!run && raf) {
       cancelAnimationFrame(raf);
       raf = 0;
     }
   };
-  new IntersectionObserver(([entry]) => {
+  const io = new IntersectionObserver(([entry]) => {
     onScreen = entry.isIntersecting;
     sync();
-  }).observe(hero);
-  document.addEventListener('visibilitychange', sync);
+  });
+  io.observe(hero);
+  document.addEventListener('visibilitychange', sync, { signal });
+  signal.addEventListener('abort', () => {
+    io.disconnect();
+    sync();
+  });
   sync();
 }

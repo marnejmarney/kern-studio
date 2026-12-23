@@ -75,6 +75,9 @@
 }
 
 html {
+  /* With this on <html>, the clip on <body> really cuts the content instead of
+     moving to the viewport, where phones would widen the page. */
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
@@ -997,7 +1000,8 @@ body::after {
   100% { transform: translate3d(0, 0, 0); }
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* The grain stands still on phones: moving it costs battery and nobody sees it there. */
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
   body::after {
     animation: none;
   }
@@ -1111,7 +1115,7 @@ body[data-page='home'] {
   color-scheme: dark;
 }
 
-body[data-page='home'] :is(.section-head, .about__head, .about__grid, .systems__modules-head, .system-card, .work__foot) {
+body[data-page='home'] :is(.marquee, .section-head, .about__head, .about__grid, .systems__modules-head, .system-card, .work__foot) {
   --ink: #f1ece4;
   --ink-2: #d9d3ca;
   --muted: #9a948b;
@@ -1269,4 +1273,13 @@ body[data-page='not-found'] .notfound__code {
   background: linear-gradient(180deg, #f1ece4 8%, rgba(241, 236, 228, 0.05) 96%);
   -webkit-background-clip: text;
   background-clip: text;
+}
+
+/* iPhones zoom into the page when a form field with smaller text is tapped. */
+@media (pointer: coarse) {
+  input:not([type='range'], [type='checkbox'], [type='radio']),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
 }

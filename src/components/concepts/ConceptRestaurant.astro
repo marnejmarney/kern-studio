@@ -2,12 +2,18 @@
 import { Image, getImage } from 'astro:assets';
 import { routes, type Lang } from '@/data/routes';
 import restaurantHero from '@/assets/images/restaurant-hero.jpg';
-import restaurantInterior from '@/assets/images/restaurant-interior.jpg';
-import restaurantAmbience from '@/assets/images/restaurant-ambience.jpg';
 import restaurantDish1 from '@/assets/images/restaurant-dish-1.jpg';
 import restaurantDish2 from '@/assets/images/restaurant-dish-2.jpg';
 import restaurantDish3 from '@/assets/images/restaurant-dish-3.jpg';
 import restaurantPlating from '@/assets/images/restaurant-plating.jpg';
+import posterWide from '@/assets/posters/restaurant-wide.jpg';
+import posterPortrait from '@/assets/posters/restaurant-portrait.jpg';
+import stillBar from '@/assets/posters/restaurant-bar.jpg';
+import stillRoom from '@/assets/posters/restaurant-room.jpg';
+import stillStory from '@/assets/posters/restaurant-story.jpg';
+import layout from '@/assets/models/restaurant/layout.json';
+import Stage from '@/components/Stage.astro';
+import { SEATS, SEAT_IDS } from '@/three/restaurant/seats';
 
 interface Props {
   lang: Lang;
@@ -30,7 +36,27 @@ const content = {
         ['Adresa', 'Pařížská 12, Praha 1'],
         ['Rezervace', '+420 222 000 111'],
       ],
-      imageAlt: 'Tmavý interiér fine dining restaurace s prostřenými stoly a svíčkami',
+      imageAlt: 'Jídelna NOIR večer před otevřením: prostřené stoly pod nízkými lampami a v pozadí prosvětlený bar',
+    },
+    seat: {
+      eyebrow: 'Váš stůl',
+      title1: 'Posaďte se dřív,',
+      title2: 'než přijdete.',
+      lead: 'Vyberte si místo a\u00a0podívejte se, co z\u00a0něj uvidíte.',
+      leadStill: 'Vyberte si místo, které vám sedne, a\u00a0rovnou si ho zarezervujte.', // devices without 3D
+      group: 'Výběr stolu',
+      plan: 'Výběr stolu na plánku',
+      chosen: 'Vybráno',
+      book: 'Rezervovat tento stůl',
+      back: 'Zpět do sálu',
+      hint: 'Tažením se rozhlédnete',
+      places: {
+        window: { name: 'U\u00a0okna', text: 'Večerní ulici máte přímo před sebou, ruch sálu za zády.', said: 'stůl u\u00a0okna' },
+        bar: { name: 'U\u00a0baru', text: 'Mramorový pult, stěna lahví a\u00a0nikdo mezi vámi a\u00a0barmanem.', said: 'místo u\u00a0baru' },
+        niche: { name: 'Ve výklenku', text: 'Kožená lavice v\u00a0zádech a\u00a0celá restaurace jako na dlani.', said: 'stůl ve výklenku' },
+        middle: { name: 'Uprostřed', text: 'Velký kulatý stůl, ke kterému se vejde celá parta.', said: 'stůl uprostřed sálu' },
+        two: { name: 'Pro dva', text: 'Malý stůl stranou od ostatních. Svíčka, dvě sklenky, okna do ulice.', said: 'stůl pro dva' },
+      },
     },
     ticker: ['Sezónní menu', 'Lokální suroviny', 'Degustační menu', 'Vínové párování', 'Otevřená kuchyně', 'Večeře po setmění'],
     story: {
@@ -48,7 +74,7 @@ const content = {
         { num: '03', title: 'Atmosféra', text: 'Svíčky, tlumené světlo a čas, který si nikdo nebere.' },
       ],
       caption: 'Jídelna NOIR — večerní světlo',
-      imageAlt: 'Monochromatický snímek tmavé jídelny restaurace se stoly a svíčkami',
+      imageAlt: 'Prostřený stůl u kožené lavice pod nízkou lampou, za ním prosvětlený oblouk s lahvemi nad barem',
     },
     menu: {
       eyebrow: '(02) — Menu',
@@ -108,7 +134,7 @@ const content = {
       eyebrow: '(03) — Galerie',
       title1: 'Atmosféra',
       title2: 'večera.',
-      captions: ['Jídelna po setmění', 'Prostřený stůl', 'Suroviny dne', 'Hlavní chod', 'Dezert', 'Otevřená kuchyně', 'Detail servírování'],
+      captions: ['Jídelna po setmění', 'Bar před otevřením', 'Suroviny dne', 'Hlavní chod', 'Dezert', 'Otevřená kuchyně', 'Detail servírování'],
       open: 'Otevřít fotografii',
       close: 'Zavřít galerii',
       prev: 'Předchozí fotografie',
@@ -141,6 +167,8 @@ const content = {
         date: 'Datum',
         time: 'Čas',
         guests: 'Počet hostů',
+        table: 'Stůl',
+        anyTable: 'Nechám na vás',
         note: 'Poznámka',
         notePh: 'Alergie, oslava, dětská židle…',
         submit: 'Odeslat ukázkovou rezervaci',
@@ -154,7 +182,7 @@ const content = {
         demoTitle: 'Toto je ukázková rezervace.',
         demoText: 'Nic nebylo odesláno ani uloženo. Takto by vypadalo potvrzení:',
         demoHint: 'Pro skutečnou rezervaci byste v tomto konceptu zavolali na uvedené číslo.',
-        guestsValue: 'hostů',
+        guestsValue: 'host|hosté|hostů',
         at: 'v',
       },
     },
@@ -182,7 +210,27 @@ const content = {
         ['Address', 'Pařížská 12, Prague 1'],
         ['Reservations', '+420 222 000 111'],
       ],
-      imageAlt: 'Dark fine-dining restaurant interior with set tables and candles',
+      imageAlt: 'The NOIR dining room before opening: set tables under low lamps and a glowing bar at the far end',
+    },
+    seat: {
+      eyebrow: 'Your table',
+      title1: 'Take your seat',
+      title2: 'before you arrive.',
+      lead: 'Pick a place and see the room exactly as you will from its chair.',
+      leadStill: 'Pick the place that suits you and reserve it right away.',
+      group: 'Choose a table',
+      plan: 'Choose a table on the floor plan',
+      chosen: 'Selected',
+      book: 'Reserve this table',
+      back: 'Back to the room',
+      hint: 'Drag to look around',
+      places: {
+        window: { name: 'By the window', text: 'The evening street right in front of you, the bustle of the room behind.', said: 'the table by the window' },
+        bar: { name: 'At the bar', text: 'A marble counter, a wall of bottles and nobody between you and the bartender.', said: 'a seat at the bar' },
+        niche: { name: 'In the alcove', text: 'Leather at your back and the entire restaurant in front of you.', said: 'the table in the alcove' },
+        middle: { name: 'In the middle', text: 'The big round table, with room for everybody.', said: 'the table in the middle' },
+        two: { name: 'For two', text: 'A small table away from the others. A candle, two glasses, windows on the street.', said: 'the table for two' },
+      },
     },
     ticker: ['Seasonal menu', 'Local produce', 'Tasting menu', 'Wine pairing', 'Open kitchen', 'Dinner after dark'],
     story: {
@@ -200,7 +248,7 @@ const content = {
         { num: '03', title: 'Atmosphere', text: 'Candles, low light and time nobody takes away.' },
       ],
       caption: 'The NOIR dining room — evening light',
-      imageAlt: 'Monochrome photograph of a dark restaurant dining room with tables and candles',
+      imageAlt: 'A set table by the leather banquette under a low lamp, behind it a glowing arch of bottles above the bar',
     },
     menu: {
       eyebrow: '(02) — Menu',
@@ -260,7 +308,7 @@ const content = {
       eyebrow: '(03) — Gallery',
       title1: 'The mood',
       title2: 'of the evening.',
-      captions: ['Dining room after dark', 'A table set for the evening', 'Ingredients of the day', 'Main course', 'Dessert', 'The open kitchen', 'A detail of service'],
+      captions: ['Dining room after dark', 'The bar before opening', 'Ingredients of the day', 'Main course', 'Dessert', 'The open kitchen', 'A detail of service'],
       open: 'Open photograph',
       close: 'Close gallery',
       prev: 'Previous photograph',
@@ -293,6 +341,8 @@ const content = {
         date: 'Date',
         time: 'Time',
         guests: 'Guests',
+        table: 'Table',
+        anyTable: 'Any table',
         note: 'Note',
         notePh: 'Allergies, a celebration, a high chair…',
         submit: 'Send demo reservation',
@@ -306,7 +356,7 @@ const content = {
         demoTitle: 'This is a demo reservation.',
         demoText: 'Nothing was sent or stored. This is what the confirmation would look like:',
         demoHint: 'For a real reservation, this concept would invite you to call the number listed.',
-        guestsValue: 'guests',
+        guestsValue: 'guest|guests|guests',
         at: 'at',
       },
     },
@@ -325,8 +375,8 @@ const content = {
 const t = content[lang];
 
 const galleryImages = [
-  { img: restaurantInterior, caption: t.gallery.captions[0], alt: lang === 'cs' ? 'Tmavá jídelna restaurace se svíčkami' : 'Dark restaurant dining room with candles' },
-  { img: restaurantAmbience, caption: t.gallery.captions[1], alt: lang === 'cs' ? 'Prostřený stůl v restauraci' : 'A set restaurant table' },
+  { img: stillRoom, caption: t.gallery.captions[0], alt: lang === 'cs' ? 'Celá jídelna z rohu u vchodu: bílé ubrusy pod lampami, kožená lavice podél výklenků a tři prosvětlené oblouky baru' : 'The whole dining room from the corner by the entrance: white tablecloths under low lamps, the leather banquette along the niches and the three glowing arches of the bar' },
+  { img: stillBar, caption: t.gallery.captions[1], alt: lang === 'cs' ? 'Barový pult z tmavého kamene se svíčkami a sklenkami, za ním prosvětlené oblouky plné lahví' : 'The dark stone bar counter with candles and glasses, lit arches full of bottles behind it' },
   { img: restaurantDish1, caption: t.gallery.captions[2], alt: lang === 'cs' ? 'Detail sezónní suroviny na talíři' : 'A detail of a seasonal ingredient on a plate' },
   { img: restaurantDish2, caption: t.gallery.captions[3], alt: lang === 'cs' ? 'Hlavní chod s masem a zeleninou' : 'A main course with meat and vegetables' },
   { img: restaurantDish3, caption: t.gallery.captions[4], alt: lang === 'cs' ? 'Dezert servírovaný na tmavém talíři' : 'A dessert served on a dark plate' },
@@ -339,6 +389,26 @@ const fullImages = await Promise.all(
 );
 
 const gallery = galleryImages.map((item, i) => ({ ...item, full: fullImages[i].src }));
+
+/** Floor plan in centimetres, drawn from the same data as the 3D room. Entrance at the bottom, bar at the top. */
+const cm = (v: number) => Math.round(v * 100);
+const plan = {
+  windows: [4.55, 1.95, -0.65, -3.25],
+  square: [...layout.items['cloth-square'], ...layout.items['cloth-square2']].map(([x, , z]) => [cm(x), cm(z)]),
+  chairs: layout.items.chair.map(([x, , z, turn]) => ({ x: cm(x), z: cm(z), turn: Math.round((-turn * 180) / Math.PI) })),
+  stools: layout.items.stool.map(([x, , z]) => [cm(x), cm(z)]),
+};
+const seats = SEAT_IDS.map((id) => {
+  const { pos, look, spot } = SEATS[id];
+  return {
+    id,
+    ...t.seat.places[id],
+    left: ((spot[0] + 4.7) / 9.4) * 100,
+    top: ((spot[1] + 7.2) / 14.4) * 100,
+    eye: [cm(pos[0]), cm(pos[2])],
+    heading: Math.round((Math.atan2(look[0] - pos[0], pos[2] - look[2]) * 180) / Math.PI),
+  };
+});
 
 const times = ['18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30', '22:00'];
 const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
@@ -373,20 +443,21 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
   </header>
 
   <main id="top">
-    <section class="noir-hero">
-      <div class="noir-hero__bg">
-        <Image
-          src={restaurantHero}
-          alt={t.hero.imageAlt}
-          class="noir-hero__img"
-          widths={[800, 1200, 1600, 2000]}
-          sizes="100vw"
-          loading="eager"
-          fetchpriority="high"
-        />
-      </div>
-      <div class="noir-hero__shade" aria-hidden="true"></div>
+    <div class="noir-room" data-noir-room>
+    <div class="noir-room__walk" data-noir-walk aria-hidden="true"></div>
+    <div class="noir-room__pin">
+      <Stage
+        id="noir-stage"
+        poster={posterWide}
+        portrait={posterPortrait}
+        alt={t.hero.imageAlt}
+        widths={[900, 1440, 1920]}
+        eager
+        interactive
+      />
+    </div>
 
+    <section class="noir-hero">
       <div class="noir-wrap noir-hero__inner">
         <p class="noir-kicker">{t.hero.kicker}</p>
 
@@ -419,6 +490,92 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
       </a>
     </section>
 
+    <section class="noir-seat" id="table" aria-labelledby="noir-seat-title">
+      <div class="noir-wrap noir-seat__inner">
+        <div class="noir-seat__panel">
+          <div class="noir-seat__head">
+            <div class="noir-seat__intro">
+              <p class="noir-eyebrow">{t.seat.eyebrow}</p>
+              <h2 class="noir-display noir-seat__title" id="noir-seat-title">
+                <span>{t.seat.title1}</span>
+                <em>{t.seat.title2}</em>
+              </h2>
+              <p class="noir-seat__text" data-noir-still={t.seat.leadStill}>{t.seat.lead}</p>
+            </div>
+            <div class="noir-seat__place">
+              {seats.map((seat) => (
+                <div data-noir-at={seat.id} data-noir-said={`${t.seat.chosen}: ${seat.name}. ${seat.text}`} hidden>
+                  <p class="noir-display noir-seat__title">{seat.name}</p>
+                  <p class="noir-seat__text">{seat.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <p class="concept-sr-only" role="status" data-noir-status></p>
+
+          <div class="noir-seat__choice">
+            <div class="noir-seat__list" role="group" aria-label={t.seat.group}>
+              {seats.map((seat, i) => (
+                <button type="button" class="noir-seat__pick" aria-pressed="false" data-noir-pick={seat.id}>
+                  <span class="noir-seat__num" aria-hidden="true">0{i + 1}</span>
+                  <span>{seat.name}</span>
+                </button>
+              ))}
+            </div>
+
+            {/* The same choice on a floor plan. */}
+            <div class="noir-plan" role="group" aria-label={t.seat.plan}>
+              <svg viewBox="-470 -720 940 1440" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="noir-cone" x1="0" y1="0" x2="0" y2="-1">
+                    <stop offset="0" stop-color="#fff" stop-opacity="0.55" />
+                    <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path class="noir-plan__wall" d="M450 700H-450V-700H450V700H300M60 700H-450" />
+                {plan.windows.map((z) => <path class="noir-plan__glass" d={`M450 ${cm(z) - 88}v176`} />)}
+                {plan.windows.map((z) => <path class="noir-plan__niche" d={`M-450 ${cm(z) - 95}q-34 95 0 190`} />)}
+                <path class="noir-plan__line" d="M-450 565H-388V-435H-450" />
+                <path class="noir-plan__line" d="M-342 -502H342V-558H-342Z" />
+                {plan.chairs.map((c) => <path class="noir-plan__chair" d="M-24 14A28 28 0 0 0 24 14" transform={`translate(${c.x} ${c.z}) rotate(${c.turn})`} />)}
+                {plan.stools.map(([x, z]) => <circle class="noir-plan__chair" cx={x} cy={z} r="17" />)}
+                {plan.square.map(([x, z]) => <rect class="noir-plan__table" x={x - 40} y={z - 40} width="80" height="80" />)}
+                {seats.map((seat) => (
+                  <g class="noir-plan__seat" data-noir-mark={seat.id}>
+                    <path class="noir-plan__cone" d="M0 0L-270 -400H270Z" fill="url(#noir-cone)" transform={`translate(${seat.eye[0]} ${seat.eye[1]}) rotate(${seat.heading})`} />
+                    {seat.id === 'middle' && <circle class="noir-plan__table" cx="-30" cy="-55" r="74" />}
+                    {seat.id === 'two' && <circle class="noir-plan__table" cx="42" cy="395" r="44" />}
+                    {seat.id === 'bar' && <circle class="noir-plan__table" cx="3" cy="-450" r="22" />}
+                    {(seat.id === 'window' || seat.id === 'niche') && (
+                      <rect class="noir-plan__table" x={cm(SEATS[seat.id].spot[0]) - 40} y={cm(SEATS[seat.id].spot[1]) - 40} width="80" height="80" />
+                    )}
+                  </g>
+                ))}
+              </svg>
+              {seats.map((seat) => (
+                <button
+                  type="button"
+                  title={seat.name}
+                  aria-label={seat.name}
+                  aria-pressed="false"
+                  data-noir-pick={seat.id}
+                  style={`left:${seat.left.toFixed(1)}%;top:${seat.top.toFixed(1)}%`}
+                ></button>
+              ))}
+            </div>
+          </div>
+
+          <div class="noir-seat__actions" data-noir-actions>
+            <button type="button" class="noir-btn noir-btn--solid" data-noir-book>{t.seat.book} <span aria-hidden="true">↗</span></button>
+            <button type="button" class="noir-btn" data-noir-back>{t.seat.back}</button>
+            <p class="noir-seat__hint">{t.seat.hint}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+
     <div class="noir-ticker" aria-hidden="true">
       <div class="noir-ticker__track">
         {[...t.ticker, ...t.ticker].map((item) => (
@@ -442,7 +599,7 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
           <figure class="noir-story__figure">
             <div class="noir-story__frame">
               <Image
-                src={restaurantInterior}
+                src={stillStory}
                 alt={t.story.imageAlt}
                 widths={[600, 900, 1200]}
                 sizes="(max-width: 900px) 92vw, 46vw"
@@ -669,6 +826,14 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
               </div>
             </div>
 
+            <div class="noir-field" data-noir-tablefield>
+              <label for="noir-table">{t.reserve.form.table} <span>({lang === 'cs' ? 'nepovinné' : 'optional'})</span></label>
+              <select id="noir-table" name="table">
+                <option value="">{t.reserve.form.anyTable}</option>
+                {seats.map((seat) => <option value={seat.id} data-said={seat.said}>{seat.name}</option>)}
+              </select>
+            </div>
+
             <div class="noir-field">
               <label for="noir-note">{t.reserve.form.note}</label>
               <textarea id="noir-note" name="note" rows="3" placeholder={t.reserve.form.notePh}></textarea>
@@ -780,6 +945,12 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--k-light);
+  }
+
+  /* These two stand on the picture, in some windows in front of the lit bar. */
+  .noir-kicker,
+  .noir-seat .noir-eyebrow {
+    color: var(--k-white);
   }
 
   .noir-kicker::before,
@@ -978,50 +1149,345 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
 
   /* Hero ------------------------------------------------------------------- */
 
+  /* The room: one pinned 3D stage behind the hero and the choice of a table */
+
+  .noir-room {
+    --travel: 45svh; /* scrolling with nothing over the picture */
+    --dwell: 80svh; /* how long the choice of a table stays */
+    position: relative;
+    margin-top: -72px;
+    overflow: clip;
+  }
+
+  /* Room to stay in. Not padding: sticky parts only hold inside the content of their parent. */
+  .noir-room::after {
+    content: '';
+    display: block;
+    height: var(--dwell);
+  }
+
+  /*
+   * Without 3D there is no walk through the room. This is known only after the first picture is on the
+   * screen: the rest of the gap keeps the shadow of the next part below the fold, so that nothing jumps.
+   */
+  .noir-room.is-flat {
+    --travel: 10rem;
+    --dwell: 0svh;
+  }
+
+  .noir-room__walk {
+    position: absolute;
+    inset: 0 0 var(--dwell);
+    visibility: hidden;
+  }
+
+  .noir-room__pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100lvh;
+    overflow: hidden;
+  }
+
+  .noir-room__pin :global(.stage) {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Squarer windows: the laid table moves out from under the headline. The camera does the same (walker.ts). */
+  @media (min-aspect-ratio: 1001/1000) {
+    .noir-room__pin :global(.stage__poster img) {
+      object-position: calc(50% - clamp(0px, 48lvh - 30vw, 18lvh)) 50%;
+    }
+  }
+
   .noir-hero {
     position: relative;
     display: flex;
     min-height: calc(100svh - var(--bar-h));
-    margin-top: -72px;
+    margin-top: -100vh;
+    margin-top: -100lvh;
     padding-top: 72px;
-    overflow: hidden;
+    pointer-events: none;
     isolation: isolate;
   }
 
-  .noir-hero__bg {
+  /*
+   * Shadows under the texts. They belong to the texts, not to the pinned picture, and scroll along with
+   * them: --small is where the small print of the hero begins, --text-top and --text-end frame the heading
+   * above the list of tables (all measured in the script).
+   */
+  .noir-hero::before,
+  .noir-seat::before {
+    content: '';
     position: absolute;
-    inset: 0;
-    z-index: -2;
+    z-index: -1;
   }
 
-  .noir-hero__bg :global(img) {
+  .noir-hero::before {
+    --end: calc(100% - 14rem);
+    inset: 0 0 -14rem;
+    background:
+      linear-gradient(180deg, rgba(5, 5, 5, 0.6) 0%, transparent calc(var(--end) * 0.21)),
+      linear-gradient(
+        180deg,
+        transparent calc(var(--small, 60%) - 3rem),
+        rgba(5, 5, 5, 0.46) calc(var(--small, 60%) + 3rem),
+        rgba(5, 5, 5, 0.8) calc(var(--small, 60%) + 8.6rem),
+        rgba(5, 5, 5, 0.9) var(--end),
+        transparent 100%
+      ),
+      radial-gradient(44% 21% at 14% 66%, rgba(5, 5, 5, 0.5) 0%, transparent 100%),
+      radial-gradient(80% 25% at 42% var(--headline, 35%), rgba(5, 5, 5, 0.36) 0%, transparent 100%);
+  }
+
+  .noir-seat::before {
+    inset: -9rem 0 calc(100svh - 100lvh);
+    background: linear-gradient(
+      90deg,
+      rgba(5, 5, 5, 0.86) 0%,
+      rgba(5, 5, 5, 0.8) 14%,
+      rgba(5, 5, 5, 0.68) 25%,
+      rgba(5, 5, 5, 0.46) 36%,
+      rgba(5, 5, 5, 0.22) 47%,
+      rgba(5, 5, 5, 0.07) 56%,
+      transparent 64%
+    );
+    mask-image: linear-gradient(180deg, transparent, #000 calc(var(--text-top, 40%) + 7.5rem));
+  }
+
+  .noir-hero a {
+    pointer-events: auto;
+  }
+
+  /* Choice of a table */
+
+  .noir-seat {
+    position: sticky;
+    top: 0;
+    display: flex;
+    min-height: 100svh;
+    margin-top: var(--travel);
+    padding-top: 72px;
+    pointer-events: none;
+  }
+
+  .noir-seat__inner {
+    display: flex;
+    align-items: flex-end;
+    padding-block: 1.5rem clamp(1.5rem, 5.5vh, 3.5rem);
+  }
+
+  .noir-seat__panel {
+    width: min(100%, 25.5rem);
+  }
+
+  .noir-seat__panel button {
+    pointer-events: auto;
+  }
+
+  .noir-seat__head {
+    display: grid;
+    align-items: end;
+  }
+
+  .noir-seat__intro,
+  .noir-seat__place {
+    grid-area: 1 / 1;
+    transition: opacity 0.6s var(--ease);
+  }
+
+  .noir-seat__title {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1.1rem;
+    font-size: clamp(2.5rem, 3.9vw, 3.9rem);
+    line-height: 0.92;
+  }
+
+  .noir-seat__text {
+    max-width: 34ch;
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .noir-room[data-seat] .noir-seat__intro {
+    opacity: 0;
+    transition-duration: 0.25s;
+  }
+
+  .noir-seat__place > div {
+    animation: noir-panel 0.7s 0.15s var(--ease) both;
+  }
+
+  .noir-seat__choice {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1.6rem;
+    align-items: stretch;
+    margin-top: clamp(1.2rem, 3vh, 2rem);
+  }
+
+  .noir-seat__list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--noir-line);
+  }
+
+  .noir-seat__pick {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 1rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.3rem;
+    border-bottom: 1px solid var(--noir-line);
+    font-family: var(--noir-serif);
+    font-size: 1.4rem;
+    line-height: 1.1;
+    text-align: left;
+    color: rgba(255, 255, 255, 0.72);
+    transition:
+      color 0.35s ease,
+      padding-left 0.5s var(--ease);
+  }
+
+  .noir-seat__pick:hover,
+  .noir-seat__pick[aria-pressed='true'] {
+    padding-left: 0.6rem;
+    color: var(--k-white);
+  }
+
+  .noir-seat__pick[aria-pressed='true'] {
+    border-bottom-color: var(--k-white);
+  }
+
+  .noir-seat__pick:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .noir-seat__num {
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .noir-plan {
+    position: relative;
+    height: 14rem;
+    aspect-ratio: 940 / 1440;
+  }
+
+  .noir-plan svg {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: center 42%;
-    filter: saturate(1.06) contrast(1.05) brightness(0.88);
-    transform: scale(1.03);
-    animation: noir-hero-in 2.2s var(--ease) both;
+    overflow: visible;
   }
 
-  @keyframes noir-hero-in {
-    from {
-      transform: scale(1.09);
-      opacity: 0.6;
-    }
-    to {
-      transform: scale(1.03);
-      opacity: 1;
-    }
+  .noir-plan path,
+  .noir-plan rect,
+  .noir-plan circle {
+    vector-effect: non-scaling-stroke;
   }
 
-  .noir-hero__shade {
+  .noir-plan__wall,
+  .noir-plan__line,
+  .noir-plan__niche {
+    stroke: rgba(255, 255, 255, 0.5);
+  }
+
+  .noir-plan__line,
+  .noir-plan__chair {
+    stroke: rgba(255, 255, 255, 0.3);
+  }
+
+  .noir-plan__glass {
+    stroke: var(--k-white);
+    stroke-width: 2.5;
+  }
+
+  .noir-plan__table {
+    fill: rgba(255, 255, 255, 0.1);
+    stroke: rgba(255, 255, 255, 0.3);
+    transition: fill 0.35s ease;
+  }
+
+  .noir-plan__seat .noir-plan__table {
+    fill: rgba(255, 255, 255, 0.45);
+    stroke: rgba(255, 255, 255, 0.8);
+  }
+
+  .noir-plan__seat.is-on .noir-plan__table {
+    fill: var(--k-white);
+  }
+
+  .noir-plan__cone {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+
+  .noir-plan__seat.is-seated .noir-plan__cone {
+    opacity: 1;
+  }
+
+  .noir-plan button {
     position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-      linear-gradient(180deg, rgba(5, 5, 5, 0.72) 0%, rgba(5, 5, 5, 0.18) 32%, rgba(5, 5, 5, 0.42) 65%, rgba(5, 5, 5, 0.96) 100%),
-      linear-gradient(90deg, rgba(5, 5, 5, 0.62) 0%, transparent 65%);
+    width: 2rem;
+    height: 2rem;
+    transform: translate(-50%, -50%);
+  }
+
+  .noir-plan button:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .noir-seat__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.4rem;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.5s 0.2s var(--ease);
+  }
+
+  .noir-room[data-seat] .noir-seat__actions {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .noir-seat__actions .noir-btn:not(.noir-btn--solid, :hover) {
+    background: rgba(5, 5, 5, 0.35);
+  }
+
+  .noir-seat__hint {
+    display: none;
+    flex-basis: 100%;
+    margin-top: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  .noir-room.has-3d .noir-seat__hint {
+    display: block;
+  }
+
+  .noir-room :global(.stage.is-draggable) {
+    cursor: default;
+  }
+
+  .noir-room[data-seat] :global(.stage.is-draggable) {
+    cursor: grab;
+  }
+
+  .noir-room.is-pointing :global(.stage.is-draggable) {
+    cursor: pointer;
   }
 
   .noir-hero__inner {
@@ -1043,7 +1509,7 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
     line-height: 0.8;
     letter-spacing: -0.03em;
     text-transform: uppercase;
-    text-wrap: nowrap;
+    white-space: nowrap;
   }
 
   .noir-hero__title em {
@@ -1077,6 +1543,10 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
     display: flex;
     flex-wrap: wrap;
     gap: 0.6rem;
+  }
+
+  .noir-hero__actions .noir-btn:not(.noir-btn--solid, :hover) {
+    background: rgba(5, 5, 5, 0.35);
   }
 
   .noir-hero__meta {
@@ -1114,8 +1584,18 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
     font-size: 0.5rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.7);
     transform: translateY(50%);
+  }
+
+  /* In some windows a white tablecloth lies behind this link. */
+  .noir-hero__scroll::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -3.5rem -2.6rem;
+    background: radial-gradient(closest-side, rgba(5, 5, 5, 0.72) 0%, rgba(5, 5, 5, 0.5) 45%, transparent 100%);
+    pointer-events: none;
   }
 
   .noir-hero__scroll i {
@@ -1258,7 +1738,7 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
     font-size: 0.52rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.42);
+    color: rgba(255, 255, 255, 0.48);
   }
 
   .noir-story__body {
@@ -1497,7 +1977,7 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
     font-size: 0.54rem;
     line-height: 1.7;
     letter-spacing: 0.03em;
-    color: rgba(255, 255, 255, 0.38);
+    color: rgba(255, 255, 255, 0.48);
   }
 
   /* Gallery ---------------------------------------------------------------- */
@@ -1717,7 +2197,7 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
     font-family: var(--font-mono);
     font-size: 0.48rem;
     letter-spacing: 0.05em;
-    color: rgba(255, 255, 255, 0.32);
+    color: rgba(255, 255, 255, 0.48);
   }
 
   .noir-form {
@@ -1783,7 +2263,7 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
   .noir-field label span {
     letter-spacing: 0;
     text-transform: none;
-    color: rgba(255, 255, 255, 0.32);
+    color: rgba(255, 255, 255, 0.48);
   }
 
   .noir-field input,
@@ -1803,6 +2283,11 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
       background-color 0.3s ease;
   }
 
+  /* iOS would centre the chosen date. */
+  .noir-field input[type='date']::-webkit-date-and-time-value {
+    text-align: left;
+  }
+
   .noir-field textarea {
     min-height: 5.4rem;
     resize: vertical;
@@ -1810,7 +2295,7 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
 
   .noir-field input::placeholder,
   .noir-field textarea::placeholder {
-    color: rgba(255, 255, 255, 0.3);
+    color: rgba(255, 255, 255, 0.48);
   }
 
   .noir-field input:focus,
@@ -1838,6 +2323,10 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
   .noir-field.is-invalid select {
     border-color: var(--k-white);
     box-shadow: inset 2px 0 0 var(--k-white);
+  }
+
+  .noir-field.is-chosen select {
+    border-color: rgba(255, 255, 255, 0.7);
   }
 
   .noir-field__error {
@@ -1922,7 +2411,7 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
     margin-top: 1rem;
     font-size: 0.72rem;
     line-height: 1.7;
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(255, 255, 255, 0.48);
   }
 
   .noir-footer__logo {
@@ -1945,7 +2434,7 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
     font-size: 0.5rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(255, 255, 255, 0.48);
   }
 
   .noir-footer__grid li {
@@ -1970,7 +2459,7 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
     font-size: 0.5rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.38);
+    color: rgba(255, 255, 255, 0.48);
   }
 
   .noir-footer__links {
@@ -2121,10 +2610,6 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
       position: sticky;
     }
 
-    .noir-hero {
-      margin-top: -72px;
-    }
-
     .noir-hero__scroll {
       display: none;
     }
@@ -2141,6 +2626,11 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
 
     .noir-story__frame {
       aspect-ratio: 4 / 3.2;
+    }
+
+    /* A wider cut of the tall picture: keep the set table in it. */
+    .noir-story__frame :global(img) {
+      object-position: 50% 62%;
     }
 
     .noir-menu__widget {
@@ -2176,13 +2666,172 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
     }
   }
 
-  @media (max-width: 720px) {
+  /* Upright screens: the picture above, the choice below. */
+  @media (max-width: 720px), (max-aspect-ratio: 1/1) {
     .noir-hero {
-      min-height: calc(100svh - var(--bar-h));
+      --headline: calc(var(--text-top, 45%) + 10vw);
+    }
+
+    .noir-seat::before {
+      top: 0;
+      background: linear-gradient(
+        180deg,
+        transparent calc(var(--text-top, 46%) * 1.5 - var(--text-end, 62%) * 0.5),
+        rgba(5, 5, 5, 0.38) var(--text-top, 46%),
+        rgba(5, 5, 5, 0.8) var(--text-end, 62%),
+        rgba(5, 5, 5, 0.94) 100%
+      );
+      mask-image: none;
+    }
+
+    .noir-seat__inner {
+      padding-block: clamp(0.5rem, 1.9svh, 1rem);
+    }
+
+    .noir-seat__panel {
+      width: 100%;
+    }
+
+    .noir-seat__title {
+      margin-top: 0.7rem;
+      font-size: clamp(2rem, 9vw, 3.4rem);
+    }
+
+    .noir-seat__text {
+      max-width: 42ch;
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .noir-seat__choice {
+      gap: 1.2rem;
+      margin-top: clamp(0.6rem, 1.9svh, 1rem);
+    }
+
+    .noir-seat__pick {
+      min-height: clamp(2.1rem, 4.75svh, 2.5rem);
+      font-size: 1.2rem;
+    }
+
+    .noir-plan {
+      height: clamp(10.6rem, 24svh, 12.6rem);
+    }
+
+    .noir-seat__actions {
+      margin-top: clamp(0.6rem, 1.9svh, 1rem);
+    }
+
+    .noir-seat__actions .noir-btn {
+      flex: 1 1 auto;
+      min-height: clamp(2.5rem, 5.7svh, 3rem);
+      gap: 0.5rem;
+      padding-inline: 0.8rem;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .noir-seat__hint {
+      margin-top: 0.2rem;
+      text-align: center;
+    }
+  }
+
+  /* Low screens, such as a phone lying on its side */
+  @media (max-height: 640px) and (min-aspect-ratio: 1/1) {
+    .noir-seat::before {
+      background: linear-gradient(
+        90deg,
+        rgba(5, 5, 5, 0.86) 0%,
+        rgba(5, 5, 5, 0.8) 24%,
+        rgba(5, 5, 5, 0.7) 40%,
+        rgba(5, 5, 5, 0.46) 50%,
+        rgba(5, 5, 5, 0.18) 60%,
+        transparent 70%
+      );
+    }
+
+    .noir-seat__panel {
+      width: min(100%, 23rem);
+    }
+
+    .noir-seat__inner {
+      padding-block: 0.4rem 0.9rem;
+    }
+
+    .noir-seat__intro .noir-eyebrow,
+    .noir-plan {
+      display: none;
+    }
+
+    .noir-seat__title {
+      margin-top: 0;
+      font-size: 1.9rem;
+    }
+
+    .noir-seat__text {
+      margin-top: 0.4rem;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .noir-seat__choice {
+      grid-template-columns: 1fr;
+      margin-top: 0.7rem;
+    }
+
+    .noir-seat__list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 1rem;
+    }
+
+    .noir-seat__pick {
+      min-height: 2.2rem;
+      padding-block: 0.2rem;
+      font-size: 1.1rem;
+    }
+
+    .noir-seat__actions {
+      margin-top: 0.7rem;
+    }
+
+    .noir-seat__actions .noir-btn {
+      min-height: 2.4rem;
+      padding-block: 0.3rem;
+    }
+  }
+
+  @media (max-width: 720px) {
+    /* Room for the view: the heading says it all. */
+    .noir-seat__intro .noir-eyebrow {
+      display: none;
+    }
+
+    /* The laid table stays above the text, however low the screen is. */
+    .noir-hero {
+      min-height: max(calc(100svh - var(--bar-h)), 47rem);
+    }
+
+    .noir-hero::before {
+      --end: calc(100% - 9rem);
+      inset: 0 0 -9rem;
+      background:
+        linear-gradient(180deg, rgba(5, 5, 5, 0.5) 0%, transparent 9.5rem),
+        linear-gradient(
+          180deg,
+          transparent calc(var(--text-top, 36%) - 2.7rem),
+          rgba(5, 5, 5, 0.6) calc(var(--text-top, 36%) - 0.3rem),
+          rgba(5, 5, 5, 0.66) calc(var(--end) * 0.63),
+          rgba(5, 5, 5, 0.86) calc(var(--end) * 0.85),
+          rgba(5, 5, 5, 0.94) var(--end),
+          transparent 100%
+        );
     }
 
     .noir-hero__title {
-      font-size: clamp(3.8rem, 15.5vw, 7rem);
+      /* "OCHUTNEJTE" is 6.06 em wide: it fills the line with the same margin on both sides. */
+      font-size: calc((100vw - 2 * var(--noir-pad)) / 6.06);
     }
 
     .noir-hero__title em {
@@ -2289,7 +2938,7 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .noir-hero__bg :global(img),
+    .noir-seat__place > div,
     .noir-ticker__track,
     .noir-hero__scroll i::after,
     .noir-form__legend span {
@@ -2299,6 +2948,10 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
 </style>
 
 <script>
+  import { bootStage } from '@/three/boot';
+  import type { RestaurantApi } from '@/three/restaurant/scene';
+  import type { SeatId } from '@/three/restaurant/seats';
+
   const header = document.querySelector<HTMLElement>('[data-noir-header]');
   const burger = document.querySelector<HTMLButtonElement>('[data-noir-menu]');
   const nav = document.querySelector<HTMLElement>('#noir-nav');
@@ -2320,6 +2973,154 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
     window.addEventListener('resize', () => {
       if (window.innerWidth > 1000) setOpen(false);
     });
+  }
+
+  /* The dining room: walk in, choose a table, sit down ---------------------- */
+  const room = document.querySelector<HTMLElement>('[data-noir-room]');
+  if (room) {
+    const stageEl = room.querySelector<HTMLElement>('#noir-stage');
+    const walk = room.querySelector<HTMLElement>('[data-noir-walk]');
+    const picks = Array.from(room.querySelectorAll<HTMLButtonElement>('[data-noir-pick]'));
+    const marks = Array.from(room.querySelectorAll<SVGElement>('[data-noir-mark]'));
+    const places = Array.from(room.querySelectorAll<HTMLElement>('[data-noir-at]'));
+    const status = room.querySelector<HTMLElement>('[data-noir-status]');
+    let api: RestaurantApi | null = null;
+    let seat: SeatId | null = null;
+    let inside = false;
+
+    const point = (id: SeatId | null) => {
+      marks.forEach((mark) => mark.classList.toggle('is-on', mark.dataset.noirMark === (id ?? seat)));
+      api?.show(id);
+    };
+
+    const choose = (id: SeatId | null, seconds?: number) => {
+      seat = id;
+      if (id) room.dataset.seat = id;
+      else delete room.dataset.seat;
+      picks.forEach((pick) => pick.setAttribute('aria-pressed', String(pick.dataset.noirPick === id)));
+      marks.forEach((mark) => mark.classList.toggle('is-seated', mark.dataset.noirMark === id));
+      places.forEach((place) => (place.hidden = place.dataset.noirAt !== id));
+      if (status) status.textContent = places.find((place) => !place.hidden)?.dataset.noirSaid ?? '';
+      point(null);
+      if (id) api?.sit(id, seconds);
+      else api?.stand(seconds);
+    };
+
+    picks.forEach((pick) => {
+      const id = pick.dataset.noirPick as SeatId;
+      pick.addEventListener('click', () => choose(id));
+      pick.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'mouse' && id !== seat) point(id);
+      });
+      pick.addEventListener('pointerleave', () => point(null));
+      pick.addEventListener('focus', () => {
+        if (pick.matches(':focus-visible') && id !== seat) point(id);
+      });
+      pick.addEventListener('blur', () => point(null));
+    });
+
+    room.querySelector('[data-noir-back]')?.addEventListener('click', () => {
+      const last = seat;
+      choose(null);
+      picks.find((pick) => pick.dataset.noirPick === last)?.focus({ preventScroll: true });
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && seat && inside && !document.querySelector('dialog[open]')) choose(null);
+    });
+
+    room.querySelector('[data-noir-book]')?.addEventListener('click', () => {
+      const select = document.querySelector<HTMLSelectElement>('#noir-table');
+      if (!select || !seat) return;
+      select.value = seat;
+      const field = select.closest<HTMLElement>('.noir-field');
+      field?.classList.add('is-chosen');
+      select.addEventListener('change', () => field?.classList.remove('is-chosen'), { once: true });
+      // On narrow screens the form stands far below the heading: go straight to it.
+      const reserve = document.querySelector<HTMLElement>('#reserve');
+      const form = select.closest('form');
+      const low = form && reserve && form.getBoundingClientRect().top - reserve.getBoundingClientRect().top > window.innerHeight * 0.6;
+      (low ? form : reserve)?.scrollIntoView();
+      if (window.matchMedia('(pointer: fine)').matches) document.querySelector<HTMLElement>('#noir-name')?.focus({ preventScroll: true });
+    });
+
+    let queued = false;
+    const measure = () => {
+      queued = false;
+      if (!walk) return;
+      const r = walk.getBoundingClientRect();
+      const progress = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - window.innerHeight)));
+      const now = progress > 0.7;
+      if (now === inside) return;
+      inside = now;
+      if (!inside && seat) choose(null);
+    };
+    const onScroll = () => {
+      if (!queued) requestAnimationFrame(measure);
+      queued = true;
+    };
+    measure();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+
+    // The shadows under the texts start where the texts do, however many lines there are.
+    const hero = room.querySelector<HTMLElement>('.noir-hero');
+    const kicker = room.querySelector<HTMLElement>('.noir-kicker');
+    const small = room.querySelector<HTMLElement>('.noir-hero__bottom');
+    const section = room.querySelector<HTMLElement>('.noir-seat');
+    const head = room.querySelector<HTMLElement>('.noir-seat__head');
+    const place = () => {
+      if (!hero || !kicker || !small || !section || !head) return;
+      const [a, b, c, d, e] = [hero, kicker, small, section, head].map((el) => el.getBoundingClientRect());
+      const free = (e.top - d.top) / (stageEl?.clientHeight || window.innerHeight);
+      const set = (el: HTMLElement, name: string, value: number) => el.style.setProperty(name, `${Math.round(value)}px`);
+      set(hero, '--text-top', b.top - a.top);
+      set(hero, '--small', c.top - a.top);
+      set(section, '--text-top', e.top - d.top);
+      set(section, '--text-end', e.bottom - d.top);
+      api?.fit(free);
+    };
+    place();
+    window.addEventListener('resize', place);
+    document.fonts?.ready.then(place);
+
+    if (stageEl && walk) {
+      bootStage<RestaurantApi>(stageEl, { scene: () => import('@/three/restaurant/scene'), interactive: true, track: walk }).then((stage) => {
+        if (!stage) {
+          room.classList.add('is-flat');
+          const lead = room.querySelector<HTMLElement>('[data-noir-still]');
+          if (lead) lead.textContent = lead.dataset.noirStill ?? '';
+          place();
+          measure();
+          return;
+        }
+        api = stage.api;
+        room.classList.add('has-3d');
+        place();
+        api.onPick((id) => {
+          if (inside) choose(id);
+        });
+        // Tables in the picture answer to the mouse as well.
+        let under: SeatId | null = null;
+        const hover = (id: SeatId | null) => {
+          if (id === under) return;
+          under = id;
+          room.classList.toggle('is-pointing', Boolean(id));
+          point(id);
+        };
+        stageEl.addEventListener('pointermove', (event) => {
+          if (event.pointerType !== 'mouse' || event.buttons) return;
+          const r = stageEl.getBoundingClientRect();
+          hover(inside && !seat ? stage.api.at(((event.clientX - r.left) / r.width) * 2 - 1, 1 - ((event.clientY - r.top) / r.height) * 2) : null);
+        });
+        stageEl.addEventListener('pointerleave', () => hover(null));
+        stageEl.addEventListener('keydown', (event) => {
+          if (event.target !== stageEl || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+          // One press is one step; held down it becomes a slow pan.
+          stage.api.turn((event.key === 'ArrowLeft' ? -1 : 1) * (event.repeat ? 0.25 : 1));
+        });
+        if (seat) api.sit(seat, 0);
+      });
+    }
   }
 
   /* Menu tabs -------------------------------------------------------------- */
@@ -2451,6 +3252,7 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
       const time = String(data.get('time') ?? '').trim();
       const guests = String(data.get('guests') ?? '').trim();
       const note = String(data.get('note') ?? '').trim();
+      const table = form.querySelector<HTMLSelectElement>('[name="table"]')?.selectedOptions[0]?.dataset.said;
 
       const messages = {
         name: name.length >= 2 ? null : (form.dataset.errName ?? 'Zadejte prosím své jméno.'),
@@ -2484,7 +3286,8 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
       const text = form.dataset.demoText ?? 'Nic nebylo odesláno ani uloženo.';
       const hint = form.dataset.demoHint ?? '';
       const at = form.dataset.at ?? 'v';
-      const guestsWord = form.dataset.guestsValue ?? 'hostů';
+      const [one, few, many] = (form.dataset.guestsValue ?? 'host|hosté|hostů').split('|');
+      const guestsWord = parseInt(guests, 10) === 1 ? one : parseInt(guests, 10) < 5 ? few : many;
 
       status.innerHTML = '';
       const strong = document.createElement('strong');
@@ -2492,7 +3295,7 @@ const guestOptions = ['1', '2', '3', '4', '5', '6', '7', '8'];
       const p1 = document.createElement('p');
       p1.textContent = text;
       const p2 = document.createElement('p');
-      p2.textContent = `${name} · ${guests} ${guestsWord} · ${formattedDate} ${at} ${time}${note ? ` · ${note}` : ''}`;
+      p2.textContent = `${name} · ${guests} ${guestsWord} · ${formattedDate} ${at} ${time}${table ? ` · ${table}` : ''}${note ? ` · ${note}` : ''}`;
       const small = document.createElement('small');
       small.textContent = hint;
       status.append(strong, p1, p2, small);

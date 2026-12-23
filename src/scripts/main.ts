@@ -56,6 +56,10 @@ function scrollToTarget(target: HTMLElement, updateHash = true): void {
   }
 }
 
+/** The page we are on, even when the visitor came with tracking parameters (?fbclid=…, ?utm_source=…). */
+const isThisPage = (url: URL): boolean =>
+  url.origin === location.origin && url.pathname === location.pathname && (!url.search || url.search === location.search);
+
 function initAnchorLinks(): void {
   document.addEventListener('click', (event) => {
     const anchor = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href]');
@@ -79,10 +83,10 @@ function initAnchorLinks(): void {
       return;
     }
 
-    // Same pathname + search, only hash differs
+    // Link to a section of this page
     try {
       const url = new URL(anchor.href, location.href);
-      if (url.origin === location.origin && url.pathname === location.pathname && url.search === location.search && url.hash) {
+      if (isThisPage(url) && url.hash) {
         const target = document.querySelector<HTMLElement>(url.hash);
         if (target) {
           event.preventDefault();
@@ -496,7 +500,7 @@ function initPageTransitions(): void {
     if (url.origin !== location.origin) return;
     if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
     // Same document / only hash change -> smooth scroll handles it
-    if (url.pathname === location.pathname && url.search === location.search) return;
+    if (isThisPage(url)) return;
     // Only intercept http(s) navigations to HTML documents
     if (/\.[a-z0-9]{2,5}$/i.test(url.pathname) && !url.pathname.endsWith('.html')) return;
 
@@ -511,6 +515,8 @@ function initPageTransitions(): void {
     }
     window.setTimeout(() => {
       location.href = url.href;
+      // The other page did not come (no connection, visitor pressed Stop): give this one back.
+      window.setTimeout(() => document.body.classList.remove('is-leaving'), 8000);
     }, 320);
   });
 }
@@ -585,8 +591,19 @@ function init(): void {
   initMagnetic();
   initTilt();
   initPageTransitions();
-  initHeroGlass();
-  initSignature();
+  // The first WebGL canvas of a browser session can hold a page up for half a second.
+  // So the page is shown first, then the glass starts, and only then things begin to move.
+  const glass = new Promise<void>((resolve) => {
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() =>
+        setTimeout(() => {
+          void initHeroGlass();
+          resolve();
+        }),
+      ),
+    );
+  });
+  initSignature(glass);
   initScrollFx();
 
   // Hero text entrance — starts once fonts are ready (or after a short fallback)

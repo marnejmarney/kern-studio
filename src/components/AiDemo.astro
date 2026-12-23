@@ -357,7 +357,7 @@ const firstTotal = totalFor(first.lines);
     font-family: var(--font-mono);
     font-size: 0.5rem;
     letter-spacing: 0.04em;
-    opacity: 0.66;
+    opacity: 0.78;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -723,6 +723,7 @@ const firstTotal = totalFor(first.lines);
   }
 
   .ai-demo__lines {
+    position: relative; /* the script measures the lines from here */
     display: flex;
     flex-direction: column;
     gap: 0.85rem;
@@ -743,7 +744,8 @@ const firstTotal = totalFor(first.lines);
     border-radius: 99px;
   }
 
-  .ai-demo__empty {
+  /* The lines are written by scripts/ai-demo.ts, so scoped selectors would not reach them. */
+  :global(.ai-demo__empty) {
     margin-block: auto;
     padding: 1rem 0;
     font-size: 0.88rem;
@@ -751,7 +753,7 @@ const firstTotal = totalFor(first.lines);
     color: #8d877e;
   }
 
-  .ai-demo__line {
+  :global(.ai-demo__line) {
     display: grid;
     grid-template-columns: 4.45rem minmax(0, 1fr);
     gap: 0.7rem;
@@ -762,12 +764,12 @@ const firstTotal = totalFor(first.lines);
       transform 0.65s var(--ease);
   }
 
-  .ai-demo__line.is-visible {
+  :global(.ai-demo__line.is-visible) {
     opacity: 1;
     transform: none;
   }
 
-  .ai-demo__speaker {
+  :global(.ai-demo__speaker) {
     padding-top: 0.24rem;
     font-family: var(--font-mono);
     font-size: 0.5rem;
@@ -778,17 +780,17 @@ const firstTotal = totalFor(first.lines);
     color: #8d877e;
   }
 
-  .ai-demo__line--ai .ai-demo__speaker {
+  :global(.ai-demo__line--ai .ai-demo__speaker) {
     color: var(--accent);
   }
 
-  .ai-demo__linetext {
+  :global(.ai-demo__linetext) {
     font-size: 0.86rem;
     line-height: 1.68;
     color: #c3bdb4;
   }
 
-  .ai-demo__line--ai .ai-demo__linetext {
+  :global(.ai-demo__line--ai .ai-demo__linetext) {
     padding-left: 0.8rem;
     border-left: 1px solid rgba(201, 162, 102, 0.6);
     color: #ffffff;
@@ -871,12 +873,12 @@ const firstTotal = totalFor(first.lines);
       font-size: 1.15rem;
     }
 
-    .ai-demo__line {
+    :global(.ai-demo__line) {
       grid-template-columns: 3.8rem minmax(0, 1fr);
       gap: 0.55rem;
     }
 
-    .ai-demo__linetext {
+    :global(.ai-demo__linetext) {
       font-size: 0.82rem;
     }
 

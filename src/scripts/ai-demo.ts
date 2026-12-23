@@ -2,7 +2,23 @@
  * MD KERN VOICE — simulated call demo
  * Plays a scripted, timed transcript with play / pause / replay controls.
  * It is a pure UI simulation: no audio, no network and no live AI model.
+ *
+ * The demo element dispatches a bubbling "ai-demo" event whenever the call
+ * changes state or the next line starts, so that other parts of the page (the
+ * 3D phone on the MD KERN VOICE concept) can follow the conversation.
  */
+
+export interface AiDemoEventDetail {
+  state: 'idle' | 'playing' | 'paused' | 'ended';
+  /** Who is talking now; null before the first line and after the call. */
+  who: 'ai' | 'caller' | null;
+  /** The line being said. */
+  text: string;
+  /** Seconds until the next line starts, i.e. roughly how long this one is spoken. */
+  seconds: number;
+  /** Index of the scenario tab. */
+  scenario: number;
+}
 
 interface DemoLine {
   at: number;
@@ -55,6 +71,8 @@ function setupDemo(root: HTMLElement): void {
     return;
   }
   if (!payload.scenarios?.length) return;
+  if (root.dataset.ready) return; // already running; this module also starts itself
+  root.dataset.ready = 'true';
 
   const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-ai-tab]'));
   const panel = root.querySelector<HTMLElement>('[data-ai-panel]');
@@ -87,6 +105,19 @@ function setupDemo(root: HTMLElement): void {
 
   const scenario = (): DemoScenario => payload.scenarios[index];
 
+  const announce = (): void => {
+    const { lines, total } = scenario();
+    const line = state === 'playing' || state === 'paused' ? lines[revealed - 1] : undefined;
+    const detail: AiDemoEventDetail = {
+      state,
+      who: line ? (line.who === 'ai' ? 'ai' : 'caller') : null,
+      text: line?.text ?? '',
+      seconds: line ? Math.max(0, (lines[revealed]?.at ?? total) - line.at) : 0,
+      scenario: index,
+    };
+    root.dispatchEvent(new CustomEvent<AiDemoEventDetail>('ai-demo', { bubbles: true, detail }));
+  };
+
   const setBar = (ratio: number): void => {
     barEl.style.transform = `scaleX(${Math.min(1, Math.max(0, ratio)).toFixed(4)})`;
   };
@@ -102,6 +133,7 @@ function setupDemo(root: HTMLElement): void {
 
   const updateControls = (): void => {
     const { labels } = payload;
+    const focused = document.activeElement;
     if (state === 'idle') {
       playLabel.textContent = labels.play;
       playBtn.disabled = false;
@@ -119,6 +151,9 @@ function setupDemo(root: HTMLElement): void {
       playBtn.disabled = false;
       pauseBtn.disabled = true;
     }
+    // A disabled button drops the keyboard focus: hand it to the one that works now.
+    if (focused === playBtn && playBtn.disabled) pauseBtn.focus({ preventScroll: true });
+    else if (focused === pauseBtn && pauseBtn.disabled) playBtn.focus({ preventScroll: true });
   };
 
   const renderLines = (): void => {
@@ -170,6 +205,7 @@ function setupDemo(root: HTMLElement): void {
         const top = lastEl.offsetTop + lastEl.offsetHeight - linesEl.clientHeight + 16;
         linesEl.scrollTo({ top: Math.max(0, top), behavior: reducedMotion.matches ? 'auto' : 'smooth' });
       }
+      if (state === 'playing') announce();
     }
   };
 
@@ -230,6 +266,7 @@ function setupDemo(root: HTMLElement): void {
       stopLoop();
     }
     if (waveEl) waveEl.dataset.playing = next === 'playing' ? 'true' : 'false';
+    announce();
   };
 
   const resetForScenario = (nextIndex: number): void => {

@@ -63,6 +63,8 @@ function setupContactForm(form: HTMLFormElement): void {
   }
 
   if (!submitBtn || !submitLabel || !statusBox) return;
+  if (form.dataset.ready) return; // already running; this module also starts itself, and two copies would send twice
+  form.dataset.ready = 'true';
 
   let sending = false;
 
@@ -294,9 +296,12 @@ function setupContactForm(form: HTMLFormElement): void {
 
     hideStatus();
 
-    // Honeypot: silently drop bots without claiming success.
+    // Honeypot: nothing is sent. A person whose browser filled the hidden field in still gets the way by e-mail.
     const honeypot = form.querySelector<HTMLInputElement>('input[name="website"]');
-    if (honeypot && honeypot.value.trim() !== '') return;
+    if (honeypot && honeypot.value.trim() !== '') {
+      showStatus('error', i18n.status.errorTitle, i18n.status.rejected, { mailtoHref: buildMailto() });
+      return;
+    }
 
     const invalid = validateAll();
     if (invalid.length) {
@@ -347,7 +352,6 @@ function setupContactForm(form: HTMLFormElement): void {
         body: JSON.stringify(payload),
         signal: controller.signal,
       });
-      window.clearTimeout(timeout);
 
       // server.mjs answers { ok: true }, Web3Forms answers { success: true }.
       let data: { ok?: boolean; success?: boolean; code?: string } | null = null;
@@ -356,6 +360,7 @@ function setupContactForm(form: HTMLFormElement): void {
       } catch {
         data = null;
       }
+      window.clearTimeout(timeout);
 
       if (response.ok && (data?.ok === true || data?.success === true)) {
         showStatus('success', i18n.status.successTitle, i18n.status.successText);

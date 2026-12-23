@@ -291,6 +291,17 @@ const logoTarget = isHome ? '#home' : home;
     transition: color 0.3s ease;
   }
 
+  /* An invisible margin around the two letters, so that they are easy to hit with a finger. */
+  .lang-switch a::before {
+    content: '';
+    position: absolute;
+    inset: -0.95rem -0.3rem -0.95rem -0.85rem;
+  }
+
+  .lang-switch a:last-child::before {
+    inset: -0.95rem -0.85rem -0.95rem -0.3rem;
+  }
+
   .lang-switch a:hover {
     color: #ffffff;
   }
@@ -668,6 +679,21 @@ const logoTarget = isHome ? '#home' : home;
     .mobile-menu__meta {
       width: 100%;
       justify-content: space-between;
+    }
+  }
+
+  /* The smallest phones: the logo shrinks, so that the menu button stays on the screen. */
+  @media (max-width: 359px) {
+    .site-header__inner {
+      gap: 0.5rem;
+    }
+
+    .logo {
+      padding-inline: 0.5rem;
+    }
+
+    .logo :global(.logo__mark) {
+      font-size: clamp(10px, calc(15vw - 28px), 1.5rem);
     }
   }
 </style>

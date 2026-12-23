@@ -14,7 +14,8 @@ All fonts are distributed under the SIL Open Font License 1.1 (https://openfontl
 
 ## Photography — Unsplash
 
-All photographs in `src/assets/images/` were downloaded from Unsplash and are displayed in full
+All photographs in `src/assets/images/` (all files except `scene-*.jpg`, which are rendered from our own
+3D scenes) were downloaded from Unsplash and are displayed in full
 colour (with a light saturation / contrast balance for consistency). They are used under the
 Unsplash License (https://unsplash.com/license). Source image URLs:
 
@@ -43,6 +44,13 @@ Unsplash License (https://unsplash.com/license). Source image URLs:
 > Before a commercial launch, review the Unsplash licence for your intended use and consider
 > replacing the placeholder photography with real project imagery.
 
+## 3D models and scenes
+
+The restaurant, the car, the villa and the telephone, together with their textures, baked light and
+studio lighting, are original work made for this project (scripts in `scripts/models/`, scenes in
+`src/three/`). No model, texture or environment picture was downloaded. The car is our own design and
+does not depict a real make or model. The stills in `src/assets/posters/` are rendered from these scenes.
+
 ## Icons & graphics
 
 - All icons, waveforms, mockup frames and the homepage hero wireframe are original inline SVG /
@@ -52,6 +60,8 @@ Unsplash License (https://unsplash.com/license). Source image URLs:
 
 ## Tooling
 
+- [three.js](https://threejs.org) (MIT) · [meshoptimizer](https://meshoptimizer.org) (MIT) ·
+  [glTF Transform](https://gltf-transform.dev) (MIT) · models built in [Blender](https://www.blender.org)
 - [Astro](https://astro.build) (MIT) · [Lenis](https://lenis.darkroom.engineering) (MIT) ·
   [Express](https://expressjs.com) (MIT) · [Nodemailer](https://nodemailer.com) (MIT) ·
   [Sharp](https://sharp.pixelplumbing.com) (Apache-2.0) · [playwright-core](https://playwright.dev) (Apache-2.0)

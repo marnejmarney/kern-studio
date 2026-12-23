@@ -5,7 +5,7 @@ export const GET: APIRoute = () => {
   const manifest = {
     name: 'MD KERN® — Digital Studio',
     short_name: 'MD KERN®',
-    description: 'We build what’s next. Premium web design, development and AI automation.',
+    description: 'Papíry nám. Večery vám. Weby, AI a automatizace pro firmy.',
     start_url: withBase('/'),
     scope: withBase('/'),
     display: 'standalone',
